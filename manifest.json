@@ -1,0 +1,22 @@
+{
+  "name": "오늘의 1인앱 — 바이브코딩 1인 앱·게임·툴 모음",
+  "short_name": "오늘의 1인앱",
+  "description": "바이브코딩으로 만든 한국어 1인 앱·게임·툴을 한눈에. 무료·웹 체험 위주.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f7fb",
+  "theme_color": "#3b5bfd",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

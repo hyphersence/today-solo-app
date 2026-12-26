@@ -6,7 +6,8 @@
     "url": "https://hyphersence.github.io/en-pronounce-ko/",
     "category": "학습",
     "badges": ["무료", "웹 체험"],
-    "added": "2026-12-26"
+    "added": "2026-12-26",
+    "score": 0
   },
   {
     "id": "ja-pronounce-ko",
@@ -15,7 +16,8 @@
     "url": "https://hyphersence.github.io/ja-pronounce-ko/",
     "category": "학습",
     "badges": ["무료", "웹 체험"],
-    "added": "2026-12-26"
+    "added": "2026-12-26",
+    "score": 0
   },
   {
     "id": "zh-pronounce-ko",
@@ -24,6 +26,7 @@
     "url": "https://hyphersence.github.io/zh-pronounce-ko/",
     "category": "학습",
     "badges": ["무료", "웹 체험"],
-    "added": "2026-12-26"
+    "added": "2026-12-26",
+    "score": 0
   }
 ]

@@ -196,7 +196,7 @@ a{color:inherit}
   .badge.web{color:#fcd34d}
   .badge{background:rgba(255,255,255,.08)}
 }
-.card-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:12px;border-top:1px dashed var(--line)}
+.card-foot{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 10px;margin-top:auto;padding-top:12px;border-top:1px dashed var(--line)}
 .maker{min-width:0;font-size:12.5px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .maker a{color:var(--muted);font-weight:700;text-decoration:none}
 .maker a:hover{color:var(--accent-text);text-decoration:underline}
@@ -289,6 +289,34 @@ a{color:inherit}
 }
 .toast.show{opacity:1;transform:translate(-50%,0)}
 @media (prefers-color-scheme: dark){.toast{background:#eef2f9;color:#0c111c}}
+
+/* ---------- 응원 링크(?ref=) 배너 · 응원·유입 랭킹 ---------- */
+.ref-banner{background:var(--accent-soft);border-bottom:1px solid color-mix(in srgb,var(--accent) 28%,var(--line));color:var(--accent-text)}
+.ref-banner[hidden]{display:none}
+.ref-banner-in{display:flex;align-items:center;gap:8px;min-height:36px;padding-top:5px;padding-bottom:5px}
+.ref-banner-text{flex:1 1 auto;min-width:0;font-size:13px;font-weight:700;line-height:1.45;word-break:keep-all}
+.ref-banner-x{flex:0 0 auto;width:28px;height:28px;border:0;border-radius:50%;background:transparent;color:inherit;font-size:12px;cursor:pointer;display:grid;place-items:center;opacity:.8;-webkit-tap-highlight-color:transparent}
+.ref-banner-x:hover{opacity:1;background:color-mix(in srgb,var(--accent) 14%,transparent)}
+.ref-banner-x:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.rank-tag{display:inline-flex;align-items:center;font-size:12.5px;font-weight:700;color:var(--muted);white-space:nowrap}
+.card.is-ref{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft),0 12px 28px rgba(59,91,253,.18);order:-1}
+@media (prefers-color-scheme: dark){.card.is-ref{box-shadow:0 0 0 2px var(--accent-soft),0 12px 28px rgba(0,0,0,.4)}}
+.rank-badge{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:800;line-height:1.4;padding:4px 9px;border-radius:8px;background:var(--surface-2);color:var(--muted);letter-spacing:-.01em}
+.rank-badge.r1{background:#fff1bf;color:#7a4d00}
+.rank-badge.r2{background:#e8edf5;color:#4b5563}
+.rank-badge.r3{background:#fde6d2;color:#94420c}
+@media (prefers-color-scheme: dark){
+  .rank-badge.r1{background:rgba(250,204,21,.18);color:#fde68a}
+  .rank-badge.r2{background:rgba(203,213,225,.16);color:#e2e8f0}
+  .rank-badge.r3{background:rgba(251,146,60,.16);color:#fdba74}
+}
+.status-badge{display:inline-flex;align-items:center;font-size:11px;font-weight:800;line-height:1.4;padding:4px 8px;border-radius:8px;letter-spacing:.04em}
+.status-badge.new{background:rgba(59,91,253,.13);color:var(--accent-text)}
+.status-badge.seed{background:var(--surface-2);color:var(--muted)}
+.ref-badge{display:inline-flex;align-items:center;font-size:11.5px;font-weight:800;line-height:1.4;padding:4px 9px;border-radius:8px;background:var(--accent);color:#fff}
+@media (prefers-color-scheme: dark){.ref-badge{color:#0b1224}}
+.card-actions{display:flex;align-items:center;gap:6px;margin-left:auto;flex-wrap:wrap;justify-content:flex-end}
+.share-btn{white-space:nowrap}
 </style>
 </head>
 <body>
@@ -302,6 +330,13 @@ a{color:inherit}
     <button class="btn primary" type="button" data-open-submit>내 앱 무료로 올리기</button>
   </div>
 </header>
+
+<div class="ref-banner" id="refBanner" role="status" aria-live="polite" hidden>
+  <div class="wrap ref-banner-in">
+    <span class="ref-banner-text">📣 응원 링크로 방문했어요! 이 앱이 잘 보이도록 표시했어요.</span>
+    <button class="ref-banner-x" id="refBannerClose" type="button" aria-label="응원 안내 닫기">✕</button>
+  </div>
+</div>
 
 <main class="wrap">
   <section class="hero" aria-labelledby="site-title">
@@ -337,6 +372,7 @@ a{color:inherit}
 
   <div class="result-bar">
     <span class="result-count" id="resultCount" aria-live="polite">불러오는 중…</span>
+    <span class="rank-tag" id="rankTag" title="공유 링크로 방문자가 올수록 순위가 올라가요">🏆 응원·유입 랭킹</span>
     <button class="reset-link" id="resetBtn" type="button" hidden>필터 초기화</button>
   </div>
 
@@ -351,6 +387,7 @@ a{color:inherit}
     <div class="foot-brand"><span class="brand-mark" aria-hidden="true">1</span><span>오늘의 1인앱</span></div>
     <p class="foot-note">운영 안내: 이 사이트는 제작자가 만든 외부 링크를 소개하는 큐레이션 보드입니다. 앱 내 결제·데이터·문제는 각 제작자 서비스 기준을 따릅니다.</p>
     <p class="foot-note">앱 등록·내리기 문의: ‘내 앱 무료로 올리기’ 구글 폼 또는 <a href="https://www.threads.com/@todays1app" target="_blank" rel="noopener noreferrer">스레드 @todays1app</a> DM으로 받아요.</p>
+    <p class="foot-note">🏆 응원·유입 랭킹 — 내 앱 카드의 '공유 링크'로 방문자가 올수록 다음 집계 때 랭킹이 올라가요 (하루 1회 반영 · 무료)</p>
   </div>
 </footer>
 
@@ -380,6 +417,7 @@ a{color:inherit}
 · 카테고리 (게임 / 생활툴 / AI·자동화 / 학습):</pre>
     </div>
 
+    <p class="modal-foot">🏆 응원·유입 랭킹 — 내 앱 카드의 '공유 링크'로 방문자가 올수록 다음 집계 때 랭킹이 올라가요 (하루 1회 반영 · 무료)</p>
     <p class="modal-foot">등록은 무료이고, 올라간 뒤에 내려 달라고 하시면 바로 내려 드려요. 앱 소개는 외부 링크로만 연결돼요.</p>
   </div>
 </div>
@@ -438,12 +476,18 @@ window.addEventListener('unhandledrejection', function (e) { try { window.__pkEr
 
   /* 오늘의 1인앱 · 30초 무료 등록 구글 폼 (2026-12-26 생성) */
   var FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSdZ2XWgbfcXgjdzYsPCDj9dMA-IpyHivCmHbJGrodynPEyFbg/viewform';
+  /* 공유 링크(응원·유입 랭킹) 기본 주소 — ?ref=<앱 id> */
+  var SITE_URL = 'https://hyphersence.github.io/today-solo-app/';
+  var REF_SESSION_KEY = 'pk_ref_seen';
 
   var CATS = ['전체', '게임', '생활툴', 'AI/자동화', '학습'];
   var BADGES = ['무료', '웹 체험'];
   var state = { cat: '전체', badges: [], q: '' };
   var APPS = [];
   var loadFailed = false;
+  var rankActive = false;
+  var refState = { active: false, id: '' };
+  try { window.__pkRef = null; } catch (e) {}
 
   var $ = function (sel, root) { return (root || document).querySelector(sel); };
   var $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
@@ -455,6 +499,8 @@ window.addEventListener('unhandledrejection', function (e) { try { window.__pkEr
   var dateLine = $('#dateLine');
   var tabs = $$('.tab');
   var chips = $$('.chip');
+  var refBanner = $('#refBanner');
+  var refBannerClose = $('#refBannerClose');
 
   /* 오늘 날짜 표시 */
   try {
@@ -477,20 +523,53 @@ window.addEventListener('unhandledrejection', function (e) { try { window.__pkEr
   function safeUrl(u) {
     return (typeof u === 'string' && /^https?:\/\//i.test(u.trim())) ? u.trim() : '';
   }
-  function normalize(raw) {
+  var usedIds = Object.create(null);
+  function isNewApp(added) {
+    if (!added) return false;
+    var t = Date.parse(String(added) + 'T00:00:00Z');
+    if (!isFinite(t)) return false;
+    var diff = Date.now() - t;
+    return diff >= 0 && diff <= 7 * 24 * 60 * 60 * 1000;
+  }
+  function slugFromUrl(url) {
+    try {
+      var u = new URL(url);
+      return (u.hostname + '-' + u.pathname).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 48);
+    } catch (e) { return ''; }
+  }
+  function normalize(raw, idx) {
     if (!raw || typeof raw !== 'object') return null;
     var url = safeUrl(raw.url);
     var name = String(raw.name || '').trim();
     if (!url || !name) return null;
     var badges = Array.isArray(raw.badges) ? raw.badges.map(function (b) { return String(b).trim(); }).filter(Boolean) : [];
+    var id = String(raw.id || raw.slug || '').trim().toLowerCase().replace(/[^a-z0-9_-]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 48);
+    if (!id) id = slugFromUrl(url);
+    if (!id) id = 'app';
+    if (usedIds[id]) {
+      var base = id, n = 2;
+      while (usedIds[base + '-' + n]) n++;
+      id = base + '-' + n;
+    }
+    usedIds[id] = true;
+    var score = Number(raw.score);
+    if (!isFinite(score) || score < 0) score = 0;
+    score = Math.floor(score);
+    var added = String(raw.added || '').trim();
     return {
+      id: id,
       name: name,
       tagline: String(raw.tagline || '').trim(),
       url: url,
       category: String(raw.category || '생활툴').trim(),
       badges: badges,
       author: String(raw.author || '').trim(),
-      author_url: safeUrl(raw.author_url)
+      author_url: safeUrl(raw.author_url),
+      added: added,
+      score: score,
+      rank: 0,
+      isNew: isNewApp(added),
+      _i: idx
     };
   }
 
@@ -513,10 +592,22 @@ window.addEventListener('unhandledrejection', function (e) { try { window.__pkEr
     return state.cat !== '전체' || state.badges.length > 0 || state.q.trim() !== '';
   }
 
+  function shareUrlFor(id) {
+    return SITE_URL + '?ref=' + encodeURIComponent(id);
+  }
+
   function cardHtml(app, i) {
     var first = Array.from(app.name)[0] || '앱';
     var ck = catKey(app.category);
-    var badges = app.badges.map(function (b) {
+    var isRef = !!(refState.active && refState.id === app.id);
+    var rankBadge = (app.score > 0 && app.rank >= 1 && app.rank <= 3)
+      ? '<span class="rank-badge r' + app.rank + '" aria-label="응원·유입 랭킹 ' + app.rank + '위">' + (app.rank === 1 ? '🏆 ' : '') + app.rank + '위</span>'
+      : '';
+    var statusBadge = app.score > 0
+      ? ''
+      : '<span class="status-badge ' + (app.isNew ? 'new' : 'seed') + '" aria-label="아직 랭킹 점수 없음">' + (app.isNew ? 'NEW' : '시드') + '</span>';
+    var refBadge = isRef ? '<span class="ref-badge">📣 응원 링크 방문</span>' : '';
+    var badges = rankBadge + statusBadge + refBadge + app.badges.map(function (b) {
       return '<span class="badge ' + badgeKey(b) + '">' + esc(b) + '</span>';
     }).join('');
     var maker = '';
@@ -528,7 +619,7 @@ window.addEventListener('unhandledrejection', function (e) { try { window.__pkEr
     } else {
       maker = '<span class="maker"></span>';
     }
-    return '<article class="card" style="animation-delay:' + Math.min(i * 40, 200) + 'ms">' +
+    return '<article class="card' + (isRef ? ' is-ref' : '') + '" data-app-id="' + esc(app.id) + '" style="animation-delay:' + Math.min(i * 40, 200) + 'ms">' +
       '<div class="card-top">' +
         '<div class="app-icon cat-' + ck + '" aria-hidden="true">' + esc(first) + '</div>' +
         '<div class="card-title">' +
@@ -539,7 +630,10 @@ window.addEventListener('unhandledrejection', function (e) { try { window.__pkEr
       '<p class="tagline">' + esc(app.tagline) + '</p>' +
       '<div class="card-badges">' + badges + '</div>' +
       '<div class="card-foot">' + maker +
-        '<a class="btn go" href="' + esc(app.url) + '" target="_blank" rel="noopener noreferrer">앱 열기 <span class="arr" aria-hidden="true">↗</span></a>' +
+        '<div class="card-actions">' +
+          '<button class="btn outline small share-btn" type="button" data-share="' + esc(app.id) + '" aria-label="' + esc(app.name) + ' 공유 링크 복사">공유 링크 복사</button>' +
+          '<a class="btn go" href="' + esc(app.url) + '" target="_blank" rel="noopener noreferrer">앱 열기 <span class="arr" aria-hidden="true">↗</span></a>' +
+        '</div>' +
       '</div>' +
     '</article>';
   }
@@ -591,6 +685,15 @@ window.addEventListener('unhandledrejection', function (e) { try { window.__pkEr
     });
 
     var list = pool.filter(catMatch);
+    /* 응원 링크(?ref=)로 방문한 앱은 목록 맨 앞으로 옮겨 강조 */
+    if (refState.active) {
+      for (var ri = 0; ri < list.length; ri++) {
+        if (list[ri].id === refState.id) {
+          if (ri > 0) list.unshift(list.splice(ri, 1)[0]);
+          break;
+        }
+      }
+    }
     resultCount.innerHTML = (filtersActive() ? '' : '전체 ') + '<b>' + list.length + '</b>개 앱';
     resetBtn.hidden = !filtersActive();
 
@@ -610,6 +713,85 @@ window.addEventListener('unhandledrejection', function (e) { try { window.__pkEr
     qInput.value = '';
     chips.forEach(function (c) { c.setAttribute('aria-pressed', 'false'); });
     render();
+  }
+
+  /* ---------- 응원 링크(?ref=) 유입 추적 · 응원·유입 랭킹 ---------- */
+  function computeRanks() {
+    APPS.forEach(function (a) { a.rank = 0; });
+    var scored = APPS.filter(function (a) { return a.score > 0; })
+      .sort(function (a, b) { return b.score - a.score || a._i - b._i; });
+    var prevScore = null, prevRank = 0;
+    scored.forEach(function (a, idx) {
+      var r = (prevScore !== null && a.score === prevScore) ? prevRank : idx + 1;
+      a.rank = r; prevScore = a.score; prevRank = r;
+    });
+    /* score 내림차순(0점끼리는 apps.json 원래 순서 유지) */
+    APPS.sort(function (a, b) {
+      if (b.score !== a.score) return b.score - a.score;
+      return a._i - b._i;
+    });
+    rankActive = scored.length > 0;
+  }
+
+  function refSeenList() {
+    try {
+      var raw = sessionStorage.getItem(REF_SESSION_KEY);
+      var arr = raw ? JSON.parse(raw) : [];
+      return Array.isArray(arr) ? arr : [];
+    } catch (e) { return []; }
+  }
+  function markRefSeen(slug) {
+    try {
+      var arr = refSeenList();
+      if (arr.indexOf(slug) === -1) arr.push(slug);
+      sessionStorage.setItem(REF_SESSION_KEY, JSON.stringify(arr));
+    } catch (e) {}
+  }
+  function sendRefEvent(slug) {
+    var payload = { path: 'ref/' + slug, title: 'ref:' + slug, event: true };
+    var tries = 0;
+    (function attempt() {
+      try {
+        if (window.goatcounter && typeof window.goatcounter.count === 'function') {
+          window.goatcounter.count(payload);
+          return;
+        }
+      } catch (e) {}
+      if (tries++ < 60) setTimeout(attempt, 100);
+    })();
+  }
+  function handleRefFromUrl() {
+    var slug = '';
+    try { slug = String(new URLSearchParams(location.search).get('ref') || '').trim().toLowerCase(); } catch (e) {}
+    if (!slug) return;
+    if (!/^[a-z0-9_-]{1,48}$/.test(slug)) {
+      window.__pkRef = { slug: slug, valid: false, status: 'invalid' };
+      return;
+    }
+    var app = null;
+    for (var i = 0; i < APPS.length; i++) { if (APPS[i].id === slug) { app = APPS[i]; break; } }
+    if (!app) {
+      window.__pkRef = { slug: slug, valid: false, status: 'unknown' };
+      return;
+    }
+
+    refState.active = true;
+    refState.id = slug;
+    if (refBanner) refBanner.hidden = false;
+
+    var status;
+    if (refSeenList().indexOf(slug) !== -1) {
+      status = 'duplicate';               /* 같은 세션에서 이미 집계 → 중복 전송 안 함 */
+    } else {
+      markRefSeen(slug);
+      if (window.PK_IGNORE_VISIT) {
+        status = 'ignored';               /* ?me=1 등 본인·자동화 제외 */
+      } else {
+        sendRefEvent(slug);
+        status = 'sent';
+      }
+    }
+    window.__pkRef = { slug: slug, valid: true, status: status, appId: app.id };
   }
 
   /* 탭 */
@@ -700,22 +882,28 @@ window.addEventListener('unhandledrejection', function (e) { try { window.__pkEr
   /* 복사 */
   var tplText = $('#tpl').textContent;
   var copyBtn = $('#copyBtn');
+  function legacyCopy(text) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.top = '-1000px'; ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select(); ta.setSelectionRange(0, text.length);
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return ok;
+    } catch (err) { return false; }
+  }
   function copyText(text) {
     if (navigator.clipboard && window.isSecureContext) {
-      return navigator.clipboard.writeText(text);
+      return navigator.clipboard.writeText(text).catch(function () {
+        if (legacyCopy(text)) return;
+        throw new Error('copy failed');
+      });
     }
     return new Promise(function (resolve, reject) {
-      try {
-        var ta = document.createElement('textarea');
-        ta.value = text;
-        ta.setAttribute('readonly', '');
-        ta.style.position = 'fixed'; ta.style.top = '-1000px'; ta.style.opacity = '0';
-        document.body.appendChild(ta);
-        ta.select(); ta.setSelectionRange(0, text.length);
-        var ok = document.execCommand('copy');
-        document.body.removeChild(ta);
-        if (ok) resolve(); else reject(new Error('copy failed'));
-      } catch (err) { reject(err); }
+      if (legacyCopy(text)) resolve(); else reject(new Error('copy failed'));
     });
   }
   copyBtn.addEventListener('click', function () {
@@ -733,6 +921,31 @@ window.addEventListener('unhandledrejection', function (e) { try { window.__pkEr
     });
   });
 
+  /* 공유 링크 복사 (응원·유입 랭킹) */
+  document.addEventListener('click', function (e) {
+    var shareBtn = e.target.closest ? e.target.closest('[data-share]') : null;
+    if (!shareBtn) return;
+    var shareUrl = shareUrlFor(shareBtn.getAttribute('data-share'));
+    copyText(shareUrl).then(function () {
+      showToast('응원 링크 복사됨! 이 링크로 방문자가 오면 랭킹이 올라가요 🚀');
+      shareBtn.textContent = '복사됨 ✓';
+      setTimeout(function () { shareBtn.textContent = '공유 링크 복사'; }, 1800);
+    }).catch(function () {
+      showToast('자동 복사가 안 됐어요. 열린 창에서 링크를 복사해 주세요.');
+      try { window.prompt('공유 링크를 복사해 주세요', shareUrl); } catch (err) {}
+    });
+  });
+
+  /* 응원 배너 닫기 → 배너 숨김 + 카드 강조·최상단 고정 해제 */
+  if (refBannerClose) {
+    refBannerClose.addEventListener('click', function () {
+      refState.active = false;
+      refState.id = '';
+      if (refBanner) refBanner.hidden = true;
+      render();
+    });
+  }
+
   /* 구글 폼 주소가 생기면 모달에 버튼 추가 */
   if (FORM_URL) {
     var fs = $('#formSlot');
@@ -746,6 +959,8 @@ window.addEventListener('unhandledrejection', function (e) { try { window.__pkEr
     .then(function (data) {
       var raw = Array.isArray(data) ? data : (data && Array.isArray(data.apps) ? data.apps : []);
       APPS = raw.map(normalize).filter(Boolean);
+      computeRanks();
+      handleRefFromUrl();
       render();
     })
     .catch(function (err) {

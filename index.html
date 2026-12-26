@@ -273,8 +273,6 @@ a{color:inherit}
   margin:0;padding:12px 14px 14px;font-family:inherit;font-size:13.5px;line-height:1.75;color:var(--text);
   white-space:pre-wrap;word-break:keep-all;user-select:all;-webkit-user-select:all;
 }
-.modal-alt{display:flex;flex-direction:column;align-items:flex-start;gap:9px;margin-top:14px;padding-top:14px;border-top:1px dashed var(--line)}
-.modal-alt p{margin:0;font-size:13.5px;color:var(--muted);word-break:keep-all}
 .modal-foot{margin:14px 0 0;font-size:12.5px;color:var(--muted);line-height:1.6;word-break:keep-all}
 #formSlot{display:flex;flex-direction:column;align-items:stretch;gap:9px;margin-bottom:14px}
 #formSlot[hidden]{display:none}
@@ -352,7 +350,7 @@ a{color:inherit}
   <div class="wrap">
     <div class="foot-brand"><span class="brand-mark" aria-hidden="true">1</span><span>오늘의 1인앱</span></div>
     <p class="foot-note">운영 안내: 이 사이트는 제작자가 만든 외부 링크를 소개하는 큐레이션 보드입니다. 앱 내 결제·데이터·문제는 각 제작자 서비스 기준을 따릅니다.</p>
-    <p class="foot-note">앱 등록·내리기 문의: 스레드 <a href="https://www.threads.com/@fromkei8282" target="_blank" rel="noopener noreferrer">@fromkei8282</a></p>
+    <p class="foot-note">앱 등록·내리기 문의: ‘내 앱 무료로 올리기’ 구글 폼으로 받아요.</p>
   </div>
 </footer>
 
@@ -366,7 +364,7 @@ a{color:inherit}
 
     <div id="formSlot" hidden>
       <a class="btn primary" id="formLink" target="_blank" rel="noopener noreferrer">30초 등록 · 구글 폼 열기 <span class="arr" aria-hidden="true">↗</span></a>
-      <p>폼이 안 열리면 아래 4줄 양식을 복사해 스레드 <a href="https://www.threads.com/@fromkei8282" target="_blank" rel="noopener noreferrer">@fromkei8282</a> DM으로 보내 주세요.</p>
+      <p>폼이 안 열리면 아래 4줄 양식을 복사해 두세요. 새 공식 채널이 열리면 안내할게요.</p>
     </div>
 
     <div class="tpl-box">
@@ -379,11 +377,6 @@ a{color:inherit}
 · 링크(URL):
 · 한 줄 소개:
 · 카테고리 (게임 / 생활툴 / AI·자동화 / 학습):</pre>
-    </div>
-
-    <div class="modal-alt">
-      <p>양식 복사가 귀찮다면 스레드 DM으로 앱 링크만 보내 주셔도 돼요.</p>
-      <a class="btn outline" href="https://www.threads.com/@fromkei8282" target="_blank" rel="noopener noreferrer">스레드 @fromkei8282 열기 <span class="arr" aria-hidden="true">↗</span></a>
     </div>
 
     <p class="modal-foot">등록은 무료이고, 올라간 뒤에 내려 달라고 하시면 바로 내려 드려요. 앱 소개는 외부 링크로만 연결돼요.</p>
@@ -726,7 +719,7 @@ window.addEventListener('unhandledrejection', function (e) { try { window.__pkEr
   }
   copyBtn.addEventListener('click', function () {
     copyText(tplText).then(function () {
-      showToast('양식이 복사됐어요. 스레드에 붙여넣어 보내 주세요!');
+      showToast('양식이 복사됐어요. 새 공식 스레드 채널이 열리면 붙여넣어 보내 주세요!');
       var old = copyBtn.textContent;
       copyBtn.textContent = '복사됨 ✓';
       setTimeout(function () { copyBtn.textContent = old; }, 2000);

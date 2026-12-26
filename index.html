@@ -190,11 +190,9 @@ a{color:inherit}
 }
 .badge::before{content:"";width:5px;height:5px;border-radius:50%;background:currentColor}
 .badge.free{background:rgba(16,185,129,.14);color:#087a55}
-.badge.noads{background:rgba(59,130,246,.14);color:#1d5fd0}
 .badge.web{background:rgba(245,158,11,.17);color:#94570a}
 @media (prefers-color-scheme: dark){
   .badge.free{color:#6ee7b7}
-  .badge.noads{color:#93c5fd}
   .badge.web{color:#fcd34d}
   .badge{background:rgba(255,255,255,.08)}
 }
@@ -331,7 +329,6 @@ a{color:inherit}
       </label>
       <div class="badge-filters" role="group" aria-label="배지 필터">
         <button class="chip" type="button" data-badge="무료" aria-pressed="false">무료</button>
-        <button class="chip" type="button" data-badge="광고 없음" aria-pressed="false">광고 없음</button>
         <button class="chip" type="button" data-badge="웹 체험" aria-pressed="false">웹 체험</button>
       </div>
     </div>
@@ -381,7 +378,7 @@ a{color:inherit}
 · 카테고리 (게임 / 생활툴 / AI·자동화 / 학습):
 · 무료/유료 (무료 / 부분 무료 / 유료):
 · 닉네임 (선택, 카드에 표시):
-· 광고·웹 체험 (선택, 예: 광고 없음 / 브라우저에서 바로 됨):</pre>
+· 웹 체험 (선택, 예: 브라우저에서 바로 됨):</pre>
     </div>
 
     <div class="modal-alt">
@@ -449,7 +446,7 @@ window.addEventListener('unhandledrejection', function (e) { try { window.__pkEr
   var FORM_URL = '';
 
   var CATS = ['전체', '게임', '생활툴', 'AI/자동화', '학습'];
-  var BADGES = ['무료', '광고 없음', '웹 체험'];
+  var BADGES = ['무료', '웹 체험'];
   var state = { cat: '전체', badges: [], q: '' };
   var APPS = [];
   var loadFailed = false;
@@ -481,7 +478,7 @@ window.addEventListener('unhandledrejection', function (e) { try { window.__pkEr
     return { '게임': 'game', '생활툴': 'life', 'AI/자동화': 'ai', '학습': 'learn' }[cat] || 'etc';
   }
   function badgeKey(b) {
-    return { '무료': 'free', '광고 없음': 'noads', '웹 체험': 'web' }[b] || 'etc';
+    return { '무료': 'free', '웹 체험': 'web' }[b] || 'etc';
   }
   function safeUrl(u) {
     return (typeof u === 'string' && /^https?:\/\//i.test(u.trim())) ? u.trim() : '';

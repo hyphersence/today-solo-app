@@ -63,7 +63,7 @@
 var FORM_URL = 'https://docs.google.com/forms/d/e/.../viewform';
 ```
 
-- 공식 스레드 채널: `[새 공식 스레드 계정]` (새 계정 확정 후 채움)
+- 공식 스레드 채널: @todays1app (https://www.threads.com/@todays1app)
 
 ## 2주 검증 기준 (2026-12-26 ~ 2027-01-09)
 

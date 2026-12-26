@@ -350,7 +350,7 @@ a{color:inherit}
   <div class="wrap">
     <div class="foot-brand"><span class="brand-mark" aria-hidden="true">1</span><span>오늘의 1인앱</span></div>
     <p class="foot-note">운영 안내: 이 사이트는 제작자가 만든 외부 링크를 소개하는 큐레이션 보드입니다. 앱 내 결제·데이터·문제는 각 제작자 서비스 기준을 따릅니다.</p>
-    <p class="foot-note">앱 등록·내리기 문의: ‘내 앱 무료로 올리기’ 구글 폼으로 받아요.</p>
+    <p class="foot-note">앱 등록·내리기 문의: ‘내 앱 무료로 올리기’ 구글 폼 또는 <a href="https://www.threads.com/@todays1app" target="_blank" rel="noopener noreferrer">스레드 @todays1app</a> DM으로 받아요.</p>
   </div>
 </footer>
 
@@ -364,7 +364,8 @@ a{color:inherit}
 
     <div id="formSlot" hidden>
       <a class="btn primary" id="formLink" target="_blank" rel="noopener noreferrer">30초 등록 · 구글 폼 열기 <span class="arr" aria-hidden="true">↗</span></a>
-      <p>폼이 안 열리면 아래 4줄 양식을 복사해 두세요. 새 공식 채널이 열리면 안내할게요.</p>
+      <p>폼이 안 열리면 아래 4줄 양식을 복사해 스레드 @todays1app DM으로 보내 주세요.</p>
+      <a class="btn outline small" href="https://www.threads.com/@todays1app" target="_blank" rel="noopener noreferrer">스레드 @todays1app 열기 <span class="arr" aria-hidden="true">↗</span></a>
     </div>
 
     <div class="tpl-box">
@@ -719,7 +720,7 @@ window.addEventListener('unhandledrejection', function (e) { try { window.__pkEr
   }
   copyBtn.addEventListener('click', function () {
     copyText(tplText).then(function () {
-      showToast('양식이 복사됐어요. 새 공식 스레드 채널이 열리면 붙여넣어 보내 주세요!');
+      showToast('양식이 복사됐어요. @todays1app DM으로 붙여넣어 보내 주세요!');
       var old = copyBtn.textContent;
       copyBtn.textContent = '복사됨 ✓';
       setTimeout(function () { copyBtn.textContent = old; }, 2000);

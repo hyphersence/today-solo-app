@@ -600,7 +600,7 @@ window.addEventListener('unhandledrejection', function (e) { try { window.__pkEr
     });
 
     var list = pool.filter(catMatch);
-    resultCount.innerHTML = (filtersActive() ? '' : '전체 ') + '<b>' + list.length + '</b>개 앱' + (filtersActive() ? ' 찾음' : '');
+    resultCount.innerHTML = (filtersActive() ? '' : '전체 ') + '<b>' + list.length + '</b>개 앱';
     resetBtn.hidden = !filtersActive();
 
     if (!list.length) {

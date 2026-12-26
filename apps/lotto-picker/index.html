@@ -1,0 +1,770 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0e22">
+<title>금주 로또 번호 — 이번 주 로또 6/45 번호 뽑기 | 오늘의 1인앱</title>
+<meta name="description" content="이번 주 회차와 토요일 20시 마감까지 남은 시간을 세고, 5게임 한 번에 뽑기·고정수·보관함까지 담은 로또 6/45 번호 생성기.">
+<meta property="og:site_name" content="오늘의 1인앱">
+<meta property="og:title" content="금주 로또 번호 — 이번 주 로또 6/45 번호 뽑기">
+<meta property="og:description" content="이번 주 회차와 토요일 20시 마감까지 남은 시간을 세고, 5게임 한 번에 뽑기·고정수·보관함까지 담은 로또 6/45 번호 생성기.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://hyphersence.github.io/today-solo-app/apps/lotto-picker/">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://hyphersence.github.io/today-solo-app/apps/lotto-picker/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="금주 로또 번호 — 이번 주 로또 6/45 번호 뽑기">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="금주 로또 번호 — 이번 주 로또 6/45 번호 뽑기">
+<meta name="twitter:description" content="이번 주 회차와 토요일 20시 마감까지 남은 시간을 세고, 5게임 한 번에 뽑기·고정수·보관함까지 담은 로또 6/45 번호 생성기.">
+<meta name="twitter:image" content="https://hyphersence.github.io/today-solo-app/apps/lotto-picker/og-image.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon.png?v=1">
+<link rel="apple-touch-icon" sizes="180x180" href="icon.png?v=1">
+<style id="tsa-back-css">
+html,body{overflow-x:clip}
+.tsa-back{width:100%;align-self:stretch;flex:0 0 auto;position:relative;z-index:900;display:flex;align-items:center;gap:6px;height:26px;padding:0 8px;background:#0f172a;color:#dbe4f5;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;font-size:11.5px;font-weight:700;letter-spacing:-.01em;line-height:1;box-sizing:border-box}
+.tsa-back a{display:inline-flex;align-items:center;gap:4px;height:26px;padding:0 4px;color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
+.tsa-back a:active{opacity:.7}
+.tsa-back .tsa-back-cat{margin-left:auto;font-weight:600;opacity:.62;white-space:nowrap}
+</style>
+<style>
+/* 금주 로또 번호 — 밤의 추첨 방송 스튜디오. 전광판에 이번 주 회차가 뜨고,
+   유리 트레이 안에서 공이 차례로 멈춘다. 회차·마감 시각은 오늘 날짜에서 계산한다.
+   어둡게가 기본(무대), 밝게는 같은 스튜디오의 주간 조명. */
+:root{
+  --bg:#0b0e22; --bg2:#141935; --glow:#2c3475;
+  --ink:#f4f1e6; --muted:#9aa1c9; --line:rgba(255,255,255,.13);
+  --panel:rgba(255,255,255,.055); --panel2:rgba(255,255,255,.09);
+  --gold:#ffcf5c; --gold2:#f39c1f; --gold-ink:#221600; --board:#ffcf5c;
+  --sheet-bg:#181c3e; --mid:#39406b; --mid-ink:#e8ebff; --warn:#ffd166;
+  --ball-shadow:rgba(0,0,0,.45);
+  --glass-in:inset 0 2px 0 rgba(255,255,255,.10), inset 0 -14px 24px rgba(0,0,0,.20);
+  --c1:#f6b600; --c1i:#2a1e00;
+  --c2:#1b74cf; --c2i:#ffffff;
+  --c3:#d63a40; --c3i:#ffffff;
+  --c4:#6a7383; --c4i:#ffffff;
+  --c5:#1a8a49; --c5i:#ffffff;
+}
+@media (prefers-color-scheme: light){
+  :root{
+    --bg:#f4f0e6; --bg2:#ffffff; --glow:#ffffff;
+    --ink:#171a33; --muted:#5f6788; --line:rgba(23,26,51,.13);
+    --panel:#ffffff; --panel2:#ffffff;
+    --gold:#f2b32c; --gold2:#e89412; --gold-ink:#2a1c00; --board:#8a4f00;
+    --sheet-bg:#ffffff; --mid:#c9d0e8; --mid-ink:#3d4368; --warn:#9b5200;
+    --ball-shadow:rgba(23,26,51,.18);
+    --glass-in:inset 0 -10px 18px rgba(23,26,51,.06);
+  }
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; min-height:100vh;
+  font-family:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo',sans-serif;
+  color:var(--ink);
+  background:radial-gradient(120% 55% at 50% -8%, var(--glow) 0%, rgba(0,0,0,0) 60%), var(--bg);
+  padding-bottom:calc(44px + env(safe-area-inset-bottom));
+}
+body.locked{overflow:hidden}
+.wrap{max-width:460px;margin:0 auto;padding:22px 16px 0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* header */
+.head{text-align:center;padding:4px 0 12px}
+.kicker{margin:0 0 4px;font-size:13px;font-weight:600;color:var(--muted);letter-spacing:.02em}
+.roundline{display:flex;justify-content:center;align-items:baseline;gap:6px;line-height:1}
+.round-pre{font-family:'Jua','Pretendard',sans-serif;font-size:18px;color:var(--muted)}
+.round-num{font-family:'DSEG7 Classic','Pretendard',sans-serif;font-size:clamp(42px,12vw,54px);color:var(--board);letter-spacing:2px;text-shadow:0 0 18px rgba(255,207,92,.35)}
+@media (prefers-color-scheme: light){ .round-num{text-shadow:none} }
+.deadline{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:8px;margin-top:10px;font-size:13px;color:var(--muted)}
+.cd{display:inline-block;padding:4px 11px;border-radius:999px;background:var(--gold);color:var(--gold-ink);font-weight:700;font-size:12.5px;white-space:nowrap}
+
+/* machine */
+.machine{position:relative;margin:6px 0 12px}
+.spin-glow{
+  position:absolute; inset:-10px; border-radius:34px; z-index:0; pointer-events:none;
+  background:conic-gradient(from 0deg, rgba(255,255,255,0) 0 62%, rgba(255,207,92,.55) 80%, rgba(255,255,255,0) 100%);
+  filter:blur(22px); opacity:.28; animation:turn 9s linear infinite;
+}
+.machine.rolling .spin-glow{animation-duration:.9s;opacity:.6}
+@keyframes turn{to{transform:rotate(360deg)}}
+.glass{
+  position:relative; z-index:1;
+  background:linear-gradient(180deg, var(--panel2), var(--panel));
+  border:1px solid var(--line); border-radius:30px; padding:16px 14px;
+  box-shadow:var(--glass-in), 0 18px 40px -22px rgba(0,0,0,.6);
+  overflow:hidden;
+}
+.glass::before{
+  content:""; position:absolute; left:0; right:0; top:0; height:42%;
+  background:linear-gradient(180deg, rgba(255,255,255,.12), rgba(255,255,255,0));
+  pointer-events:none;
+}
+.tray{position:relative; display:grid; grid-template-columns:repeat(6,1fr); gap:clamp(6px,1.8vw,10px);}
+.tray.rows{grid-template-columns:1fr; gap:8px}
+.game-row{display:grid; grid-template-columns:16px repeat(6,1fr); gap:clamp(4px,1.2vw,8px); align-items:center}
+.row-tag{font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:15px; color:var(--muted); text-align:center}
+
+.ball{
+  position:relative; display:grid; place-items:center; aspect-ratio:1/1; width:100%; border-radius:50%;
+  font-family:'Barlow Condensed','Pretendard',sans-serif; font-weight:700;
+  font-size:clamp(22px,6.6vw,28px); line-height:1; letter-spacing:.01em;
+  color:var(--bi); background:var(--bb); overflow:hidden;
+  box-shadow:inset 0 -6px 9px rgba(0,0,0,.24), inset 0 5px 7px rgba(255,255,255,.42), 0 4px 8px -2px var(--ball-shadow);
+}
+.ball::before{content:""; position:absolute; left:17%; top:7%; width:44%; height:28%; border-radius:50%; background:rgba(255,255,255,.5); transform:rotate(-16deg); filter:blur(1px)}
+.ball.b1{--bb:var(--c1); --bi:var(--c1i)}
+.ball.b2{--bb:var(--c2); --bi:var(--c2i)}
+.ball.b3{--bb:var(--c3); --bi:var(--c3i)}
+.ball.b4{--bb:var(--c4); --bi:var(--c4i)}
+.ball.b5{--bb:var(--c5); --bi:var(--c5i)}
+.ball.b0{--bb:var(--mid); --bi:var(--mid-ink)}
+.ball.blank{background:transparent; color:var(--muted); border:2px dashed var(--line); box-shadow:none; font-size:clamp(16px,4.8vw,20px)}
+.ball.blank::before{display:none}
+.ball.land{animation:ballpop .36s cubic-bezier(.2,1.5,.4,1) both}
+@keyframes ballpop{0%{transform:scale(.5); opacity:.3} 60%{transform:scale(1.12)} 100%{transform:scale(1); opacity:1}}
+.ball.sm{
+  font-size:clamp(13px,4vw,17px);
+  box-shadow:inset 0 -3px 5px rgba(0,0,0,.22), inset 0 3px 4px rgba(255,255,255,.4), 0 2px 4px -1px var(--ball-shadow);
+}
+
+.tag{margin:10px 0 0; text-align:center; font-size:12.5px; color:var(--muted); min-height:1.2em}
+
+/* controls */
+.seg{display:flex; gap:4px; background:var(--panel); border:1px solid var(--line); border-radius:999px; padding:4px; margin:0 0 10px}
+.seg button{flex:1; min-height:44px; border:0; border-radius:999px; background:transparent; color:var(--muted); font:inherit; font-weight:700; font-size:15px; cursor:pointer}
+.seg button.on{background:var(--ink); color:var(--bg)}
+.seg .price{font-weight:600; font-size:12px; opacity:.7}
+.draw-btn{
+  display:block; width:100%; min-height:62px; border:0; border-radius:999px;
+  font-family:'Jua','Pretendard',sans-serif; font-size:23px; letter-spacing:.02em;
+  color:var(--gold-ink); background:linear-gradient(180deg,#ffdb75,var(--gold2));
+  box-shadow:0 10px 24px -10px rgba(243,156,31,.65), inset 0 2px 0 rgba(255,255,255,.55), inset 0 -3px 0 rgba(0,0,0,.12);
+  cursor:pointer; transition:transform .08s;
+}
+.draw-btn:active{transform:scale(.97)}
+.draw-btn:disabled{opacity:.75}
+.row2{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:10px}
+.ghost{min-height:46px; border:1px solid var(--line); border-radius:14px; background:var(--panel); color:var(--ink); font:inherit; font-weight:600; font-size:14px; cursor:pointer; padding:0 10px}
+.ghost:active{transform:scale(.98)}
+.ghost:disabled{opacity:.45}
+.ghost.saved{background:var(--gold); color:var(--gold-ink); border-color:transparent}
+
+/* shelf */
+.shelf{margin-top:26px}
+.shelf-head{display:flex; align-items:baseline; justify-content:space-between; margin-bottom:10px}
+.shelf-head h2{margin:0; font-size:16px; font-weight:700}
+#shelfCount{font-size:13px; color:var(--muted)}
+.picks{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:10px}
+.pick{position:relative; background:var(--panel); border:1px solid var(--line); border-radius:18px; padding:12px}
+.pick-top{display:flex; align-items:baseline; gap:8px; margin-bottom:6px; padding-right:34px}
+.pick-round{font-weight:700; font-size:13px; color:var(--ink)}
+.pick-time{font-size:12px; color:var(--muted)}
+.del{position:absolute; top:2px; right:2px; width:44px; height:44px; border:0; background:transparent; color:var(--muted); font-size:22px; line-height:1; cursor:pointer}
+.pick-balls{display:grid; grid-template-columns:repeat(6,1fr); gap:6px}
+.pick-row{display:grid; grid-template-columns:14px repeat(6,1fr); gap:5px; align-items:center; max-width:300px}
+.pick-row + .pick-row{margin-top:6px}
+.empty{margin:0; font-size:13.5px; color:var(--muted); line-height:1.6}
+
+.foot{margin-top:28px; padding-top:16px; border-top:1px solid var(--line); font-size:12px; color:var(--muted); line-height:1.7}
+.foot p{margin:0}
+
+/* fixed number sheet */
+.sheet-wrap{position:fixed; inset:0; z-index:50; display:none; align-items:flex-end; justify-content:center}
+.sheet-wrap.open{display:flex}
+.sheet-back{position:absolute; inset:0; background:rgba(5,7,20,.6)}
+.sheet{position:relative; width:100%; max-width:460px; max-height:88vh; overflow:auto; background:var(--sheet-bg); border-radius:24px 24px 0 0; padding:18px 16px calc(16px + env(safe-area-inset-bottom)); box-shadow:0 -18px 40px -12px rgba(0,0,0,.5); animation:sheetup .22s ease-out}
+@keyframes sheetup{from{transform:translateY(24px); opacity:.4} to{transform:none; opacity:1}}
+.sheet-head h2{margin:0 0 4px; font-size:18px}
+.sheet-head p{margin:0 0 12px; font-size:13px; color:var(--muted); line-height:1.5}
+.num-grid{display:grid; grid-template-columns:repeat(7,1fr); gap:5px}
+.nbtn{min-height:46px; border-radius:12px; border:1px solid var(--line); background:transparent; color:var(--ink); font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:18px; cursor:pointer; padding:0}
+.nbtn.b1{--bb:var(--c1); --bi:var(--c1i)}
+.nbtn.b2{--bb:var(--c2); --bi:var(--c2i)}
+.nbtn.b3{--bb:var(--c3); --bi:var(--c3i)}
+.nbtn.b4{--bb:var(--c4); --bi:var(--c4i)}
+.nbtn.b5{--bb:var(--c5); --bi:var(--c5i)}
+.nbtn.sel{background:var(--bb); color:var(--bi); border-color:transparent; box-shadow:inset 0 -3px 0 rgba(0,0,0,.18)}
+.sheet-msg{min-height:1.3em; margin:10px 2px 0; font-size:12.5px; text-align:center; color:var(--warn)}
+.sheet-foot{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:10px}
+.done{min-height:48px; border:0; border-radius:14px; background:var(--gold); color:var(--gold-ink); font:inherit; font-weight:700; font-size:15px; cursor:pointer}
+
+@media (prefers-reduced-motion: reduce){
+  .spin-glow{animation:none}
+  .ball.land{animation:none}
+  .sheet{animation:none}
+}
+</style>
+</head>
+<body>
+<div class="tsa-back" role="navigation" aria-label="오늘의 1인앱으로 돌아가기"><a href="../../">← 오늘의 1인앱</a><span class="tsa-back-cat">생활툴 · 오늘의 1인앱</span></div>
+<main class="wrap">
+  <header class="head">
+    <p class="kicker">이번 주 로또 6/45</p>
+    <div class="roundline">
+      <span class="round-pre">제</span><span class="round-num" id="roundNo">1256</span><span class="round-pre">회</span>
+    </div>
+    <div class="deadline">
+      <span>토요일 20:00 판매 마감 · 추첨 20:45</span>
+      <span class="cd" id="countdown"></span>
+    </div>
+  </header>
+
+  <section class="machine" id="machine" aria-label="이번 주 번호">
+    <div class="spin-glow" aria-hidden="true"></div>
+    <div class="glass">
+      <div class="tray" id="tray"></div>
+    </div>
+    <p class="tag" id="modeTag"></p>
+  </section>
+
+  <div class="seg" role="group" aria-label="게임 수">
+    <button type="button" id="m1" class="on" aria-pressed="true">1게임</button>
+    <button type="button" id="m5" aria-pressed="false">5게임 <span class="price">5,000원</span></button>
+  </div>
+
+  <button type="button" class="draw-btn" id="drawBtn">번호 뽑기</button>
+
+  <div class="row2">
+    <button type="button" class="ghost" id="fixedBtn">고정수 고르기</button>
+    <button type="button" class="ghost" id="saveBtn" disabled>이 번호 저장</button>
+  </div>
+
+  <section class="shelf">
+    <div class="shelf-head">
+      <h2>뽑아 둔 번호</h2>
+      <span id="shelfCount"></span>
+    </div>
+    <ul class="picks" id="picks"></ul>
+    <p class="empty" id="shelfEmpty">마음에 드는 번호가 나오면 ‘이 번호 저장’을 눌러 두세요.</p>
+  </section>
+
+  <footer class="foot">
+    <p>번호는 무작위로 뽑혀요. 어떤 조합이든 1등 확률은 1/8,145,060으로 같아요.</p>
+    <p>1게임 1,000원 · 판매는 토요일 20:00까지, 추첨은 20:45</p>
+  </footer>
+</main>
+
+<div class="sheet-wrap" id="sheetWrap" hidden>
+  <div class="sheet-back" id="sheetBack"></div>
+  <section class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <header class="sheet-head">
+      <h2 id="sheetTitle">고정수 고르기</h2>
+      <p>뽑을 때 꼭 들어갈 번호예요. 최대 5개까지 고를 수 있어요.</p>
+    </header>
+    <div class="num-grid" id="numGrid"></div>
+    <p class="sheet-msg" id="sheetMsg" aria-live="polite"></p>
+    <div class="sheet-foot">
+      <button type="button" class="ghost" id="fixedClear">고른 번호 지우기</button>
+      <button type="button" class="done" id="fixedDone">완료</button>
+    </div>
+  </section>
+</div>
+<p class="sr" id="live" aria-live="polite"></p>
+
+<script>
+(function () {
+  'use strict';
+
+  var START = Date.UTC(2002, 11, 7);  // 1회 추첨일
+  var WEEK = 7 * 86400000;
+
+  function lsGet(k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } }
+  function lsSet(k, v) { try { window.localStorage.setItem(k, v); } catch (e) {} }
+  function lsDel(k) { try { window.localStorage.removeItem(k); } catch (e) {} }
+  function lsKeys() {
+    var a = [];
+    try { for (var i = 0; i < window.localStorage.length; i++) { var k = window.localStorage.key(i); if (k) a.push(k); } } catch (e) {}
+    return a;
+  }
+  function rnd(n) {
+    if (window.crypto && window.crypto.getRandomValues) {
+      var a = new Uint32Array(1); window.crypto.getRandomValues(a); return a[0] % n;
+    }
+    return Math.floor(Math.random() * n);
+  }
+  function $(id) { return document.getElementById(id); }
+
+  var roundNoEl = $('roundNo'), countdownEl = $('countdown');
+  var machineEl = $('machine'), trayEl = $('tray'), modeTagEl = $('modeTag');
+  var m1Btn = $('m1'), m5Btn = $('m5'), drawBtn = $('drawBtn');
+  var fixedBtn = $('fixedBtn'), saveBtn = $('saveBtn');
+  var picksEl = $('picks'), shelfCount = $('shelfCount'), shelfEmpty = $('shelfEmpty');
+  var sheetWrap = $('sheetWrap'), sheetBack = $('sheetBack'), numGrid = $('numGrid'), sheetMsg = $('sheetMsg');
+  var fixedClear = $('fixedClear'), fixedDone = $('fixedDone');
+  var liveEl = $('live');
+
+  var mode = lsGet('mode') === '5' ? 5 : 1;
+  var fixed = parseFixed(lsGet('fixed'));
+  var current = null;
+  var picks = [];
+  var curRound = 0;
+  var busy = false;
+  var saveTimer = null;
+
+  /* ---------- date / round ---------- */
+  function cutoffFor(now) {
+    var sat = new Date(now.getFullYear(), now.getMonth(), now.getDate() + ((6 - now.getDay() + 7) % 7), 20, 0, 0, 0);
+    while (sat.getTime() <= now.getTime()) {
+      sat = new Date(sat.getFullYear(), sat.getMonth(), sat.getDate() + 7, 20, 0, 0, 0);
+    }
+    return sat;
+  }
+  function roundOf(d) {
+    return Math.round((Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) - START) / WEEK) + 1;
+  }
+  function fmtCd(ms) {
+    if (ms <= 0) return '';
+    var m = Math.floor(ms / 60000);
+    var d = Math.floor(m / 1440), h = Math.floor((m - d * 1440) / 60), mm = m % 60;
+    if (d > 0) return '마감까지 ' + d + '일 ' + h + '시간';
+    if (h > 0) return '마감까지 ' + h + '시간 ' + mm + '분';
+    if (mm > 0) return '마감까지 ' + mm + '분';
+    return '곧 마감';
+  }
+  function refreshRound() {
+    var now = new Date();
+    var cut = cutoffFor(now);
+    curRound = roundOf(cut);
+    roundNoEl.textContent = String(curRound);
+    countdownEl.textContent = fmtCd(cut.getTime() - now.getTime());
+  }
+
+  /* ---------- balls ---------- */
+  function bclass(n) { return n <= 10 ? 'b1' : n <= 20 ? 'b2' : n <= 30 ? 'b3' : n <= 40 ? 'b4' : 'b5'; }
+  function ballSpan(n, extra) {
+    var el = document.createElement('span');
+    el.className = 'ball' + (extra ? ' ' + extra : '');
+    if (n == null) {
+      el.classList.add('blank');
+      el.textContent = '?';
+    } else {
+      el.classList.add(bclass(n));
+      el.textContent = String(n);
+    }
+    return el;
+  }
+  function rollBall() {
+    var el = document.createElement('span');
+    el.className = 'ball spin b0';
+    el.textContent = String(1 + rnd(45));
+    return el;
+  }
+
+  function validNums(a) {
+    if (!Array.isArray(a) || a.length !== 6) return false;
+    var seen = {};
+    for (var i = 0; i < a.length; i++) {
+      var n = a[i];
+      if (typeof n !== 'number' || n < 1 || n > 45 || Math.floor(n) !== n || seen[n]) return false;
+      seen[n] = true;
+    }
+    return true;
+  }
+  function validResult(d) {
+    if (!d || (d.m !== 1 && d.m !== 5)) return false;
+    if (d.m === 1) return validNums(d.n);
+    if (!Array.isArray(d.g) || d.g.length !== 5) return false;
+    for (var i = 0; i < 5; i++) if (!validNums(d.g[i])) return false;
+    return true;
+  }
+  function loadLast() {
+    try {
+      var d = JSON.parse(lsGet('last') || 'null');
+      return validResult(d) ? d : null;
+    } catch (e) { return null; }
+  }
+  function parseFixed(s) {
+    var out = [];
+    if (!s) return out;
+    String(s).split(',').forEach(function (t) {
+      var n = parseInt(t, 10);
+      if (n >= 1 && n <= 45 && out.indexOf(n) < 0) out.push(n);
+    });
+    out.sort(function (a, b) { return a - b; });
+    return out.slice(0, 5);
+  }
+
+  /* ---------- render ---------- */
+  function shownResult() {
+    return (current && current.m === mode) ? current : null;
+  }
+  function renderTag() {
+    var t = '';
+    var cur = shownResult();
+    if (cur) {
+      t = cur.m === 5 ? '5게임 · A~E 다섯 줄' : '1게임';
+      if (cur.f && cur.f.length) t = '반자동 · 고정수 ' + cur.f.join(', ') + ' 포함';
+    } else {
+      t = mode === 5 ? '버튼을 누르면 A~E 다섯 게임이 한 번에 나와요' : '버튼을 누르면 이번 주 번호 6개가 나와요';
+    }
+    modeTagEl.textContent = t;
+  }
+
+  function renderTray() {
+    trayEl.innerHTML = '';
+    trayEl.className = 'tray';
+    var cur = shownResult();
+    if (cur && cur.m === 5) {
+      trayEl.classList.add('rows');
+      cur.g.forEach(function (nums, i) {
+        var row = document.createElement('div'); row.className = 'game-row';
+        var lab = document.createElement('span'); lab.className = 'row-tag'; lab.textContent = 'ABCDE'[i];
+        row.appendChild(lab);
+        nums.forEach(function (n) { row.appendChild(ballSpan(n)); });
+        trayEl.appendChild(row);
+      });
+    } else if (cur) {
+      cur.n.forEach(function (n) { trayEl.appendChild(ballSpan(n)); });
+    } else if (mode === 5) {
+      trayEl.classList.add('rows');
+      for (var i = 0; i < 5; i++) {
+        var row = document.createElement('div'); row.className = 'game-row';
+        var lab = document.createElement('span'); lab.className = 'row-tag'; lab.textContent = 'ABCDE'[i];
+        row.appendChild(lab);
+        for (var j = 0; j < 6; j++) row.appendChild(ballSpan(null));
+        trayEl.appendChild(row);
+      }
+    } else {
+      for (var k = 0; k < 6; k++) trayEl.appendChild(ballSpan(null));
+    }
+    renderTag();
+  }
+
+  function updateSeg() {
+    m1Btn.classList.toggle('on', mode === 1);
+    m5Btn.classList.toggle('on', mode === 5);
+    m1Btn.setAttribute('aria-pressed', mode === 1 ? 'true' : 'false');
+    m5Btn.setAttribute('aria-pressed', mode === 5 ? 'true' : 'false');
+  }
+  function updateFixedBtn() {
+    fixedBtn.textContent = fixed.length ? ('고정수 ' + fixed.length + '개') : '고정수 고르기';
+  }
+
+  /* ---------- picks ---------- */
+  function fmtTime(at) {
+    if (!at) return '';
+    var d = new Date(at * 1000);
+    if (isNaN(d.getTime())) return '';
+    var mm = d.getMonth() + 1, dd = d.getDate();
+    var hh = d.getHours(), mi = d.getMinutes();
+    return mm + '/' + dd + ' ' + (hh < 10 ? '0' + hh : hh) + ':' + (mi < 10 ? '0' + mi : mi);
+  }
+  function loadPicks() {
+    picks = [];
+    lsKeys().forEach(function (k) {
+      if (k.indexOf('pick:') !== 0) return;
+      var raw = lsGet(k);
+      if (!raw) return;
+      try {
+        var d = JSON.parse(raw);
+        if (validResult(d)) picks.push({ key: k, d: d });
+      } catch (e) {}
+    });
+    picks.sort(function (a, b) { return (b.d.at || 0) - (a.d.at || 0); });
+  }
+  function sig(d) { return JSON.stringify([d.m, d.n || d.g]); }
+
+  function renderPicks() {
+    picksEl.innerHTML = '';
+    shelfCount.textContent = picks.length ? picks.length + '개' : '';
+    shelfEmpty.hidden = picks.length > 0;
+    picks.forEach(function (p) {
+      var li = document.createElement('li');
+      li.className = 'pick';
+      var top = document.createElement('div'); top.className = 'pick-top';
+      var r = document.createElement('span'); r.className = 'pick-round';
+      r.textContent = (p.d.r ? '제' + p.d.r + '회 · ' : '') + (p.d.m === 5 ? '5게임' : '1게임');
+      var tm = document.createElement('span'); tm.className = 'pick-time'; tm.textContent = fmtTime(p.d.at);
+      top.appendChild(r); top.appendChild(tm);
+      li.appendChild(top);
+
+      var del = document.createElement('button');
+      del.type = 'button'; del.className = 'del'; del.setAttribute('aria-label', '이 번호 지우기');
+      del.innerHTML = '&times;';
+      del.addEventListener('click', function () {
+        lsDel(p.key);
+        picks = picks.filter(function (q) { return q.key !== p.key; });
+        renderPicks();
+      });
+      li.appendChild(del);
+
+      if (p.d.m === 5) {
+        p.d.g.forEach(function (nums, i) {
+          var row = document.createElement('div'); row.className = 'pick-row';
+          var lab = document.createElement('span'); lab.className = 'row-tag'; lab.textContent = 'ABCDE'[i];
+          row.appendChild(lab);
+          nums.forEach(function (n) { row.appendChild(ballSpan(n, 'sm')); });
+          li.appendChild(row);
+        });
+      } else {
+        var row2 = document.createElement('div'); row2.className = 'pick-balls';
+        p.d.n.forEach(function (n) { row2.appendChild(ballSpan(n, 'sm')); });
+        li.appendChild(row2);
+      }
+      picksEl.appendChild(li);
+    });
+  }
+
+  /* ---------- draw ---------- */
+  function generate() {
+    var f = fixed.slice().sort(function (a, b) { return a - b; });
+    function one() {
+      var pool = [];
+      for (var i = 1; i <= 45; i++) if (f.indexOf(i) < 0) pool.push(i);
+      for (var k = pool.length - 1; k > 0; k--) {
+        var j = rnd(k + 1);
+        var t = pool[k]; pool[k] = pool[j]; pool[j] = t;
+      }
+      var out = f.concat(pool.slice(0, 6 - f.length));
+      out.sort(function (a, b) { return a - b; });
+      return out;
+    }
+    if (mode === 5) {
+      var games = [];
+      for (var i = 0; i < 5; i++) games.push(one());
+      var r5 = { r: curRound, m: 5, g: games };
+      if (f.length) r5.f = f;
+      return r5;
+    }
+    var r1 = { r: curRound, m: 1, n: one() };
+    if (f.length) r1.f = f;
+    return r1;
+  }
+
+  function announce(d) {
+    if (d.m === 5) liveEl.textContent = '5게임을 뽑았어요.';
+    else liveEl.textContent = d.n.join(', ') + '.';
+  }
+
+  function doDraw() {
+    if (busy) return;
+    busy = true;
+    drawBtn.disabled = true;
+    var prevLabel = drawBtn.textContent;
+    drawBtn.textContent = '뽑는 중…';
+    m1Btn.disabled = true; m5Btn.disabled = true; fixedBtn.disabled = true;
+    machineEl.classList.add('rolling');
+
+    var res = generate();
+    var reduce = false;
+    try { reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+
+    trayEl.innerHTML = '';
+    trayEl.className = 'tray' + (res.m === 5 ? ' rows' : '');
+    var slots = [];
+
+    function addSlots(nums) {
+      nums.forEach(function (n) {
+        var b = rollBall();
+        slots.push({ el: b, n: n, done: false });
+        return b;
+      });
+    }
+    if (res.m === 5) {
+      res.g.forEach(function (nums, gi) {
+        var row = document.createElement('div'); row.className = 'game-row';
+        var lab = document.createElement('span'); lab.className = 'row-tag'; lab.textContent = 'ABCDE'[gi];
+        row.appendChild(lab);
+        var startIdx = slots.length;
+        nums.forEach(function (n) {
+          var b = rollBall();
+          slots.push({ el: b, n: n, done: false });
+          row.appendChild(b);
+        });
+        trayEl.appendChild(row);
+      });
+    } else {
+      res.n.forEach(function (n) {
+        var b = rollBall();
+        slots.push({ el: b, n: n, done: false });
+        trayEl.appendChild(b);
+      });
+    }
+
+    var flipTimer = null;
+    if (!reduce) {
+      flipTimer = setInterval(function () {
+        for (var i = 0; i < slots.length; i++) {
+          if (!slots[i].done) slots[i].el.textContent = String(1 + rnd(45));
+        }
+      }, 65);
+    }
+
+    var base = reduce ? 0 : 520;
+    var gap = reduce ? 0 : (res.m === 5 ? 34 : 110);
+    slots.forEach(function (s, i) {
+      window.setTimeout(function () {
+        s.el.className = 'ball ' + bclass(s.n) + ' land';
+        s.el.textContent = String(s.n);
+        s.done = true;
+        beep(480 + i * 18);
+        if (i === slots.length - 1 && flipTimer) clearInterval(flipTimer);
+      }, base + i * gap);
+    });
+
+    var total = base + Math.max(0, slots.length - 1) * gap + (reduce ? 20 : 380);
+    window.setTimeout(function () {
+      if (flipTimer) clearInterval(flipTimer);
+      current = res;
+      lsSet('last', JSON.stringify(res));
+      machineEl.classList.remove('rolling');
+      busy = false;
+      drawBtn.disabled = false;
+      drawBtn.textContent = prevLabel;
+      m1Btn.disabled = false; m5Btn.disabled = false; fixedBtn.disabled = false;
+      saveBtn.disabled = false;
+      saveBtn.classList.remove('saved');
+      saveBtn.textContent = '이 번호 저장';
+      renderTag();
+      announce(res);
+    }, total);
+  }
+
+  function syncSaveBtn() {
+    var on = !!shownResult();
+    saveBtn.disabled = !on;
+    saveBtn.classList.remove('saved');
+    saveBtn.textContent = '이 번호 저장';
+  }
+
+  /* ---------- sound ---------- */
+  var ac = null, acTried = false;
+  function beep(freq) {
+    try {
+      if (!acTried) { acTried = true; if (typeof window.AudioContext === 'function') ac = new window.AudioContext(); }
+      if (!ac) return;
+      if (ac.state === 'suspended') ac.resume();
+      var o = ac.createOscillator(), g = ac.createGain();
+      o.type = 'triangle'; o.frequency.value = freq;
+      var t = ac.currentTime;
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(0.06, t + 0.01);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.12);
+      o.connect(g); g.connect(ac.destination);
+      o.start(t); o.stop(t + 0.14);
+    } catch (e) {}
+  }
+
+  /* ---------- save ---------- */
+  function saveCurrent() {
+    if (!current) return;
+    if (picks.some(function (p) { return sig(p.d) === sig(current); })) {
+      saveBtn.textContent = '이미 저장했어요';
+      saveBtn.classList.add('saved');
+      clearTimeout(saveTimer);
+      saveTimer = setTimeout(function () {
+        saveBtn.textContent = '이 번호 저장';
+        saveBtn.classList.remove('saved');
+      }, 1600);
+      return;
+    }
+    var nowSec = Math.floor(Date.now() / 1000);
+    var key = 'pick:' + nowSec + '-' + Math.random().toString(36).slice(2, 6);
+    var item = JSON.parse(JSON.stringify(current));
+    item.at = nowSec;
+    if (!item.r) item.r = curRound;
+    lsSet(key, JSON.stringify(item));
+    picks.push({ key: key, d: item });
+    picks.sort(function (a, b) { return (b.d.at || 0) - (a.d.at || 0); });
+    renderPicks();
+    saveBtn.textContent = '저장했어요 ✓';
+    saveBtn.classList.add('saved');
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(function () {
+      saveBtn.textContent = '이 번호 저장';
+      saveBtn.classList.remove('saved');
+    }, 1600);
+  }
+
+  /* ---------- fixed number sheet ---------- */
+  function updateGrid() {
+    var btns = numGrid.querySelectorAll('.nbtn');
+    for (var i = 0; i < btns.length; i++) {
+      var n = parseInt(btns[i].getAttribute('data-n'), 10);
+      var on = fixed.indexOf(n) > -1;
+      btns[i].classList.toggle('sel', on);
+      btns[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+    sheetMsg.textContent = fixed.length ? ('고른 고정수: ' + fixed.join(', ')) : '';
+    updateFixedBtn();
+  }
+
+  function toggleFixed(n) {
+    var i = fixed.indexOf(n);
+    if (i > -1) fixed.splice(i, 1);
+    else if (fixed.length >= 5) { sheetMsg.textContent = '고정수는 최대 5개까지 고를 수 있어요'; return; }
+    else fixed.push(n);
+    fixed.sort(function (a, b) { return a - b; });
+    lsSet('fixed', fixed.join(','));
+    updateGrid();
+  }
+
+  function openSheet() {
+    sheetWrap.hidden = false;
+    sheetWrap.classList.add('open');
+    document.body.classList.add('locked');
+    updateGrid();
+  }
+  function closeSheet() {
+    sheetWrap.hidden = true;
+    sheetWrap.classList.remove('open');
+    document.body.classList.remove('locked');
+  }
+
+  function buildGrid() {
+    numGrid.innerHTML = '';
+    for (var n = 1; n <= 45; n++) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'nbtn ' + bclass(n);
+      b.setAttribute('data-n', String(n));
+      b.setAttribute('aria-pressed', 'false');
+      b.textContent = String(n);
+      (function (num) { b.addEventListener('click', function () { toggleFixed(num); }); })(n);
+      numGrid.appendChild(b);
+    }
+  }
+
+  fixedBtn.addEventListener('click', openSheet);
+  sheetBack.addEventListener('click', closeSheet);
+  fixedDone.addEventListener('click', closeSheet);
+  fixedClear.addEventListener('click', function () {
+    fixed = [];
+    lsSet('fixed', '');
+    updateGrid();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && sheetWrap.classList.contains('open')) closeSheet();
+  });
+
+  /* ---------- mode & draw ---------- */
+  m1Btn.addEventListener('click', function () {
+    if (mode === 1 || busy) return;
+    mode = 1; lsSet('mode', '1'); updateSeg(); renderTray(); syncSaveBtn();
+  });
+  m5Btn.addEventListener('click', function () {
+    if (mode === 5 || busy) return;
+    mode = 5; lsSet('mode', '5'); updateSeg(); renderTray(); syncSaveBtn();
+  });
+  drawBtn.addEventListener('click', doDraw);
+  saveBtn.addEventListener('click', saveCurrent);
+
+  /* ---------- boot ---------- */
+  buildGrid();
+  refreshRound();
+  window.setInterval(refreshRound, 30000);
+  updateSeg();
+  updateFixedBtn();
+  updateGrid();
+  current = loadLast();
+  renderTray();
+  syncSaveBtn();
+  loadPicks();
+  renderPicks();
+})();
+</script>
+</body>
+</html>

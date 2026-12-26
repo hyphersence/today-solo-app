@@ -1,0 +1,1113 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F1F8FC">
+<title>남친 번역기 — 남친 멘트의 속뜻과 추천 답장 | 오늘의 1인앱</title>
+<meta name="description" content="“다 좋아”, “금방 가”, “응”… 45개 남친 단골 멘트의 실제 말과 속뜻, 1~5단계 눈치 온도, 추천 답장과 절대 금물 답장을 알려 줘요.">
+<meta property="og:site_name" content="오늘의 1인앱">
+<meta property="og:title" content="남친 번역기 — 남친 멘트의 속뜻과 추천 답장">
+<meta property="og:description" content="“다 좋아”, “금방 가”, “응”… 45개 남친 단골 멘트의 실제 말과 속뜻, 1~5단계 눈치 온도, 추천 답장과 절대 금물 답장을 알려 줘요.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://hyphersence.github.io/today-solo-app/apps/bf-translator/">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://hyphersence.github.io/today-solo-app/apps/bf-translator/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="남친 번역기 — 남친 멘트의 속뜻과 추천 답장">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="남친 번역기 — 남친 멘트의 속뜻과 추천 답장">
+<meta name="twitter:description" content="“다 좋아”, “금방 가”, “응”… 45개 남친 단골 멘트의 실제 말과 속뜻, 1~5단계 눈치 온도, 추천 답장과 절대 금물 답장을 알려 줘요.">
+<meta name="twitter:image" content="https://hyphersence.github.io/today-solo-app/apps/bf-translator/og-image.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon.png?v=1">
+<link rel="apple-touch-icon" sizes="180x180" href="icon.png?v=1">
+<style id="tsa-back-css">
+html,body{overflow-x:clip}
+.tsa-back{width:100%;align-self:stretch;flex:0 0 auto;position:relative;z-index:900;display:flex;align-items:center;gap:6px;height:26px;padding:0 8px;background:#0f172a;color:#dbe4f5;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;font-size:11.5px;font-weight:700;letter-spacing:-.01em;line-height:1;box-sizing:border-box}
+.tsa-back a{display:inline-flex;align-items:center;gap:4px;height:26px;padding:0 4px;color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
+.tsa-back a:active{opacity:.7}
+.tsa-back .tsa-back-cat{margin-left:auto;font-weight:600;opacity:.62;white-space:nowrap}
+</style>
+<style>
+/* ── theme tokens ─────────────────────────────────────── */
+/* 남친 번역기 — 산뜻한 네이비/스카이 민트 톤, 메신저 말풍선 */
+:root{
+  --bg:#F1F8FC; --bg2:#DAEEF7; --card:#FFFFFF; --card2:#F5FAFE;
+  --ink:#14283B; --muted:#506A80; --faint:#8CA2B4; --line:rgba(20,70,105,.14);
+  --accent:#1B6A99; --accent-strong:#155B86; --on-accent:#FFFFFF;
+  --accent-soft:#DDEEF9; --accent-soft-ink:#155B86;
+  --chip:#E1F0F8; --chip-ink:#1B4863; --chip-on:#1B6A99; --chip-on-ink:#FFFFFF;
+  --in-bub:#FFFFFF; --in-bub-ink:#14283B; --in-bub-sub:#506A80; --in-line:rgba(20,70,105,.14);
+  --out-bub:#1B6A99; --out-bub-ink:#FFFFFF;
+  --nav-bg:rgba(243,250,253,.94);
+  --field:#FFFFFF; --field-line:rgba(20,70,105,.22);
+  --warn-bg:#FFF1EC; --warn-ink:#7A3321;
+  --est-bg:#DFF4EF; --est-ink:#0E5C50;
+  --track:rgba(20,70,105,.14);
+  --shadow:0 12px 26px -16px rgba(20,75,110,.4);
+  --row-shadow:0 6px 14px -12px rgba(20,75,110,.3);
+  --g1:#23915B; --g2:#2E9E93; --g3:#C98506; --g4:#DD6626; --g5:#CE3A4A;
+  --star:#D99A00;
+  --toast-bg:#14283B; --toast-ink:#FFFFFF;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0D1A29; --bg2:#153049; --card:#14273A; --card2:#1A3046;
+    --ink:#EAF5FC; --muted:#9CB7CB; --faint:#6F8AA0; --line:rgba(190,225,245,.14);
+    --accent:#6FC3EE; --accent-strong:#9AD8F6; --on-accent:#082135;
+    --accent-soft:rgba(111,195,238,.2); --accent-soft-ink:#C2E7FA;
+    --chip:#1B344B; --chip-ink:#D5EAF7; --chip-on:#6FC3EE; --chip-on-ink:#082135;
+    --in-bub:#1B344B; --in-bub-ink:#EAF5FC; --in-bub-sub:#A9C3D6; --in-line:rgba(190,225,245,.16);
+    --out-bub:#6FC3EE; --out-bub-ink:#082135;
+    --nav-bg:rgba(11,23,37,.94);
+    --field:#14273A; --field-line:rgba(190,225,245,.26);
+    --warn-bg:#3B2520; --warn-ink:#FFCCB8;
+    --est-bg:#0F3D3B; --est-ink:#8EE6D3;
+    --track:rgba(190,225,245,.18);
+    --shadow:0 14px 28px -16px rgba(0,0,0,.65);
+    --row-shadow:0 8px 16px -12px rgba(0,0,0,.6);
+    --g1:#5FD39A; --g2:#5FD0C0; --g3:#FFC65C; --g4:#FF9D5C; --g5:#FF7B8A;
+    --star:#FFD166;
+    --toast-bg:#EAF5FC; --toast-ink:#0D1A29;
+  }
+}
+
+/* ── base ─────────────────────────────────────────────── */
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; min-height:100vh; min-height:100dvh;
+  font-family:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+  font-size:15px; line-height:1.5; color:var(--ink); background:var(--bg);
+  word-break:keep-all; overflow-wrap:break-word;
+}
+body::before{
+  content:""; position:fixed; inset:0; z-index:-1;
+  background:radial-gradient(120% 44% at 50% 0%, var(--bg2) 0%, rgba(255,255,255,0) 68%), var(--bg);
+}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+[hidden]{display:none!important}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+.app{
+  max-width:520px; margin:0 auto; min-height:100vh; min-height:100dvh;
+  padding-top:env(safe-area-inset-top); display:flex; flex-direction:column;
+}
+.head{padding:14px 18px 4px}
+.title{
+  margin:0; font-family:'Jua','Pretendard',sans-serif; font-weight:400;
+  font-size:27px; line-height:1.14; letter-spacing:-.01em;
+  display:flex; align-items:center; gap:8px;
+}
+.title-emoji{font-size:24px; line-height:1}
+.tagline{margin:5px 0 0; font-size:12.5px; line-height:1.45; color:var(--muted)}
+main{flex:1; min-width:0; padding:8px 16px calc(96px + env(safe-area-inset-bottom))}
+.pane{min-width:0}
+
+/* ── bottom tab bar ───────────────────────────────────── */
+.tabbar{
+  position:fixed; left:50%; bottom:0; transform:translateX(-50%);
+  width:100%; max-width:520px; z-index:40;
+  display:grid; grid-template-columns:repeat(4,1fr);
+  background:var(--nav-bg); border-top:1px solid var(--line);
+  padding:6px 8px calc(6px + env(safe-area-inset-bottom));
+  -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px);
+}
+.tab{
+  border:0; background:transparent; color:var(--muted);
+  min-height:54px; padding:2px; min-width:0;
+  display:flex; align-items:center; justify-content:center;
+  border-radius:16px; transition:color .15s ease;
+}
+.tab-in{
+  display:flex; flex-direction:column; align-items:center; gap:2px;
+  padding:5px 10px 4px; border-radius:14px; transition:background .15s ease, transform .12s ease;
+}
+.tab svg{width:22px; height:22px; display:block}
+.tab span{font-size:11.5px; line-height:1.15; font-weight:600; letter-spacing:-.01em; white-space:nowrap}
+.tab.is-on{color:var(--accent-strong)}
+.tab.is-on .tab-in{background:var(--accent-soft)}
+.tab:active .tab-in{transform:scale(.95)}
+
+/* ── composer / chips ─────────────────────────────────── */
+.composer{display:flex; gap:8px; margin-top:4px}
+.field{
+  flex:1; min-width:0; width:100%; height:48px;
+  border:1.5px solid var(--field-line); background:var(--field);
+  border-radius:16px; padding:0 16px; font-size:16px; color:var(--ink);
+  outline:none; -webkit-appearance:none; appearance:none;
+  transition:border-color .15s ease, box-shadow .15s ease;
+}
+.field::placeholder{color:var(--faint)}
+.field:focus{border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-soft)}
+.btn{
+  border:0; border-radius:16px; min-height:48px; padding:0 18px;
+  font-weight:700; font-size:15px; letter-spacing:-.01em;
+  display:inline-flex; align-items:center; justify-content:center; gap:6px;
+  white-space:nowrap; transition:transform .12s ease, filter .15s ease;
+}
+.btn:active{transform:scale(.97)}
+.btn-primary{background:var(--accent); color:var(--on-accent)}
+.btn-ghost{background:var(--chip); color:var(--chip-ink)}
+.chips{
+  display:flex; gap:8px; overflow-x:auto; padding:10px 2px 6px; margin:0 -2px;
+  scrollbar-width:none; -webkit-overflow-scrolling:touch; min-width:0;
+}
+.chips::-webkit-scrollbar{display:none}
+.chip{
+  flex:none; min-height:44px; min-width:44px; padding:0 15px; border:0; border-radius:22px;
+  background:var(--chip); color:var(--chip-ink);
+  font-size:14px; font-weight:600; letter-spacing:-.01em; white-space:nowrap;
+  display:inline-flex; align-items:center; justify-content:center;
+  transition:transform .12s ease, background .15s ease;
+}
+.chip:active{transform:scale(.96)}
+.chip.is-on{background:var(--chip-on); color:var(--chip-on-ink)}
+.cat-row{display:flex; flex-wrap:wrap; gap:7px; padding:10px 0 2px; overflow:visible}
+
+/* ── result card ──────────────────────────────────────── */
+.result-area{margin-top:8px; min-width:0}
+.tcard{
+  background:var(--card); border-radius:24px; padding:12px 14px 16px;
+  box-shadow:var(--shadow); animation:pop .22s ease-out;
+}
+@keyframes pop{from{opacity:0; transform:translateY(8px)} to{opacity:1; transform:none}}
+.tcard-top{display:flex; align-items:center; justify-content:space-between; gap:8px; padding:0 0 2px 2px}
+.badges{display:flex; align-items:center; gap:6px; flex-wrap:wrap; min-width:0}
+.badge{
+  display:inline-flex; align-items:center; height:28px; padding:0 11px; border-radius:14px;
+  font-size:12px; font-weight:700; letter-spacing:-.01em; white-space:nowrap;
+}
+.badge-dict{background:var(--accent-soft); color:var(--accent-soft-ink)}
+.badge-est{background:var(--est-bg); color:var(--est-ink)}
+.badge-cat{background:var(--chip); color:var(--chip-ink)}
+.star-btn{
+  width:44px; height:44px; min-width:44px; flex:none; border:0; background:transparent;
+  border-radius:50%; display:inline-flex; align-items:center; justify-content:center;
+  color:var(--muted); transition:transform .12s ease, color .15s ease;
+}
+.star-btn svg{width:24px; height:24px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linejoin:round; stroke-linecap:round}
+.star-btn.on{color:var(--star)}
+.star-btn.on svg{fill:currentColor}
+.star-btn:active{transform:scale(.9)}
+
+.bubbles{display:flex; flex-direction:column; gap:8px; margin-top:2px}
+.bub{max-width:94%; padding:11px 14px 12px; border-radius:18px}
+.bub-cap{display:block; font-size:11.5px; font-weight:700; letter-spacing:.01em; margin-bottom:4px}
+.bub-in{align-self:flex-start; background:var(--in-bub); border:1px solid var(--in-line); border-bottom-left-radius:6px; color:var(--in-bub-ink)}
+.bub-in .bub-cap{color:var(--in-bub-sub)}
+.bub-said{margin:0; font-family:'Jua','Pretendard',sans-serif; font-size:20px; line-height:1.34; color:var(--in-bub-ink)}
+.bub-out{align-self:flex-end; background:var(--out-bub); color:var(--out-bub-ink); border-bottom-right-radius:6px}
+.bub-out .bub-cap{color:var(--out-bub-ink)}
+.bub-meaning{margin:0; font-size:16.5px; font-weight:700; line-height:1.44}
+.bub-detail{margin:6px 0 0; font-size:13.5px; line-height:1.55}
+
+.gauge{margin-top:14px; background:var(--card2); border-radius:18px; padding:12px 14px}
+.gauge-head{display:flex; align-items:center; justify-content:space-between; gap:8px; font-size:13px; font-weight:700}
+.gauge-name{color:var(--muted); font-weight:600}
+.gauge-val{color:var(--ink)}
+.gauge-bars{display:grid; grid-template-columns:repeat(5,1fr); gap:5px; margin-top:8px}
+.gauge-bars i{display:block; height:8px; border-radius:4px; background:var(--track)}
+.gauge-bars i.on{background:var(--gc)}
+.lv1{--gc:var(--g1)} .lv2{--gc:var(--g2)} .lv3{--gc:var(--g3)} .lv4{--gc:var(--g4)} .lv5{--gc:var(--g5)}
+.gauge-hint{margin:8px 0 0; font-size:12.5px; line-height:1.5; color:var(--muted)}
+
+.reply-block{margin-top:15px}
+.block-title{margin:0 0 8px 2px; font-size:14px; font-weight:700; letter-spacing:-.01em; display:flex; align-items:center; gap:5px}
+.reply-row{display:flex; align-items:stretch; gap:8px; background:var(--card2); border-radius:16px; padding:10px 10px 10px 13px; margin-top:8px}
+.reply-text{flex:1; min-width:0}
+.reply-tag{display:inline-block; font-size:11.5px; font-weight:700; color:var(--accent-soft-ink); background:var(--accent-soft); border-radius:8px; padding:2px 7px; margin-bottom:3px}
+.reply-text p{margin:0; font-size:14.5px; line-height:1.52; color:var(--ink); -webkit-user-select:text; user-select:text}
+.copy-btn{
+  flex:none; min-width:60px; min-height:44px; align-self:center;
+  border:0; border-radius:14px; background:var(--accent); color:var(--on-accent);
+  font-size:12px; font-weight:700; display:inline-flex; flex-direction:column; align-items:center; justify-content:center; gap:1px;
+  padding:4px 8px; transition:transform .12s ease;
+}
+.copy-btn svg{width:17px; height:17px; fill:none; stroke:currentColor; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round}
+.copy-btn:active{transform:scale(.94)}
+
+.avoid-box{margin-top:12px; background:var(--warn-bg); border-radius:16px; padding:11px 14px}
+.avoid-box .block-title{color:var(--warn-ink); margin:0 0 4px}
+.avoid-box p{margin:0; font-size:14px; font-weight:600; line-height:1.5; color:var(--warn-ink); -webkit-user-select:text; user-select:text}
+.est-note{margin:10px 2px 0; font-size:12px; line-height:1.5; color:var(--muted)}
+
+.empty-card{
+  background:var(--card); border-radius:22px; padding:24px 18px; text-align:center;
+  box-shadow:var(--shadow); color:var(--muted); font-size:13.5px; line-height:1.6;
+}
+
+/* ── dictionary ───────────────────────────────────────── */
+.searchbox{position:relative; margin-top:4px}
+.searchbox svg{position:absolute; left:13px; top:50%; transform:translateY(-50%); width:19px; height:19px; color:var(--muted); pointer-events:none}
+.searchbox .field{padding-left:40px}
+.dict-count{margin:8px 2px 2px; font-size:12.5px; color:var(--muted)}
+.dlist{display:flex; flex-direction:column; gap:8px; margin-top:8px}
+.drow{
+  display:flex; align-items:center; gap:2px;
+  background:var(--card); border-radius:18px; padding:4px 4px 4px 14px;
+  box-shadow:var(--row-shadow);
+}
+.drow-main{
+  flex:1; min-width:0; min-height:56px; border:0; background:transparent;
+  text-align:left; padding:8px 6px 8px 0; display:flex; flex-direction:column; gap:1px;
+  color:inherit; border-radius:12px;
+}
+.drow-said{font-size:15.5px; font-weight:700; line-height:1.35; color:var(--ink); overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.drow-meaning{font-size:12.5px; line-height:1.45; color:var(--muted); overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.drow-side{display:flex; align-items:center; flex:none}
+.lvd{display:inline-flex; align-items:center; gap:4px; font-size:11.5px; font-weight:700; color:var(--muted); padding:0 4px 0 2px; white-space:nowrap}
+.lvd i{width:8px; height:8px; border-radius:50%; background:var(--gc); display:block}
+.empty{
+  text-align:center; color:var(--muted); font-size:13.5px; line-height:1.65;
+  padding:26px 14px; background:var(--card); border-radius:18px;
+}
+.empty .chip{margin-top:10px; max-width:100%; overflow:hidden; text-overflow:ellipsis}
+
+/* ── random flip card ─────────────────────────────────── */
+.pane-head{margin:6px 2px 12px}
+.pane-head h2{margin:0; font-family:'Jua','Pretendard',sans-serif; font-weight:400; font-size:21px; line-height:1.3}
+.pane-head p{margin:5px 0 0; font-size:13px; line-height:1.55; color:var(--muted)}
+.flipcard{
+  background:var(--card); border-radius:26px; padding:22px 18px 14px;
+  box-shadow:var(--shadow); min-height:240px; width:100%;
+  display:flex; flex-direction:column; text-align:center;
+  animation:pop .25s ease-out; outline-offset:4px;
+  -webkit-user-select:none; user-select:none;
+}
+.flipcard:focus-visible{outline:2px solid var(--accent)}
+.flipcard-anim{animation:flipIn .32s ease-out}
+@keyframes flipIn{0%{transform:rotateY(-72deg) scale(.96); opacity:.35} 100%{transform:none; opacity:1}}
+.fcard-cap{font-size:12.5px; font-weight:700; color:var(--muted); line-height:1.5}
+.fcard-said{
+  margin:16px auto 8px; font-family:'Jua','Pretendard',sans-serif; font-weight:400;
+  font-size:clamp(24px,7vw,30px); line-height:1.3; color:var(--ink); max-width:100%;
+}
+.fcard-sub{margin:0; font-size:13px; line-height:1.55; color:var(--muted)}
+.fcard-hint{font-size:12.5px; color:var(--muted); line-height:1.4; text-align:left}
+.fcard-foot{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:14px; min-height:44px}
+.fcard-back .fcard-meaning{margin:12px 0 0; font-size:18px; font-weight:700; line-height:1.45; color:var(--ink); text-align:left}
+.fcard-back .fcard-detail{margin:8px 0 0; font-size:13.5px; line-height:1.58; color:var(--muted); text-align:left}
+.fcard-back .gauge{text-align:left; margin-top:14px}
+.link-btn{
+  border:0; background:transparent; color:var(--accent-strong);
+  font-size:13.5px; font-weight:700; min-height:44px; padding:0 6px;
+  display:inline-flex; align-items:center; gap:4px; border-radius:12px;
+}
+.actions{display:flex; gap:8px; margin-top:12px}
+.actions .btn{flex:1; padding:0 12px}
+
+/* ── saved ────────────────────────────────────────────── */
+.sec-head{display:flex; align-items:center; justify-content:space-between; gap:8px; margin:14px 2px 8px}
+.sec-head:first-child{margin-top:6px}
+.sec-head h2{margin:0; font-size:15px; font-weight:700; letter-spacing:-.01em}
+.sec-count{font-size:12.5px; font-weight:700; color:var(--muted)}
+.text-btn{
+  border:0; background:transparent; color:var(--muted); font-size:12.5px; font-weight:600;
+  min-height:44px; padding:0 6px; text-decoration:underline; text-underline-offset:2px;
+}
+.slist{display:flex; flex-direction:column; gap:8px}
+
+/* ── toast ────────────────────────────────────────────── */
+.toast{
+  position:fixed; left:50%; bottom:calc(86px + env(safe-area-inset-bottom));
+  transform:translate(-50%, 12px); z-index:60;
+  background:var(--toast-bg); color:var(--toast-ink);
+  font-size:13.5px; font-weight:600; line-height:1.4; text-align:center;
+  padding:10px 16px; border-radius:22px; max-width:calc(100vw - 40px);
+  opacity:0; pointer-events:none; box-shadow:0 8px 24px rgba(0,0,0,.25);
+  transition:opacity .18s ease, transform .18s ease;
+}
+.toast.show{opacity:1; transform:translate(-50%, 0)}
+
+@media (min-width:640px){
+  .head{padding-top:20px}
+  .tabbar{border-left:1px solid var(--line); border-right:1px solid var(--line)}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important; transition:none!important}
+}
+</style>
+</head>
+<body>
+<div class="tsa-back" role="navigation" aria-label="오늘의 1인앱으로 돌아가기"><a href="../../">← 오늘의 1인앱</a><span class="tsa-back-cat">생활툴 · 오늘의 1인앱</span></div>
+<div class="app">
+  <header class="head">
+    <h1 class="title"><span>남친 번역기</span><span class="title-emoji" aria-hidden="true">💙</span></h1>
+    <p class="tagline">재미로 보는 연애 소통 번역기 · 총 <span id="totalCount">0</span>개 멘트</p>
+  </header>
+
+  <main id="main">
+    <!-- 번역 -->
+    <section class="pane" id="pane-translate" role="tabpanel" aria-labelledby="tabTranslate">
+      <form class="composer" id="tForm" autocomplete="off">
+        <label class="sr-only" for="tInput">상대가 한 말</label>
+        <input class="field" id="tInput" type="text" inputmode="text" enterkeyhint="search" maxlength="60" placeholder="예: 아무거나" autocomplete="off">
+        <button class="btn btn-primary" id="tGo" type="submit">번역</button>
+      </form>
+      <div class="chips" id="chipRow" aria-label="추천 표현"></div>
+      <div class="result-area" id="resultArea" aria-live="polite"></div>
+    </section>
+
+    <!-- 사전 -->
+    <section class="pane" id="pane-dict" role="tabpanel" aria-labelledby="tabDict" hidden>
+      <div class="searchbox">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg>
+        <label class="sr-only" for="dSearch">표현 검색</label>
+        <input class="field" id="dSearch" type="search" maxlength="40" placeholder="표현 검색 (예: 아무거나, 삐졌)" autocomplete="off">
+      </div>
+      <div class="cat-row" id="catRow" aria-label="카테고리"></div>
+      <p class="dict-count" id="dictCount">0개 표현</p>
+      <div class="dlist" id="dictList"></div>
+    </section>
+
+    <!-- 오늘의 멘트 -->
+    <section class="pane" id="pane-random" role="tabpanel" aria-labelledby="tabRandom" hidden>
+      <div class="pane-head">
+        <h2>오늘의 멘트 뽑기</h2>
+        <p>카드를 눌러 속뜻을 뒤집어 보세요. 커플이 같이 보면 더 재밌어요!</p>
+      </div>
+      <div class="flipcard" id="flipCard" tabindex="0" role="button" aria-label="오늘의 멘트 카드"></div>
+      <div class="actions">
+        <button class="btn btn-primary" id="btnFlip" type="button">속뜻 보기</button>
+        <button class="btn btn-ghost" id="btnDraw" type="button">다른 멘트 뽑기</button>
+      </div>
+    </section>
+
+    <!-- 보관함 -->
+    <section class="pane" id="pane-saved" role="tabpanel" aria-labelledby="tabSaved" hidden>
+      <div class="sec-head"><h2>⭐ 찜한 번역</h2><span class="sec-count" id="favCount">0개</span></div>
+      <div class="slist" id="favList"></div>
+      <div class="sec-head"><h2>🕘 최근 번역</h2><button class="text-btn" id="btnClearRecent" type="button">기록 지우기</button></div>
+      <div class="slist" id="recentList"></div>
+    </section>
+  </main>
+
+  <nav class="tabbar" role="tablist" aria-label="화면 전환">
+    <button class="tab is-on" id="tabTranslate" data-tab="translate" type="button" role="tab" aria-selected="true" aria-controls="pane-translate">
+      <span class="tab-in">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16v10.5H9.5L4.5 20z"/><path d="M8.5 9.5h7M8.5 12.5h4.5"/></svg>
+        <span>번역</span>
+      </span>
+    </button>
+    <button class="tab" id="tabDict" data-tab="dict" type="button" role="tab" aria-selected="false" aria-controls="pane-dict">
+      <span class="tab-in">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5.5A2.5 2.5 0 0 1 7.5 3H20v15H7.5A2.5 2.5 0 0 0 5 20.5z"/><path d="M5 20.5V5.5"/><path d="M9 7.5h7M9 11h5"/></svg>
+        <span>사전</span>
+      </span>
+    </button>
+    <button class="tab" id="tabRandom" data-tab="random" type="button" role="tab" aria-selected="false" aria-controls="pane-random">
+      <span class="tab-in">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="6" width="12" height="15" rx="2.2"/><path d="M8.5 3H18a2 2 0 0 1 2 2v12"/><path d="M8 11h4M8 15h4"/></svg>
+        <span>오늘의 멘트</span>
+      </span>
+    </button>
+    <button class="tab" id="tabSaved" data-tab="saved" type="button" role="tab" aria-selected="false" aria-controls="pane-saved">
+      <span class="tab-in">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.6l2.5 5.1 5.6.8-4.1 4 .9 5.6-4.9-2.7-4.9 2.7.9-5.6-4.1-4 5.6-.8z"/></svg>
+        <span>보관함</span>
+      </span>
+    </button>
+  </nav>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</div>
+
+<script>
+(function(){
+  'use strict';
+
+  var DATA = {"prefix":"bf","emoji":"💙","partner":"남친","chips":["다 좋아","금방 가","응","내가 언제?","알아서 해","화 안 났어","미안","우리 주말에 뭐 할까?","나 지금 좀 힘들어","집 가는데"],"categories":[{"key":"meal","label":"식사/데이트"},{"key":"contact","label":"연락/답장"},{"key":"feel","label":"서운/감정"},{"key":"daily","label":"일상/습관"},{"key":"sorry","label":"화해/사과"}],"entries":[{"id":"bf01","cat":"meal","said":"다 좋아","kw":["다 좋아","아무거나","뭐든","상관없어"],"m":"다정하게 말하면 뭐든 다 괜찮아. 진짜 아무거나가 아니라 '너가 좋은 게 좋아'","d":"선택을 미루는 게 아니라 '네가 좋아하는 걸로'라는 뜻이에요.","l":1,"r":[["후보 제시","그럼 파스타 어때? 아니면 초밥 어때?"],["한 끗","그럼 오늘은 내가 고른다? 대신 맛없으면 책임져야 해"]],"a":"그냥 아무거나 먹자."},{"id":"bf02","cat":"meal","said":"배 안 고파","kw":["배 안 고파","안 배고파","배불러","입맛 없어"],"m":"지금은 입맛이 없지만, 네가 맛있는 거 먹으면 같이 먹고 싶어","d":"한입만 권해 보세요. '맛있는 거 발견했는데 한 입만!'","l":1,"r":[["한입","맛있는 거 발견했는데 한 입만 먹어 줄래?"],["확인","그럼 따뜻한 음료라도 마실래? 내가 사 올게"]],"a":"그럼 나 혼자 먹는다."},{"id":"bf03","cat":"meal","said":"뭐 먹고 싶은데","kw":["뭐 먹고 싶은데","뭐 먹지","메뉴","뭐 먹을까"],"m":"고르기 귀찮아서 네가 골라 주면 좋겠어","d":"'아무거나'와 비슷해요. 두세 개로 좁혀 물어보면 금방 답이 나와요.","l":1,"r":[["좁히기","치킨 / 국밥 / 초밥 중에 골라? 하나씩 보여 줄게"],["제안","오늘 날 추우니까 뜨끈한 거 어때?"]],"a":"아까 그거 먹자."},{"id":"bf04","cat":"meal","said":"데이트 어디 갈까?","kw":["데이트 어디","어디 갈까","어디 가지","갈 데"],"m":"네가 좋아하는 곳을 데려가고 싶은데, 추천을 받고 싶어","d":"장소 주도권을 받았어요. 가고 싶은 곳 하나만 말해도 신나요.","l":1,"r":[["원하는 곳","나 전시 보러 가고 싶어! 근처 카페도 같이 알아볼래?"],["맡기기","너가 자신 있는 코스 한번 짜 줘 봐"]],"a":"알아서 정해."},{"id":"bf05","cat":"meal","said":"오늘 내가 살게","kw":["내가 살게","내가 낼게","쏠게","계산"],"m":"네가 오늘 한 게 고마워서 멋지게 한 번 쏘겠다는 마음","d":"의미를 위해서라도 고맙다고 말해 주세요.","l":1,"r":[["기쁘게","와, 고마워! 다음 데이트는 내가 멋지게 살게"],["칭찬","오늘 멋있는 거 알았어? 고마워"]],"a":"왜 갑자기? 돈 있어?"},{"id":"bf06","cat":"meal","said":"너랑 간 곳 별로였어?","kw":["별로였어","별로였","그곳 별로","데이트 별로"],"m":"네가 좋다면 나도 좋았는지 확인하고 싶어","d":"'너랑 있어서 좋았어!'를 꼭 붙여 주세요.","l":2,"r":[["확인","아니야! 어디든 너랑 가면 좋았어. 다음엔 뭐 하고 싶어?"],["구체","그 카페 좋았는데? 다음엔 저녁 코스도 가 보자"]],"a":"좀 별로였어."},{"id":"bf07","cat":"meal","said":"그거 아까워?","kw":["아까워","아까운","돈 아까","비싼데"],"m":"돈보다 함께 쓴 시간이 아까운 건 아닌지 살짝 걱정돼서","d":"배려심에서 나온 말이에요. '너랑 있으면 아깝지 않아'가 최고!","l":2,"r":[["안심","아니야, 너랑 있는 시간은 전혀 아깝지 않아"],["함께","돈 쓴 거보다 오늘 즐거운 게 더 컸으면 좋겠어"]],"a":"좀 아깝긴 해."},{"id":"bf08","cat":"meal","said":"뭐 사다 줄까?","kw":["사다 줄까","뭐 사 줄","편의점","사 줄까"],"m":"뭔가 챙겨 주고 싶은데, 네가 원하는 걸로 정확하게 주고 싶어","d":"편의점 데이트! 한 가지 구체적으로 답하면 좋아요.","l":1,"r":[["구체","아이스 아메리카노 한 잔! 요즘 네가 사 주는 게 최고야"],["같이","저녁에 같이 마실 간식 사다 줘!"]],"a":"아무거나."},{"id":"bf09","cat":"meal","said":"우리 주말에 뭐 할까?","kw":["주말","뭐 할까","주말에 뭐","놀러"],"m":"네가 하고 싶은 거면 다 좋아. 같이 무언가를 하고 싶어","d":"두 가지 중에 고르기로 좁혀 주면 금방 정해져요.","l":1,"r":[["제안","토요일엔 영화, 일요일엔 자전거 타고 한강 갈래?"],["확인","집에서 푹 쉬기 vs 나들이! 네가 더 끌리는 쪽?"]],"a":"주말이라니 피곤해."},{"id":"bf10","cat":"contact","said":"응","kw":["응","ㅇㅇ","어","네","예"],"m":"확인했어! 지금은 바빠서 짧게 답했지만 네 연락은 반가워","d":"짧다고 무관심은 아니에요. '지금 바쁜 타이밍'일 수 있어요.","l":2,"r":[["표현","ㅇㅇ! 바쁘면 나중에 답해도 돼, 힘내"],["이어 가기","오늘 뭐 하고 있어? 바쁘면 이따 얘기해"]],"a":"한 글자로만 답할 거야?"},{"id":"bf11","cat":"contact","said":"금방 가","kw":["금방 가","금방","가는 중","곧 가"],"m":"빨리 너 보고 싶어서 서둘러 가고 있어","d":"조금 걸릴 수도 있어요. 기다리는 예쁜 한마디만 남겨 주세요.","l":1,"r":[["기다림","알았어, 천천히 와! 다치지 않게 조심히"],["설렘","빨리 와, 보고 싶어"]],"a":"금방이 몇 분인데."},{"id":"bf12","cat":"contact","said":"통화 중","kw":["통화 중","통화중","전화 중","바빠"],"m":"지금은 전화를 받을 수 없지만, 끝나면 꼭 연락할게","d":"문자로 어떤 일인지 남겨 두면 나중에 바로 연락해요.","l":2,"r":[["메모","통화 끝나면 연락 줘! 보고 싶다고 전하고 싶었어"],["배려","알았어, 다 끝나고 통화하자"]],"a":"뭐 하는데 통화 중이야?"},{"id":"bf13","cat":"contact","said":"잘 자","kw":["잘 자","굿나잇","자러","자자"],"m":"오늘은 좀 피곤해서 먼저 자려고 해. 내일 또 얘기하자","d":"단답보다 '오늘 수고했어, 꿈에 나와'처럼 애정을 한 스푼 얹어 보세요.","l":1,"r":[["달콤","잘 자! 내일 제일 먼저 보고 싶을 거야"],["배려","푹 자, 오늘 너무 고생했어!"]],"a":"벌써 자?"},{"id":"bf14","cat":"contact","said":"왜 그랬어?","kw":["왜 그랬어","왜 그랬","왜 그래","어째서"],"m":"이해가 안 가서 묻는 거고, 화내려는 건 아니야","d":"그냥 궁금해서 묻는 거예요. 차분하게 설명해 주세요.","l":2,"r":[["설명","아, 그건 ~ 때문이었어. 설명하니까 어때?"],["확인","어떤 게 궁금한 거야? 차근히 말해 줄게"]],"a":"나쁜 마음은 없었어."},{"id":"bf15","cat":"contact","said":"아 진짜?","kw":["아 진짜","진짜?","정말?","레알"],"m":"네 말에 진심으로 놀랐어! 관심 있게 듣고 있다는 신호","d":"반응이 없으면 무관심, 반응이 크면 관심! 좋게 봐 주세요.","l":1,"r":[["이야기","그렇지? 진짜 신기한 일이었어"],["질문","너 같으면 어땠을 것 같아?"]],"a":"그게 뭐 대단한 거라고."},{"id":"bf16","cat":"contact","said":"나중에 연락할게","kw":["나중에 연락","이따 연락","나중에","연락할게"],"m":"지금은 머리가 복잡하거나 바빠서야. 미루는 게 아니야","d":"구체적인 시간을 정해 두면 양쪽이 편해요.","l":2,"r":[["확인","알았어! 대충 몇 시쯤 연락 가능해? 기다릴게"],["배려","천천히 해, 연락 오면 바로 답할게"]],"a":"나중이 언제?"},{"id":"bf17","cat":"contact","said":"응, 그래서?","kw":["그래서","응 그래서","그래서 뭐","그래서 어쩌라고"],"m":"네 얘기를 계속 듣고 싶어. 다음 이야기를 기다리고 있어","d":"호응이 짧아도 관심의 표현이에요. 이야기를 이어 가 보세요.","l":1,"r":[["이어 가기","그러다가 진짜 웃긴 일이 있었어!"],["궁금","너는 그때 어땠을 것 같아?"]],"a":"별거 아니야."},{"id":"bf18","cat":"contact","said":"방금 봤어","kw":["방금 봤어","이제 봤어","지금 봤어","늦게 봤어"],"m":"답장이 늦었다는 걸 알고 미안해하고 있어","d":"다정하게 받아 주면 다음부터 더 빨리 답장해요.","l":2,"r":[["괜찮아","괜찮아! 바빴겠다, 이제 일 끝났어?"],["다정","고마워, 늦게 봐도 답장해 주는 게 좋아"]],"a":"당연히 방금 봤지."},{"id":"bf19","cat":"feel","said":"내가 언제?","kw":["내가 언제","언제 했다고","했었나","한 적 없어"],"m":"정말로 기억이 안 나서 놀랐어. 거짓말하는 게 아니야","d":"기억이 안 날 수도 있어요. '그때 이랬잖아'라고 차분하게 알려 주세요.","l":3,"r":[["차분","저번 주에 ~라고 했잖아. 내가 기억한 게 이게 맞아?"],["확인","기억 안 나면 괜찮아, 다시 말해 줄게"]],"a":"니가 했잖아!"},{"id":"bf20","cat":"feel","said":"알아서 해","kw":["알아서 해","네 마음대로","알아서","그래 해"],"m":"지금은 내가 어떻게 해야 할지 모르겠고, 좀 쉬어 가고 싶어","d":"화내는 것보다는 지쳐서 물러난 거예요. 다정하게 다시 물어봐 주세요.","l":3,"r":[["다시 묻기","잠깐, 지금 마음이 복잡한 거 같아. 내가 뭘 도와줄까?"],["쉬게","알았어, 잠깐 쉬어. 준비되면 같이 정하자"]],"a":"오케이, 알아서 함."},{"id":"bf21","cat":"feel","said":"응, 그랬겠네","kw":["그랬겠네","그러겠네","그렇겠지","아 그래"],"m":"음... 그게 진심인가? 조금 더 너의 생각을 듣고 싶어","d":"무관심한 게 아니라 정리하는 중이에요. 한 번 더 다정하게 물어보세요.","l":3,"r":[["다정","어때, 내 말에 동의하는 거야?"],["확인","근데 뭔가 목소리가 가라앉은 것 같은데, 내가 틀렸어?"]],"a":"그래, 그렇게 생각해."},{"id":"bf22","cat":"feel","said":"화 안 났어","kw":["화 안 났어","안 화났어","화 안 났다","화 안남"],"m":"많이 화난 건 아니지만, 조금 신경 쓰이는 게 있어","d":"표정과 목소리가 다르면 다른 신호! 한 번 더 확인해 주세요.","l":3,"r":[["다정 확인","진짜 괜찮아? 뭔가 걸리는 거 있으면 말해 줘"],["달래기","내가 뭔가 서운하게 한 거 같아. 미안해"]],"a":"화 안 났으면 됐어!"},{"id":"bf23","cat":"feel","said":"그냥 그래","kw":["그냥 그래","그저 그래","그냥","별로"],"m":"말하면 길어질 것 같아서 줄였어. 조금만 귀 기울여 줘","d":"답이 짧은 날은 피곤한 날일 수 있어요. 한 잔 건네고 들어 주세요.","l":3,"r":[["귀","어떤 게 그래? 30초만 들어 줄게"],["곁에","말하기 싫으면 안 해도 돼. 옆에 있어 줄게"]],"a":"그러면 안 되지."},{"id":"bf24","cat":"feel","said":"나 지금 좀 힘들어","kw":["힘들어","지쳐","힘들다","버거워"],"m":"해결책도 좋지만, 그냥 내 편이라고 말해 줬으면 해","d":"조언을 챙겨 주고 싶어지겠지만, 토닥임이 먼저예요.","l":4,"r":[["토닥","힘들었겠다. 내가 옆에 있을게"],["듣기","뭐가 제일 힘들어? 다 들어 줄게"]],"a":"그래서 어떻게 할 건데?"},{"id":"bf25","cat":"feel","said":"별거 아니야","kw":["별거 아니야","아니야 별거","별거 아니다","신경 쓰지 마"],"m":"말하고 싶지만 어떻게 말할지 모르겠어. 한 번 더 물어봐 주면 좋겠어","d":"억지로 캐묻지 말고 '말하고 싶어지면 말해 줘'로 기다려 주세요.","l":3,"r":[["여유","알았어. 말하고 싶어지면 언제든 말해 줘, 기다릴게"],["한 번 더","너가 별거 아니라고 하면 나는 괜히 더 신경 쓰여. 조금만 말해 줄래?"]],"a":"별거 아니면 됐어."},{"id":"bf26","cat":"feel","said":"내가 너한테 화낼 일 있어?","kw":["화낼 일","내가 화낼","화날 일","왜 화났어"],"m":"제발 아무 일도 아니라고 말해 줬으면! 사실 좀 불안해하고 있어","d":"설레발치지 말고 '화 안 났어, 나는 네 편이야'라고 안심시켜 주세요.","l":3,"r":[["안심","화 안 났어! 너랑 얘기하는 게 좋아서 그래"],["살짝","아니야, 오히려 보고 싶어서 그랬어"]],"a":"음... 뭐 하나 걸리는 건 있는데."},{"id":"bf27","cat":"feel","said":"됐어, 그냥 묻지 마","kw":["묻지 마","그냥 묻지","됐어","궁금하지 마"],"m":"궁금한 게 있긴 한데, 물어봐도 대답이 시원찮을까 봐 포기하는 거야","d":"그냥 넘기지 말고, 천천히 '궁금해서 그랬어'라고 한 번 더 물어보세요.","l":4,"r":[["한 번 더","궁금해서 그랬어. 대답해 주면 고맙고, 안 되면 기다릴게"],["안심","물어보는 게 불편했어? 미안해, 우린 다정하게 얘기하자"]],"a":"오케이."},{"id":"bf28","cat":"daily","said":"밥 먹었어?","kw":["밥 먹었어","밥 먹음","먹었어","식사"],"m":"네가 밥 잘 챙겨 먹는지 신경 쓰이고, 보고 싶다는 말 대신 나오는 안부야","d":"그냥 지나치지 말고 '먹었어? 너는?'으로 이어 가면 대화가 길어져요.","l":1,"r":[["이어 가기","응 먹었어! 너는 먹었어?"],["표현","밥은 먹었는데 네가 해 준 거 먹고 싶다"]],"a":"먹었어."},{"id":"bf29","cat":"daily","said":"집 가는데","kw":["집 가는데","집 가는","퇴근","들어가는데"],"m":"나 지금 집에 가고 있어. 네가 '조심히 가'라고 말해 주면 좋겠어","d":"귀가 연락은 보고 싶다는 말의 다른 형태예요.","l":1,"r":[["안심","조심히 가! 도착하면 꼭 연락해 줘"],["보고 싶음","알았어, 나도 보고 싶어"]],"a":"ㅇㅇ."},{"id":"bf30","cat":"daily","said":"잠깐만","kw":["잠깐만","잠시만","조금만 기다","기다려"],"m":"지금 손이 바빠서 잠깐만. 5분 뒤에 꼭 다시 볼게","d":"바쁜 타이밍이면 그대로 기다려 주고, 돌아오면 반갑게!","l":1,"r":[["배려","천천히 해! 끝나면 연락 줘"],["살짝","알았어, 5분만 기다릴게!"]],"a":"잠깐이 몇 분인데."},{"id":"bf31","cat":"daily","said":"오늘 좀 피곤해","kw":["피곤해","피곤","졸려","지쳤어"],"m":"진짜로 지쳤어. 안아 주고 가만히 있어 주면 좋겠어","d":"질문보다 토닥이는 한마디가 특효예요.","l":2,"r":[["토닥","오늘 고생 많았어. 푹 쉬어, 내가 옆에 있을게"],["챙김","따뜻한 거 마실래? 내가 사 올게"]],"a":"나도 피곤해."},{"id":"bf32","cat":"daily","said":"핸드폰 보는 중","kw":["핸드폰","휴대폰","폰 보는","폰 하는"],"m":"지금 쉬면서 폰을 보고 있었어. 네 연락이 온 걸 확인했어","d":"그럼에도 답장을 해 준 거니 반갑게 받아 주세요.","l":1,"r":[["이어 가기","그럼 나도 합류! 뭐 보고 있었어?"],["다정","보고 싶어서 연락했어"]],"a":"나보다 폰이 더 중요하겠네."},{"id":"bf33","cat":"daily","said":"내가 데려다줄게","kw":["데려다줄게","데려다","바래다","같이 가"],"m":"네가 힘들거나 늦은 걸 알아. 안전하게 데려다주고 싶어","d":"귀찮은 게 아니라 챙기고 싶은 마음이에요.","l":1,"r":[["고마움","와, 고마워! 그럼 같이 걸어 가자"],["배려","괜찮아, 너도 힘들 텐데. 다음엔 내가 해 줄게"]],"a":"그냥 혼자 갈게."},{"id":"bf34","cat":"daily","said":"이거 어때?","kw":["이거 어때","어때?","이거 좋아","어떤 것 같아"],"m":"네 취향에도 맞을 것 같아서 물어보는 거야","d":"네 의견을 듣고 싶어요. 마음에 들면 구체적으로 칭찬해 주세요.","l":1,"r":[["의견","오, 괜찮다! 나도 마음에 들어"],["궁금","어디서 봤어? 같이 가 보자"]],"a":"별로."},{"id":"bf35","cat":"daily","said":"좀 이따 얘기하자","kw":["이따 얘기","나중에 얘기","이따가","좀 이따"],"m":"지금 피곤해서 집중이 안 돼. 너랑 얘기하기 싫은 건 아니야","d":"일방적으로 끊기면 서운할 수 있으니 시간을 정해 주면 좋아요.","l":2,"r":[["시간 약속","좋아, 몇 시쯤이 좋아? 그때 다시 얘기하자"],["배려","알았어, 푹 쉬어! 기다릴게"]],"a":"또 이따라고?"},{"id":"bf36","cat":"daily","said":"ㅋㅋㅋㅋ","kw":["ㅋㅋ","ㅋㅋㅋ","ㅎㅎ","웃기다","웃겨"],"m":"네가 재미있어서 웃는 거야. 진심으로 즐겁다는 신호","d":"웃음은 애정의 표시! '이런 얘기 웃기지?'로 이어 가세요.","l":1,"r":[["신남","그렇지? 나 오늘 개그 본능 올라왔어"],["이어 가기","뭐가 제일 웃겼어?"]],"a":"뭐가 웃긴지 모르겠는데."},{"id":"bf37","cat":"sorry","said":"미안","kw":["미안","미안해","사과","잘못했어"],"m":"사과하고 싶은데 말주변이 없어 한 글자로 줄인 거야. 진심은 있어","d":"진심 어린 사과에 '바로 안아 주기'를 더하면 금방 풀려요.","l":2,"r":[["수용","알아, 고마워. 우리 이제 다정하게 다시 하자"],["표현","미안하다는 말 들으니 마음이 풀린다"]],"a":"미안하면 다야?"},{"id":"bf38","cat":"sorry","said":"그게 아니고...","kw":["그게 아니고","그게 아니라","아니 그게","설명할게"],"m":"감정을 다급하게 설명하려다 보니 말이 꼬였어. 끝까지 들어 줘","d":"말을 끊지 말고 끝까지 들으면 용서가 빨라져요.","l":3,"r":[["경청","응, 끝까지 들을게. 천천히 말해"],["확인","아, 그런 뜻이었어? 내가 오해했구나. 미안해"]],"a":"아 몰라, 그만해."},{"id":"bf39","cat":"sorry","said":"내가 다 잘못했어","kw":["다 잘못했어","내가 잘못","내 잘못","다 내 탓"],"m":"지금은 네 말에 뭐라고 할 말이 없어. 그래도 네 마음을 알고 싶어","d":"일방적 사과보다 '어디가 제일 아팠는지' 함께 짚어 주세요.","l":4,"r":[["함께 짚기","그렇게 말하기보다, 내가 어느 말에 아팠는지 알려 줄래?"],["안아 주기","나도 목소리를 높였어. 미안해. 우리 같이 얘기하자"]],"a":"그렇지, 다 네 잘못이지."},{"id":"bf40","cat":"sorry","said":"화내지 말고 얘기하자","kw":["화내지 말고","얘기하자","대화하자","진정하고"],"m":"너가 화난 걸 알아. 감정은 충분히 이해해, 같이 풀고 싶어","d":"이 말 뒤에 구체적인 해결책을 함께 내려는 게 진심이에요.","l":3,"r":[["수용","좋아, 화내지 않고 얘기해 보자. 먼저 미안해"],["설명","나도 진정하고 싶었어. 어떤 점이 힘들었는지 말해 줄게"]],"a":"화낼 만해서 화내지."},{"id":"bf41","cat":"sorry","said":"우리 이 얘기 그만하자","kw":["그만하자","이 얘기 그만","그만 얘기","덮자"],"m":"더 얘기하면 서로 상처 줄 것 같아. 우리 사이를 지키고 싶어","d":"그만하자고 해도 '미안한 마음'은 꼭 전해 주세요.","l":4,"r":[["확인","알았어. 그 전에 한 마디만: 내가 미안해. 사랑해"],["정리","좋아. 오늘은 쉬고 내일 다정하게 다시 얘기하자"]],"a":"그럴 거면 처음부터 말 걸지 말지."},{"id":"bf42","cat":"sorry","said":"나 잘못했어, 진짜","kw":["잘못했어","진짜 미안","내가 틀렸어","내 잘못이야"],"m":"네가 화난 이유를 이제 알았어. 정말 미안해","d":"이 순간! '고마워, 알아줘서'로 받으면 대화가 회복돼요.","l":2,"r":[["수용","알아줘서 고마워. 나도 세게 말했어, 미안해"],["다음","이제 알았으면 됐어! 다음에 우리 이렇게 하자"]],"a":"그래, 고치든지 말든지."},{"id":"bf43","cat":"sorry","said":"내가 뭘 잘못했는데?","kw":["뭘 잘못했는데","뭘 잘못","내가 뭘","잘못했는데"],"m":"진심으로 모르겠어. 알려 주면 고치려는 마음은 있어","d":"다그치지 말고 '아까 그 말이 아팠어'처럼 구체적으로 알려 주세요.","l":3,"r":[["구체","아까 ~라고 했을 때 내가 아팠어. 그 말이 아니었으면 좋겠어"],["다정","모르면 알려 줄게. 내가 이 부분이 서운했어"]],"a":"그런 것도 모르겠어?"},{"id":"bf44","cat":"sorry","said":"내가 먼저 말할게","kw":["먼저 말할게","먼저 말","내가 먼저","화해하자"],"m":"내가 다가가서 화해하고 싶은데, 무섭고 조심스러워","d":"먼저 다가와 준 그 마음을 크게 안아 주세요.","l":2,"r":[["반가움","먼저 말해 줘서 고마워. 나도 너랑 화해하고 싶었어"],["풀기","고마워. 나도 아까 세게 말해서 미안해"]],"a":"이제 와서?"},{"id":"bf45","cat":"sorry","said":"우리 진짜 괜찮은 거야?","kw":["괜찮은 거야","진짜 괜찮아","우리 괜찮","괜찮지"],"m":"걱정돼서 묻는 거야. '괜찮아'라는 말과 확인을 듣고 싶어","d":"안심과 함께 '다음엔 이렇게 하자'를 약속하면 더 안정돼요.","l":3,"r":[["안심","괜찮아, 우리는 괜찮아. 너랑 더 좋아지고 싶어"],["약속","응, 다 괜찮아. 다음엔 내가 더 다정하게 말할게"]],"a":"아까 다 얘기했잖아."}]};
+  var ENTRIES = DATA.entries;
+  var BY_ID = {};
+  ENTRIES.forEach(function(e){ BY_ID[e.id] = e; });
+  var CATS = {};
+  DATA.categories.forEach(function(c){ CATS[c.key] = c.label; });
+  var PREFIX = DATA.prefix;
+
+  var LEVELS = [
+    null,
+    {name: '평온', hint: '마음이 편안한 상태예요. 편하게 받아 주세요'},
+    {name: '여유', hint: '가볍게 웃으며 받아 주면 좋아요'},
+    {name: '주의', hint: '한 번 더 살펴보고 다정하게 답해 주세요'},
+    {name: '경보', hint: '지금 바로 달래 주는 게 좋아요'},
+    {name: '비상', hint: '오늘 안에 마음을 꼭 풀어 주세요'}
+  ];
+
+  var TONES = {
+    neg: {
+      l: 4,
+      m: '지금은 기분이 가라앉아 있어요. 진짜 이유보다 "네 말이 들려"라는 태도가 먼저예요',
+      d: '부정적인 말 뒤에는 대체로 서운함이나 지침이 숨어 있어요. 반박하지 말고 감정부터 받아 주세요.',
+      r: [['공감 먼저', '많이 속상했겠다. 내가 잘못 들었을 수도 있으니 다시 말해 줄래?'], ['곁에 있기', '말하기 싫으면 잠깐 쉬어도 돼. 나는 네 편이야']],
+      a: '그럼 어쩌라고?'
+    },
+    ask: {
+      l: 2,
+      m: '물어봤다는 건 네 대답을 기다리고 있다는 뜻이에요. 궁금함 속에 관심이 담겨 있어요',
+      d: '질문에만 짧게 답하기보다 한마디 덧붙여 주면 대화가 훨씬 풍성해져요.',
+      r: [['답 + 되묻기', '응, 나는 이렇더라! 너는 어때?'], ['성의 있게', '잠깐 생각해 볼게. 네 생각도 궁금해']],
+      a: '모르겠는데.'
+    },
+    req: {
+      l: 2,
+      m: '어떤 행동을 바라고 있어요. 부탁하는 말투에 관심 받고 싶은 마음이 섞여 있어요',
+      d: '거절해야 해도 "왜 그런지 + 대안"을 함께 주면 서운함이 줄어요.',
+      r: [['수락', '좋아, 내가 해 줄게! 언제가 좋아?'], ['대안', '지금은 어려운데, 이따가 꼭 챙겨 줄게']],
+      a: '그거 귀찮은데.'
+    },
+    fun: {
+      l: 1,
+      m: '가볍고 신난 마음이에요. 너랑 떠들고 싶어서 보낸 말일 가능성이 커요',
+      d: '신나는 톤에는 리액션을 크게! 같은 온도로 맞춰 주면 대화가 신나져요.',
+      r: [['같이 신나기', 'ㅋㅋㅋ 나도!! 그거 완전 내 스타일이야'], ['이어 가기', '오, 그럼 그다음엔 어땠어?']],
+      a: 'ㅇㅇ.'
+    },
+    love: {
+      l: 1,
+      m: '애정 표현이에요. 오늘도 너 생각이 나서 보낸 말이에요',
+      d: '부끄러워 말고 그대로 받아 주세요. 한 번 더 되돌려주면 최고!',
+      r: [['되돌리기', '나도야! 보고 싶어'], ['행동으로', '오늘은 내가 맛있는 거 사 줄게']],
+      a: '갑자기 웬일이야?'
+    },
+    tired: {
+      l: 3,
+      m: '지쳐 있어요. 해결책보다 토닥임과 쉴 공간이 필요해요',
+      d: '"고생했어" 한마디와 작은 챙김이 지금 제일 좋아요.',
+      r: [['토닥', '오늘 진짜 고생 많았어. 푹 쉬어'], ['챙기기', '따뜻한 거 데워 줄까? 말해 줘']],
+      a: '나도 힘드니까 알아서 해.'
+    },
+    short: {
+      l: 2,
+      m: '짧은 답도 답이에요. 지금 바쁘거나 피곤해서 힘이 덜 들어간 것뿐이에요',
+      d: '단답에 섭섭해하기보다 한 번 더 다정하게 말을 걸어 보세요.',
+      r: [['이어 가기', 'ㅇㅇ! 오늘 하루 어땠어?'], ['다정', '바쁘면 이따 얘기해도 돼']],
+      a: '이것밖에 안 해?'
+    },
+    def: {
+      l: 2,
+      m: '말투에 관심과 애정이 은근히 섞여 있어요. 네가 어떻게 받아 주는지 보고 싶은 걸요',
+      d: '뜻을 단정하기보다 다정하게 되물어 보세요. 대화가 풀리는 지름길이에요.',
+      r: [['되묻기', '그렇게 말해 준 거, 나는 이렇게 들었어. 맞아?'], ['다정하게', '무슨 뜻인지 궁금해져. 조금만 더 얘기해 줄래?']],
+      a: '그래서 나한테 어쩌라고?'
+    }
+  };
+
+  var STAR_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6l2.5 5.1 5.6.8-4.1 4 .9 5.6-4.9-2.7-4.9 2.7.9-5.6-4.1-4 5.6-.8z"/></svg>';
+  var COPY_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="11" height="12" rx="2"/><path d="M5 16V6a2 2 0 0 1 2-2h9"/></svg>';
+
+  /* ── safe storage (falls back to memory when localStorage is blocked) ── */
+  var store = (function(){
+    var mem = {};
+    var live = true;
+    try { var ls = window.localStorage; if (!ls) live = false; else { void ls.length; } } catch(e){ live = false; }
+    function memKeys(prefix){
+      var out = [];
+      for (var k in mem){ if (Object.prototype.hasOwnProperty.call(mem, k) && k.indexOf(prefix) === 0) out.push(k); }
+      return out;
+    }
+    return {
+      get: function(k){
+        if (live){
+          try { return window.localStorage.getItem(k); } catch(e){ live = false; }
+        }
+        return Object.prototype.hasOwnProperty.call(mem, k) ? mem[k] : null;
+      },
+      set: function(k, v){
+        mem[k] = String(v);
+        if (live){
+          try { window.localStorage.setItem(k, String(v)); } catch(e){ live = false; }
+        }
+      },
+      remove: function(k){
+        delete mem[k];
+        if (live){
+          try { window.localStorage.removeItem(k); } catch(e){ live = false; }
+        }
+      },
+      keys: function(prefix){
+        if (live){
+          try {
+            var out = [];
+            for (var i = 0; i < window.localStorage.length; i++){
+              var k = window.localStorage.key(i);
+              if (k && k.indexOf(prefix) === 0) out.push(k);
+            }
+            return out;
+          } catch(e){ live = false; }
+        }
+        return memKeys(prefix);
+      }
+    };
+  })();
+
+  /* ── helpers ─────────────────────────────────────────── */
+  function $(id){ return document.getElementById(id); }
+  function esc(s){
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function(ch){
+      return ch === '&' ? '&amp;' : ch === '<' ? '&lt;' : ch === '>' ? '&gt;' : ch === '"' ? '&quot;' : '&#39;';
+    });
+  }
+  var PUNCT = /[\s.,!?~'"\^&*()\-_=+\[\]{}<>\/\\:;|@#$%`…·“”‘’]/g;
+  function norm(s){ return String(s == null ? '' : s).toLowerCase().replace(PUNCT, ''); }
+  function bigrams(s){
+    var out = [];
+    if (s.length < 2){ if (s.length) out.push(s); return out; }
+    for (var i = 0; i < s.length - 1; i++) out.push(s.slice(i, i + 2));
+    return out;
+  }
+  function dice(a, b){
+    var A = bigrams(a), B = bigrams(b);
+    if (!A.length || !B.length) return 0;
+    var m = {}, hit = 0;
+    for (var i = 0; i < A.length; i++) m[A[i]] = (m[A[i]] || 0) + 1;
+    for (var j = 0; j < B.length; j++){
+      if (m[B[j]] > 0){ hit++; m[B[j]]--; }
+    }
+    return (2 * hit) / (A.length + B.length);
+  }
+  function hashStr(str){
+    var h = 5381;
+    for (var i = 0; i < str.length; i++) h = ((h << 5) + h + str.charCodeAt(i)) >>> 0;
+    return h.toString(36);
+  }
+
+  function snapEntry(e){ return {s: e.said, m: e.m, d: e.d, l: e.l, r: e.r, a: e.a, c: 0, e: e.id}; }
+  function snapValid(o){
+    return !!o && typeof o.s === 'string' && typeof o.m === 'string' && typeof o.d === 'string'
+      && typeof o.l === 'number' && o.l >= 1 && o.l <= 5 && Array.isArray(o.r) && o.r.length >= 1
+      && typeof o.a === 'string';
+  }
+  function favKey(snap){ return snap.c ? ('x_' + hashStr(norm(snap.s))) : (snap.e || ('x_' + hashStr(norm(snap.s)))); }
+
+  /* ── smart matching ──────────────────────────────────── */
+  function matchEntry(raw){
+    var q = norm(raw);
+    if (!q) return null;
+    var best = null, bestScore = 0;
+    for (var i = 0; i < ENTRIES.length; i++){
+      var e = ENTRIES[i];
+      var ns = norm(e.said);
+      var sc = 0;
+      if (q === ns) sc = 1000;
+      else {
+        var cands = [e.said].concat(e.kw || []);
+        for (var j = 0; j < cands.length; j++){
+          var nk = norm(cands[j]);
+          if (!nk) continue;
+          if (q === nk) sc = Math.max(sc, 900 + nk.length);
+          else if (nk.length >= 2 && q.indexOf(nk) !== -1) sc = Math.max(sc, 620 + nk.length * 8);
+          else if (q.length >= 2 && nk.indexOf(q) !== -1) sc = Math.max(sc, 560 + q.length * 8);
+          sc = Math.max(sc, Math.round(dice(q, nk) * 340));
+        }
+      }
+      if (sc > bestScore){ bestScore = sc; best = e; }
+    }
+    if (bestScore >= 190) return {entry: best, score: bestScore};
+    return null;
+  }
+
+  function detectTone(said, q){
+    var has = function(){
+      for (var i = 0; i < arguments.length; i++){ if (q.indexOf(arguments[i]) !== -1) return true; }
+      return false;
+    };
+    var ends = function(){
+      for (var i = 0; i < arguments.length; i++){ if (q.slice(-arguments[i].length) === arguments[i]) return true; }
+      return false;
+    };
+    if (has('싫어', '싫다', '싫', '하지마', '하지 말', '그만', '됐어', '몰라', '상관없', '상관 없', '짜증', '화나', '화 났', '싸우', '최악', '실망', '안해', '안 해', '안돼', '안 돼', '별로', '글쎄')) return 'neg';
+    if (has('보고싶', '보고 싶', '사랑해', '좋아해', '귀여', '예뻐', '이쁘', '멋있', '설레')) return 'love';
+    if (has('바빠', '피곤', '졸려', '힘들', '지쳐', '아파', '아프')) return 'tired';
+    if (said.indexOf('?') !== -1 || said.indexOf('？') !== -1) return 'ask';
+    if (has('뭐', '왜', '어디', '누구', '언제', '어때', '어떡', '어떤', '맞아', '있어', '왔어', '했어', '할까', '갈까', '먹을까')) return 'ask';
+    if (ends('줘', '해줘', '하자', '할래', '가자', '먹자', '해라', '해', '줄래', '볼래', '주세요', '할게')) return 'req';
+    if (has('ㅋㅋ', 'ㅎㅎ', 'ㅋ', 'ㅎ') || said.indexOf('~') !== -1 || said.indexOf('!') !== -1) return 'fun';
+    if (q.length <= 3) return 'short';
+    return 'def';
+  }
+  function snapEstimate(raw){
+    var said = String(raw).trim();
+    var q = norm(said);
+    var T = TONES[detectTone(said, q)];
+    return {s: said, m: T.m, d: T.d, l: T.l, r: T.r, a: T.a, c: 1, e: ''};
+  }
+
+  /* ── favorites & recent ──────────────────────────────── */
+  function loadFavs(){
+    var keys = store.keys(PREFIX + '_fav_');
+    var out = [];
+    for (var i = 0; i < keys.length; i++){
+      var v = store.get(keys[i]);
+      if (v == null) continue;
+      try { var o = JSON.parse(v); if (snapValid(o)) out.push(o); } catch(e){}
+    }
+    return out;
+  }
+  function isFav(snap){ return store.get(PREFIX + '_fav_' + favKey(snap)) !== null; }
+
+  function recentKeyNum(k){
+    var n = parseInt(k.slice((PREFIX + '_rec_').length), 10);
+    return isFinite(n) ? n : -1;
+  }
+  function loadRecent(){
+    var keys = store.keys(PREFIX + '_rec_');
+    keys.sort(function(a, b){ return recentKeyNum(b) - recentKeyNum(a); });
+    var out = [];
+    for (var i = 0; i < keys.length && out.length < 5; i++){
+      var v = store.get(keys[i]);
+      if (v == null) continue;
+      try { var o = JSON.parse(v); if (snapValid(o)) out.push(o); } catch(e){}
+    }
+    return out;
+  }
+  function addRecent(snap){
+    var seq = parseInt(store.get(PREFIX + '_seq') || '0', 10);
+    if (!isFinite(seq) || seq < 0) seq = 0;
+    var fk = favKey(snap);
+    var keys = store.keys(PREFIX + '_rec_');
+    for (var i = 0; i < keys.length; i++){
+      var v = store.get(keys[i]);
+      if (v == null) continue;
+      try { var o = JSON.parse(v); if (o && favKey(o) === fk) store.remove(keys[i]); } catch(e){}
+    }
+    seq++;
+    store.set(PREFIX + '_seq', String(seq));
+    store.set(PREFIX + '_rec_' + seq, JSON.stringify(snap));
+    var after = store.keys(PREFIX + '_rec_');
+    after.sort(function(a, b){ return recentKeyNum(b) - recentKeyNum(a); });
+    for (var j = 5; j < after.length; j++) store.remove(after[j]);
+  }
+  function clearRecent(){
+    var keys = store.keys(PREFIX + '_rec_');
+    for (var i = 0; i < keys.length; i++) store.remove(keys[i]);
+    store.set(PREFIX + '_seq', '0');
+    renderSaved();
+    toast('최근 번역 기록을 지웠어요');
+  }
+
+  /* ── toast & copy ────────────────────────────────────── */
+  var toastTimer = null;
+  function toast(msg){
+    var el = $('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ el.classList.remove('show'); }, 2100);
+  }
+  function selectReplyText(i){
+    try {
+      var btn = document.querySelector('#resultCard .copy-btn[data-copy="' + i + '"]');
+      if (!btn) return false;
+      var row = btn.closest('.reply-row');
+      var p = row ? row.querySelector('.reply-text p') : null;
+      if (!p) return false;
+      var range = document.createRange();
+      range.selectNodeContents(p);
+      var sel = window.getSelection();
+      if (!sel) return false;
+      sel.removeAllRanges();
+      sel.addRange(range);
+      return true;
+    } catch(e){ return false; }
+  }
+  function copyText(text, idx){
+    function fallback(){
+      var ok = false;
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+        document.body.appendChild(ta);
+        ta.focus(); ta.select();
+        try { ta.setSelectionRange(0, ta.value.length); } catch(e2){}
+        ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+      } catch(e){ ok = false; }
+      if (ok){ toast('답장을 복사했어요 ✨'); return; }
+      /* one-tap copy is unavailable on this screen: select the reply text so a long-press can copy it */
+      var selOk = selectReplyText(idx);
+      toast(selOk ? '복사가 안 됐어요. 선택한 답장을 길게 눌러 복사해 주세요' : '복사가 안 됐어요. 답장을 길게 눌러 직접 복사해 주세요');
+    }
+    var p = null;
+    try {
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function'){
+        p = navigator.clipboard.writeText(text);
+      }
+    } catch(e){ p = null; }
+    if (p && typeof p.then === 'function'){
+      p.then(function(){ toast('답장을 복사했어요 ✨'); }, function(){ fallback(); });
+    } else {
+      fallback();
+    }
+  }
+
+  /* ── state ───────────────────────────────────────────── */
+  var currentTab = 'translate';
+  var currentSnap = null;
+  var savedByKey = {};
+  var dictState = {q: '', cat: 'all'};
+  var randomEntry = null, randomFlipped = false, randomLastId = '';
+
+  /* ── rendering: gauge & result card ──────────────────── */
+  function gaugeHTML(l){
+    var lv = LEVELS[l] || LEVELS[2];
+    var bars = '';
+    for (var i = 1; i <= 5; i++) bars += '<i class="' + (i <= l ? 'on' : '') + '"></i>';
+    return '<div class="gauge lv' + l + '" role="group" aria-label="눈치 온도 ' + l + '단계 ' + lv.name + '">'
+      + '<div class="gauge-head"><span class="gauge-name">🌡️ 눈치 온도</span><span class="gauge-val">' + l + '단계 · ' + lv.name + '</span></div>'
+      + '<div class="gauge-bars" aria-hidden="true">' + bars + '</div>'
+      + '<p class="gauge-hint">' + esc(lv.hint) + '</p></div>';
+  }
+
+  function renderResult(snap){
+    currentSnap = snap;
+    var fk = favKey(snap);
+    var on = isFav(snap);
+    var custom = !!snap.c;
+    var html = '<article class="tcard" id="resultCard">';
+    html += '<div class="tcard-top"><div class="badges">';
+    html += custom
+      ? '<span class="badge badge-est">✨ 재미로 추정</span>'
+      : '<span class="badge badge-dict">📖 사전 번역</span>';
+    if (!custom && snap.e && BY_ID[snap.e]) html += '<span class="badge badge-cat">' + esc(CATS[BY_ID[snap.e].cat]) + '</span>';
+    html += '</div><button type="button" class="star-btn' + (on ? ' on' : '') + '" data-fav="current" data-fk="' + esc(fk) + '" aria-label="이 번역 찜하기" aria-pressed="' + (on ? 'true' : 'false') + '">' + STAR_SVG + '</button></div>';
+    html += '<div class="bubbles">';
+    html += '<div class="bub bub-in"><span class="bub-cap">💬 실제 말 · ' + esc(DATA.partner) + '</span><p class="bub-said">“' + esc(snap.s) + '”</p></div>';
+    html += '<div class="bub bub-out"><span class="bub-cap">🔍 추정 속뜻</span><p class="bub-meaning">' + esc(snap.m) + '</p><p class="bub-detail">' + esc(snap.d) + '</p></div>';
+    html += '</div>';
+    html += gaugeHTML(snap.l);
+    html += '<section class="reply-block"><h3 class="block-title">💡 이렇게 답해 보세요</h3>';
+    for (var i = 0; i < snap.r.length && i < 2; i++){
+      var pair = snap.r[i];
+      html += '<div class="reply-row"><div class="reply-text"><span class="reply-tag">' + esc(pair[0]) + '</span><p>' + esc(pair[1]) + '</p></div>';
+      html += '<button type="button" class="copy-btn" data-copy="' + i + '" aria-label="추천 답장 복사">' + COPY_SVG + '<span>복사</span></button></div>';
+    }
+    html += '</section>';
+    html += '<div class="avoid-box"><h3 class="block-title">⚠️ 절대 금물 답장</h3><p>“' + esc(snap.a) + '”</p></div>';
+    if (custom) html += '<p class="est-note">사전에 없는 표현이라 말투와 어미로 재미로 추정해 봤어요.</p>';
+    html += '</article>';
+    $('resultArea').innerHTML = html;
+  }
+
+  function doTranslate(raw, opts){
+    opts = opts || {};
+    var text = String(raw == null ? '' : raw).trim();
+    if (!text){ toast('번역할 말을 먼저 입력해 주세요'); $('tInput').focus(); return; }
+    if (text.length > 60) text = text.slice(0, 60);
+    var hit = matchEntry(text);
+    var snap = hit ? snapEntry(hit.entry) : snapEstimate(text);
+    renderResult(snap);
+    if (!opts.noRecent) addRecent(snap);
+    renderSaved();
+    refreshStarStates();
+    if (opts.fromList){ window.scrollTo(0, 0); }
+    else {
+      try { $('resultArea').scrollIntoView({block: 'nearest', behavior: 'smooth'}); } catch(e){}
+    }
+  }
+
+  /* ── dictionary ──────────────────────────────────────── */
+  function filteredEntries(){
+    var q = norm(dictState.q);
+    return ENTRIES.filter(function(e){
+      if (dictState.cat !== 'all' && e.cat !== dictState.cat) return false;
+      if (!q) return true;
+      var hay = [e.said, e.m].concat(e.kw || []).join(' ');
+      if (norm(hay).indexOf(q) !== -1) return true;
+      return dice(q, norm(e.said)) >= 0.45;
+    });
+  }
+  function updateCatChips(){
+    var btns = document.querySelectorAll('.cat-chip');
+    for (var i = 0; i < btns.length; i++){
+      var on = btns[i].getAttribute('data-cat') === dictState.cat;
+      btns[i].classList.toggle('is-on', on);
+      btns[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+  }
+  function renderDict(){
+    var list = filteredEntries();
+    $('dictCount').textContent = list.length + '개 표현';
+    var html = '';
+    if (!list.length){
+      html = '<div class="empty">앗, 이 표현은 사전에 없어요.<br>번역 탭에서 직접 입력하면 말투로 재미있게 추정해 드려요.<br>'
+        + '<button type="button" class="chip" id="btnTryCustom">“' + esc(String(dictState.q).trim()) + '” 번역해 보기</button></div>';
+    } else {
+      for (var i = 0; i < list.length; i++){
+        var e = list[i];
+        var on = store.get(PREFIX + '_fav_' + e.id) !== null;
+        html += '<div class="drow">'
+          + '<button type="button" class="drow-main" data-open-dict="' + esc(e.id) + '"><span class="drow-said">' + esc(e.said) + '</span><span class="drow-meaning">' + esc(e.m) + '</span></button>'
+          + '<div class="drow-side"><span class="lvd lv' + e.l + '" aria-label="' + e.l + '단계 ' + LEVELS[e.l].name + '"><i></i>' + e.l + '</span>'
+          + '<button type="button" class="star-btn' + (on ? ' on' : '') + '" data-fav="dict" data-id="' + esc(e.id) + '" data-fk="' + esc(e.id) + '" aria-label="' + esc(e.said) + ' 찜하기" aria-pressed="' + (on ? 'true' : 'false') + '">' + STAR_SVG + '</button></div></div>';
+      }
+    }
+    $('dictList').innerHTML = html;
+  }
+
+  function openEntry(id){
+    var e = BY_ID[id];
+    if (!e) return;
+    var snap = snapEntry(e);
+    setTab('translate');
+    $('tInput').value = e.said;
+    renderResult(snap);
+    addRecent(snap);
+    renderSaved();
+    refreshStarStates();
+    window.scrollTo(0, 0);
+  }
+  function openSnapshot(snap){
+    if (!snap) return;
+    setTab('translate');
+    $('tInput').value = snap.s;
+    renderResult(snap);
+    addRecent(snap);
+    renderSaved();
+    refreshStarStates();
+    window.scrollTo(0, 0);
+  }
+
+  /* ── random card ─────────────────────────────────────── */
+  function drawRandom(){
+    var pool = ENTRIES.filter(function(e){ return e.id !== randomLastId; });
+    if (!pool.length) pool = ENTRIES;
+    var e = pool[Math.floor(Math.random() * pool.length)];
+    randomEntry = e; randomLastId = e.id; randomFlipped = false;
+    $('btnFlip').textContent = '속뜻 보기';
+    renderRandom(true);
+  }
+  function toggleFlip(){
+    randomFlipped = !randomFlipped;
+    $('btnFlip').textContent = randomFlipped ? '다시 덮기' : '속뜻 보기';
+    renderRandom(true);
+  }
+  function renderRandom(animate){
+    var e = randomEntry;
+    if (!e) return;
+    var card = $('flipCard');
+    var on = store.get(PREFIX + '_fav_' + e.id) !== null;
+    var html;
+    if (!randomFlipped){
+      html = '<span class="fcard-cap">상대가 이렇게 말했어요</span>'
+        + '<p class="fcard-said">“' + esc(e.said) + '”</p>'
+        + '<p class="fcard-sub">' + esc(CATS[e.cat]) + ' · 이 말, 무슨 뜻일까요?</p>'
+        + '<div class="fcard-foot"><span class="fcard-hint">카드를 눌러 뒤집어 보세요</span>'
+        + '<button type="button" class="star-btn' + (on ? ' on' : '') + '" data-fav="random" data-fk="' + esc(e.id) + '" aria-label="' + esc(e.said) + ' 찜하기" aria-pressed="' + (on ? 'true' : 'false') + '">' + STAR_SVG + '</button></div>';
+      card.className = 'flipcard' + (animate ? ' flipcard-anim' : '');
+    } else {
+      html = '<span class="fcard-cap">🔍 추정 속뜻 · “' + esc(e.said) + '”</span>'
+        + '<p class="fcard-meaning">' + esc(e.m) + '</p>'
+        + '<p class="fcard-detail">' + esc(e.d) + '</p>'
+        + gaugeHTML(e.l)
+        + '<div class="fcard-foot"><button type="button" class="link-btn" data-open-random="' + esc(e.id) + '">답장까지 보기 →</button>'
+        + '<button type="button" class="star-btn' + (on ? ' on' : '') + '" data-fav="random" data-fk="' + esc(e.id) + '" aria-label="' + esc(e.said) + ' 찜하기" aria-pressed="' + (on ? 'true' : 'false') + '">' + STAR_SVG + '</button></div>';
+      card.className = 'flipcard fcard-back' + (animate ? ' flipcard-anim' : '');
+    }
+    card.innerHTML = html;
+    card.setAttribute('aria-label', randomFlipped ? ('속뜻: ' + e.m) : ('오늘의 멘트: ' + e.said));
+  }
+
+  /* ── saved list ──────────────────────────────────────── */
+  function renderSaved(){
+    var favs = loadFavs();
+    $('favCount').textContent = favs.length + '개';
+    var fh = '';
+    if (!favs.length){
+      fh = '<div class="empty">아직 찜한 번역이 없어요.<br>마음에 드는 번역 카드의 ⭐를 눌러 모아 보세요.</div>';
+    } else {
+      for (var i = 0; i < favs.length; i++){
+        var s = favs[i], fk = favKey(s), on1 = true;
+        fh += '<div class="drow">'
+          + '<button type="button" class="drow-main" data-open-saved="' + esc(fk) + '"><span class="drow-said">' + esc(s.s) + '</span><span class="drow-meaning">' + esc(s.m) + '</span></button>'
+          + '<div class="drow-side"><button type="button" class="star-btn on" data-fav="saved" data-fk="' + esc(fk) + '" aria-label="' + esc(s.s) + ' 찜 해제" aria-pressed="' + (on1 ? 'true' : 'false') + '">' + STAR_SVG + '</button></div></div>';
+      }
+    }
+    $('favList').innerHTML = fh;
+
+    var rec = loadRecent();
+    var btnClear = $('btnClearRecent');
+    if (btnClear) btnClear.hidden = rec.length === 0;
+    var rh = '';
+    if (!rec.length){
+      rh = '<div class="empty">최근 번역한 표현이 여기에 5개까지 보여요.</div>';
+    } else {
+      for (var j = 0; j < rec.length; j++){
+        var r = rec[j], rfk = favKey(r), ron = store.get(PREFIX + '_fav_' + rfk) !== null;
+        var side = r.c
+          ? '<span class="badge badge-est">재미로 추정</span>'
+          : '<span class="lvd lv' + r.l + '"><i></i>' + r.l + '</span>';
+        rh += '<div class="drow">'
+          + '<button type="button" class="drow-main" data-open-saved="' + esc(rfk) + '"><span class="drow-said">' + esc(r.s) + '</span><span class="drow-meaning">' + esc(r.m) + '</span></button>'
+          + '<div class="drow-side">' + side
+          + '<button type="button" class="star-btn' + (ron ? ' on' : '') + '" data-fav="saved" data-fk="' + esc(rfk) + '" aria-label="' + esc(r.s) + ' 찜하기" aria-pressed="' + (ron ? 'true' : 'false') + '">' + STAR_SVG + '</button></div></div>';
+      }
+    }
+    $('recentList').innerHTML = rh;
+
+    savedByKey = {};
+    favs.forEach(function(x){ savedByKey[favKey(x)] = x; });
+    rec.forEach(function(x){ savedByKey[favKey(x)] = x; });
+  }
+
+  /* ── favorite toggling ───────────────────────────────── */
+  function refreshStarStates(){
+    var btns = document.querySelectorAll('.star-btn[data-fk]');
+    for (var i = 0; i < btns.length; i++){
+      var b = btns[i];
+      var fk = b.getAttribute('data-fk');
+      var on = store.get(PREFIX + '_fav_' + fk) !== null;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+  }
+  function handleStar(btn){
+    var src = btn.getAttribute('data-fav');
+    var id = btn.getAttribute('data-id');
+    var fk = btn.getAttribute('data-fk');
+    var snap = null;
+    if (src === 'current') snap = currentSnap;
+    else if (src === 'random') snap = randomEntry ? snapEntry(randomEntry) : null;
+    else if (src === 'dict') snap = (id && BY_ID[id]) ? snapEntry(BY_ID[id]) : null;
+    else if (src === 'saved') snap = savedByKey[fk] || null;
+    if (!snap) return;
+    var k = PREFIX + '_fav_' + fk;
+    if (store.get(k) !== null){
+      store.remove(k);
+      toast('찜을 해제했어요');
+    } else {
+      store.set(k, JSON.stringify(snap));
+      toast('⭐ 찜했어요');
+    }
+    refreshStarStates();
+    renderSaved();
+    renderRandom(false);
+  }
+
+  function copyReply(i){
+    if (!currentSnap || !currentSnap.r || !currentSnap.r[i]) return;
+    copyText(currentSnap.r[i][1], i);
+  }
+
+  /* ── tabs ────────────────────────────────────────────── */
+  function setTab(name){
+    currentTab = name;
+    var tabs = document.querySelectorAll('.tab');
+    for (var i = 0; i < tabs.length; i++){
+      var on = tabs[i].getAttribute('data-tab') === name;
+      tabs[i].classList.toggle('is-on', on);
+      tabs[i].setAttribute('aria-selected', on ? 'true' : 'false');
+    }
+    ['translate', 'dict', 'random', 'saved'].forEach(function(k){
+      var pane = $('pane-' + k);
+      if (pane) pane.hidden = (k !== name);
+    });
+    if (name === 'dict') renderDict();
+    if (name === 'random'){ if (!randomEntry) drawRandom(); else renderRandom(false); }
+    if (name === 'saved') renderSaved();
+    window.scrollTo(0, 0);
+  }
+
+  /* ── build static chips ──────────────────────────────── */
+  function buildChips(){
+    var html = '';
+    for (var i = 0; i < DATA.chips.length; i++){
+      html += '<button type="button" class="chip" data-said="' + esc(DATA.chips[i]) + '">' + esc(DATA.chips[i]) + '</button>';
+    }
+    $('chipRow').innerHTML = html;
+
+    var ch = '<button type="button" class="chip cat-chip is-on" data-cat="all" aria-pressed="true">전체</button>';
+    for (var j = 0; j < DATA.categories.length; j++){
+      var c = DATA.categories[j];
+      ch += '<button type="button" class="chip cat-chip" data-cat="' + esc(c.key) + '" aria-pressed="false">' + esc(c.label) + '</button>';
+    }
+    $('catRow').innerHTML = ch;
+  }
+
+  /* ── events ──────────────────────────────────────────── */
+  document.addEventListener('click', function(ev){
+    var t = ev.target;
+    if (!t || !t.closest) return;
+    var star = t.closest('.star-btn');
+    if (star){ ev.preventDefault(); ev.stopPropagation(); handleStar(star); return; }
+    var copyBtn = t.closest('[data-copy]');
+    if (copyBtn){ copyReply(parseInt(copyBtn.getAttribute('data-copy'), 10)); return; }
+    var dictBtn = t.closest('[data-open-dict]');
+    if (dictBtn){ openEntry(dictBtn.getAttribute('data-open-dict')); return; }
+    var randBtn = t.closest('[data-open-random]');
+    if (randBtn){ openEntry(randBtn.getAttribute('data-open-random')); return; }
+    var savedBtn = t.closest('[data-open-saved]');
+    if (savedBtn){ var s = savedByKey[savedBtn.getAttribute('data-open-saved')]; if (s) openSnapshot(s); return; }
+    var tryBtn = t.closest('#btnTryCustom');
+    if (tryBtn){
+      var q = String(dictState.q).trim();
+      setTab('translate');
+      $('tInput').value = q;
+      if (q) doTranslate(q, {fromList: true});
+      else $('tInput').focus();
+      return;
+    }
+    var catBtn = t.closest('.cat-chip');
+    if (catBtn){ dictState.cat = catBtn.getAttribute('data-cat'); updateCatChips(); renderDict(); return; }
+    var chip = t.closest('#chipRow .chip');
+    if (chip){ var said = chip.getAttribute('data-said'); $('tInput').value = said; doTranslate(said); return; }
+  });
+
+  function init(){
+    $('totalCount').textContent = ENTRIES.length;
+    buildChips();
+
+    $('tForm').addEventListener('submit', function(ev){
+      ev.preventDefault();
+      doTranslate($('tInput').value);
+    });
+    $('dSearch').addEventListener('input', function(){
+      dictState.q = this.value;
+      renderDict();
+    });
+    $('btnFlip').addEventListener('click', toggleFlip);
+    $('btnDraw').addEventListener('click', drawRandom);
+    $('btnClearRecent').addEventListener('click', clearRecent);
+
+    var flipCard = $('flipCard');
+    flipCard.addEventListener('click', function(ev){
+      var tt = ev.target;
+      if (tt && tt.closest && tt.closest('.star-btn, .link-btn')) return;
+      toggleFlip();
+    });
+    flipCard.addEventListener('keydown', function(ev){
+      if (ev.key === 'Enter' || ev.key === ' '){
+        var tt = ev.target;
+        if (tt && tt.closest && tt.closest('.star-btn, .link-btn')) return;
+        ev.preventDefault();
+        toggleFlip();
+      }
+    });
+    var tabs = document.querySelectorAll('.tab');
+    for (var i = 0; i < tabs.length; i++){
+      tabs[i].addEventListener('click', function(){ setTab(this.getAttribute('data-tab')); });
+    }
+
+    /* initial preview: the first phrase, shown without touching saved history */
+    renderResult(snapEntry(ENTRIES[0]));
+
+    randomEntry = ENTRIES[Math.floor(Math.random() * ENTRIES.length)];
+    randomLastId = randomEntry.id;
+    renderRandom(false);
+
+    renderSaved();
+    refreshStarStates();
+    setTab('translate');
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+</script>
+</body>
+</html>

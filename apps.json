@@ -4,6 +4,7 @@
     "name": "영어 발음 한글 변환기",
     "tagline": "영어 문장이나 유튜브 자막을 한글 발음으로 바꿔 주는 무료 변환기",
     "url": "https://hyphersence.github.io/en-pronounce-ko/",
+    "icon": "icons/en-pronounce-ko.png",
     "category": "학습",
     "badges": [
       "무료",
@@ -17,6 +18,7 @@
     "name": "일본어 발음 한글 변환기",
     "tagline": "일본어 문장이나 유튜브 자막을 한글 발음으로 바꿔 주는 무료 변환기",
     "url": "https://hyphersence.github.io/ja-pronounce-ko/",
+    "icon": "icons/ja-pronounce-ko.png",
     "category": "학습",
     "badges": [
       "무료",
@@ -30,6 +32,7 @@
     "name": "중국어 발음 한글 변환기",
     "tagline": "중국어 문장이나 유튜브 자막을 한글 발음으로 바꿔 주는 무료 변환기",
     "url": "https://hyphersence.github.io/zh-pronounce-ko/",
+    "icon": "icons/zh-pronounce-ko.png",
     "category": "학습",
     "badges": [
       "무료",
@@ -41,9 +44,248 @@
   {
     "id": "makelottery",
     "name": "로또 자동 생성기 + 출현 빈도 차트",
+    "tagline": "번호 자동 생성과 당첨 번호 출현 빈도 차트를 한 화면에서 바로 보는 무료 웹 도구",
     "url": "https://hyphersence.github.io/makelottery/",
-    "summary": "번호 자동 생성과 당첨 번호 출현 빈도 차트를 한 화면에서 바로 보는 무료 웹 도구",
+    "icon": "icons/makelottery.png",
     "category": "생활툴",
+    "badges": [
+      "무료",
+      "웹 체험"
+    ],
+    "added": "2026-12-26",
+    "score": 0
+  },
+  {
+    "id": "word-write-note",
+    "name": "단어 손글씨 노트",
+    "tagline": "9,000여 단어를 따라 쓰고 가림 암기·직접 입력으로 익히는 손글씨 단어장",
+    "url": "https://hyphersence.github.io/today-solo-app/apps/word-write-note/",
+    "icon": "apps/word-write-note/icon.png",
+    "category": "학습",
+    "badges": [
+      "무료",
+      "웹 체험"
+    ],
+    "added": "2026-12-26",
+    "score": 0
+  },
+  {
+    "id": "speaking-practice",
+    "name": "스피킹 연습장",
+    "tagline": "80문장 원어민 음성과 1분 스피킹·연음 드릴·자막 쉐도잉 회화 연습",
+    "url": "https://hyphersence.github.io/today-solo-app/apps/speaking-practice/",
+    "icon": "apps/speaking-practice/icon.png",
+    "category": "학습",
+    "badges": [
+      "무료",
+      "웹 체험"
+    ],
+    "added": "2026-12-26",
+    "score": 0
+  },
+  {
+    "id": "mycar-allinone",
+    "name": "내 차 올인원",
+    "tagline": "정비·보험·검사 D-day, 주유 실연비, 자동차세 계산까지 한 화면",
+    "url": "https://hyphersence.github.io/today-solo-app/apps/mycar-allinone/",
+    "icon": "apps/mycar-allinone/icon.png",
+    "category": "생활툴",
+    "badges": [
+      "무료",
+      "웹 체험"
+    ],
+    "added": "2026-12-26",
+    "score": 0
+  },
+  {
+    "id": "home-calc-note",
+    "name": "부동산 올인원",
+    "tagline": "취득세·복비·DSR, 전세 안전 신호등, 임장 비교표, 내 집 수익 계산",
+    "url": "https://hyphersence.github.io/today-solo-app/apps/home-calc-note/",
+    "icon": "apps/home-calc-note/icon.png",
+    "category": "생활툴",
+    "badges": [
+      "무료",
+      "웹 체험"
+    ],
+    "added": "2026-12-26",
+    "score": 0
+  },
+  {
+    "id": "hospital-allinone",
+    "name": "병원 올인원",
+    "tagline": "진료 전 문진표, 복약 체크, 실손 환급 계산, 혈압·혈당 수치 기록",
+    "url": "https://hyphersence.github.io/today-solo-app/apps/hospital-allinone/",
+    "icon": "apps/hospital-allinone/icon.png",
+    "category": "생활툴",
+    "badges": [
+      "무료",
+      "웹 체험"
+    ],
+    "added": "2026-12-26",
+    "score": 0
+  },
+  {
+    "id": "today-menu",
+    "name": "오늘 뭐 먹지",
+    "tagline": "룰렛 한 번으로 오늘 메뉴 결정, 구글 지도로 동네 파는 집 찾기",
+    "url": "https://hyphersence.github.io/today-solo-app/apps/today-menu/",
+    "icon": "apps/today-menu/icon.png",
+    "category": "생활툴",
+    "badges": [
+      "무료",
+      "웹 체험"
+    ],
+    "added": "2026-12-26",
+    "score": 0
+  },
+  {
+    "id": "today-wear",
+    "name": "오늘 뭐 입지",
+    "tagline": "룰렛으로 오늘 옷 정하고 쇼핑몰·구글 지도로 살 곳 찾기",
+    "url": "https://hyphersence.github.io/today-solo-app/apps/today-wear/",
+    "icon": "apps/today-wear/icon.png",
+    "category": "생활툴",
+    "badges": [
+      "무료",
+      "웹 체험"
+    ],
+    "added": "2026-12-26",
+    "score": 0
+  },
+  {
+    "id": "weekend-plan",
+    "name": "주말에 뭐하지",
+    "tagline": "룰렛으로 주말 할 일 정하고 구글 지도로 동네 할 거리 찾기",
+    "url": "https://hyphersence.github.io/today-solo-app/apps/weekend-plan/",
+    "icon": "apps/weekend-plan/icon.png",
+    "category": "생활툴",
+    "badges": [
+      "무료",
+      "웹 체험"
+    ],
+    "added": "2026-12-26",
+    "score": 0
+  },
+  {
+    "id": "gf-translator",
+    "name": "여친 번역기",
+    "tagline": "45개 여친 멘트의 속뜻·눈치 온도·추천 답장과 절대 금물 답장",
+    "url": "https://hyphersence.github.io/today-solo-app/apps/gf-translator/",
+    "icon": "apps/gf-translator/icon.png",
+    "category": "생활툴",
+    "badges": [
+      "무료",
+      "웹 체험"
+    ],
+    "added": "2026-12-26",
+    "score": 0
+  },
+  {
+    "id": "bf-translator",
+    "name": "남친 번역기",
+    "tagline": "45개 남친 멘트의 속뜻·눈치 온도·추천 답장과 절대 금물 답장",
+    "url": "https://hyphersence.github.io/today-solo-app/apps/bf-translator/",
+    "icon": "apps/bf-translator/icon.png",
+    "category": "생활툴",
+    "badges": [
+      "무료",
+      "웹 체험"
+    ],
+    "added": "2026-12-26",
+    "score": 0
+  },
+  {
+    "id": "ideal-type",
+    "name": "이상형 찾기",
+    "tagline": "얼굴형·헤어·눈코입을 조합해 이상형 몽타주와 카드로 저장",
+    "url": "https://hyphersence.github.io/today-solo-app/apps/ideal-type/",
+    "icon": "apps/ideal-type/icon.png",
+    "category": "생활툴",
+    "badges": [
+      "무료",
+      "웹 체험"
+    ],
+    "added": "2026-12-26",
+    "score": 0
+  },
+  {
+    "id": "lotto-picker",
+    "name": "금주 로또 번호",
+    "tagline": "이번 주 회차·마감 카운트다운, 5게임 한 번에 뽑는 로또 번호 생성기",
+    "url": "https://hyphersence.github.io/today-solo-app/apps/lotto-picker/",
+    "icon": "apps/lotto-picker/icon.png",
+    "category": "생활툴",
+    "badges": [
+      "무료",
+      "웹 체험"
+    ],
+    "added": "2026-12-26",
+    "score": 0
+  },
+  {
+    "id": "lotto-hotspots",
+    "name": "로또 명당 순위",
+    "tagline": "1등 최다 배출 판매점 TOP 50, 지역별 필터와 지도로 보는 명당 순위",
+    "url": "https://hyphersence.github.io/today-solo-app/apps/lotto-hotspots/",
+    "icon": "apps/lotto-hotspots/icon.png",
+    "category": "생활툴",
+    "badges": [
+      "무료",
+      "웹 체험"
+    ],
+    "added": "2026-12-26",
+    "score": 0
+  },
+  {
+    "id": "vanishing-point-cam",
+    "name": "소실점 뷰파인더",
+    "tagline": "사진에 1·2·3점 소실점과 수평선을 그려 보는 구도·원근 도우미",
+    "url": "https://hyphersence.github.io/today-solo-app/apps/vanishing-point-cam/",
+    "icon": "apps/vanishing-point-cam/icon.png",
+    "category": "생활툴",
+    "badges": [
+      "무료",
+      "웹 체험"
+    ],
+    "added": "2026-12-26",
+    "score": 0
+  },
+  {
+    "id": "retro-tank",
+    "name": "강철 포격전",
+    "tagline": "각도와 파워로 쏘는 레트로 턴제 포격전 — 4개 전장·1P/2P 대전",
+    "url": "https://hyphersence.github.io/today-solo-app/apps/retro-tank/",
+    "icon": "apps/retro-tank/icon.png",
+    "category": "게임",
+    "badges": [
+      "무료",
+      "웹 체험"
+    ],
+    "added": "2026-12-26",
+    "score": 0
+  },
+  {
+    "id": "pickle-up",
+    "name": "피클업",
+    "tagline": "사다리 타고 간식을 모으는 레트로 사다리 액션 — 6층 선반까지",
+    "url": "https://hyphersence.github.io/today-solo-app/apps/pickle-up/",
+    "icon": "apps/pickle-up/icon.png",
+    "category": "게임",
+    "badges": [
+      "무료",
+      "웹 체험"
+    ],
+    "added": "2026-12-26",
+    "score": 0
+  },
+  {
+    "id": "pickle-run",
+    "name": "피클런",
+    "tagline": "3레인 피클 러너 — 코인으로 새 피클 스킨을 여는 러닝 게임",
+    "url": "https://hyphersence.github.io/today-solo-app/apps/pickle-run/",
+    "icon": "apps/pickle-run/icon.png",
+    "category": "게임",
     "badges": [
       "무료",
       "웹 체험"

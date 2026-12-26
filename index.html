@@ -183,10 +183,15 @@ a{color:inherit}
 }
 .card-top{display:flex;align-items:center;gap:12px;min-width:0}
 .app-icon{
+  position:relative;overflow:hidden;
   flex:0 0 50px;width:50px;height:50px;border-radius:15px;display:grid;place-items:center;
   color:#fff;font-size:21px;font-weight:800;letter-spacing:-.03em;
   background:linear-gradient(135deg,var(--cc,#64748b),color-mix(in srgb,var(--cc,#64748b) 64%,#0b1020));
 }
+.app-icon-letter{line-height:1}
+.app-icon-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:inherit;display:block}
+.app-icon:has(.app-icon-img){background:transparent}
+.app-icon:has(.app-icon-img) .app-icon-letter{visibility:hidden}
 .card-title{min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:4px}
 .cat-pill{
   display:inline-flex;align-items:center;font-size:11.5px;font-weight:700;line-height:1.4;
@@ -537,6 +542,13 @@ window.addEventListener('unhandledrejection', function (e) { try { window.__pkEr
   function safeUrl(u) {
     return (typeof u === 'string' && /^https?:\/\//i.test(u.trim())) ? u.trim() : '';
   }
+  function safeIcon(u) {
+    if (typeof u !== 'string') return '';
+    var t = u.trim();
+    if (/^https?:\/\//i.test(t)) return t;
+    if (/^(apps|icons)\/[a-z0-9._\/-]+$/i.test(t) && t.indexOf('..') === -1) return t;
+    return '';
+  }
   var usedIds = Object.create(null);
   function isNewApp(added) {
     if (!added) return false;
@@ -573,8 +585,9 @@ window.addEventListener('unhandledrejection', function (e) { try { window.__pkEr
     return {
       id: id,
       name: name,
-      tagline: String(raw.tagline || '').trim(),
+      tagline: String(raw.tagline || raw.summary || '').trim(),
       url: url,
+      icon: safeIcon(raw.icon),
       category: String(raw.category || '생활툴').trim(),
       badges: badges,
       author: String(raw.author || '').trim(),
@@ -635,7 +648,9 @@ window.addEventListener('unhandledrejection', function (e) { try { window.__pkEr
     }
     return '<article class="card' + (isRef ? ' is-ref' : '') + '" data-app-id="' + esc(app.id) + '" style="animation-delay:' + Math.min(i * 40, 200) + 'ms">' +
       '<div class="card-top">' +
-        '<div class="app-icon cat-' + ck + '" aria-hidden="true">' + esc(first) + '</div>' +
+        '<div class="app-icon cat-' + ck + '" aria-hidden="true"><span class="app-icon-letter">' + esc(first) + '</span>' +
+          (app.icon ? '<img class="app-icon-img" src="' + esc(app.icon) + '" alt="" width="50" height="50" loading="lazy" onerror="this.remove()">' : '') +
+        '</div>' +
         '<div class="card-title">' +
           '<span class="cat-pill cat-' + ck + '">' + esc(app.category) + '</span>' +
           '<h3 class="app-name"><a href="' + esc(app.url) + '" target="_blank" rel="noopener noreferrer">' + esc(app.name) + '</a></h3>' +

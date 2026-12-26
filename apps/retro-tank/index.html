@@ -1,0 +1,2943 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#070b1a">
+<title>강철 포격전 — 레트로 턴제 포격 배틀 | 오늘의 1인앱</title>
+<meta name="description" content="각도와 파워를 맞춰 쏘는 레트로 턴제 포격전. 초원·사막·설원·화산 4개 전장, 5대 탱크, 1P·2P 대전과 지형 파괴까지.">
+<meta property="og:site_name" content="오늘의 1인앱">
+<meta property="og:title" content="강철 포격전 — 레트로 턴제 포격 배틀">
+<meta property="og:description" content="각도와 파워를 맞춰 쏘는 레트로 턴제 포격전. 초원·사막·설원·화산 4개 전장, 5대 탱크, 1P·2P 대전과 지형 파괴까지.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://hyphersence.github.io/today-solo-app/apps/retro-tank/">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://hyphersence.github.io/today-solo-app/apps/retro-tank/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="강철 포격전 — 레트로 턴제 포격 배틀">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="강철 포격전 — 레트로 턴제 포격 배틀">
+<meta name="twitter:description" content="각도와 파워를 맞춰 쏘는 레트로 턴제 포격전. 초원·사막·설원·화산 4개 전장, 5대 탱크, 1P·2P 대전과 지형 파괴까지.">
+<meta name="twitter:image" content="https://hyphersence.github.io/today-solo-app/apps/retro-tank/og-image.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon.png?v=1">
+<link rel="apple-touch-icon" sizes="180x180" href="icon.png?v=1">
+<style id="tsa-back-css">
+html,body{overflow-x:clip}
+.tsa-back{width:100%;align-self:stretch;flex:0 0 auto;position:relative;z-index:900;display:flex;align-items:center;gap:6px;height:26px;padding:0 8px;background:#0f172a;color:#dbe4f5;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;font-size:11.5px;font-weight:700;letter-spacing:-.01em;line-height:1;box-sizing:border-box}
+.tsa-back a{display:inline-flex;align-items:center;gap:4px;height:26px;padding:0 4px;color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
+.tsa-back a:active{opacity:.7}
+.tsa-back .tsa-back-cat{margin-left:auto;font-weight:600;opacity:.62;white-space:nowrap}
+</style>
+<style>
+/* LOOK: 강철 포격전 — 1990년대 오락실 CRT 캐비닛.
+   후보 셋: (1) 오락실 CRT 캐비닛, (2) 야전 교범 수첩, (3) 군용 계기판.
+   고른 것: 오락실 CRT 캐비닛 — 짙은 남색 금속 베젤 위에 주홍·호박색 하드섀도 픽셀 UI와 스캔라인.
+   바탕: #070b1a 남색 캐비닛, 잉크 #f6f1d7, 호박 #ffc94a, 시안 #5fe7ff. */
+:root{
+  --bg:#070b1a; --bg2:#0b1230; --panel:#101a3a; --panel2:#17244c;
+  --ink:#f6f1d7; --muted:#93a3ca; --dim:#6f7fa9; --line:#2a3a6b; --line2:#3a4e85;
+  --amber:#ffc94a; --amber2:#ff9226; --amber-ink:#241400;
+  --cyan:#5fe7ff; --red:#ff5e58; --green:#7ce35b;
+  --btn-shadow:#050815;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0;overflow:hidden;background:#030614}
+html{-webkit-text-size-adjust:100%}
+body{
+  font-family:'Galmuri11','Pretendard','Apple SD Gothic Neo',sans-serif;
+  color:var(--ink); touch-action:manipulation; overscroll-behavior:none;
+  -webkit-user-select:none; user-select:none;
+  background:
+    radial-gradient(90% 60% at 50% 0%, #17245a 0%, rgba(0,0,0,0) 65%),
+    repeating-linear-gradient(0deg, rgba(255,255,255,.018) 0 1px, transparent 1px 4px),
+    #030614;
+}
+button{font-family:inherit}
+button:focus-visible,input:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+#app{
+  position:relative; width:100%; margin:0 auto;
+  height:calc(100vh - 26px); height:calc(100dvh - 26px);
+  display:flex; flex-direction:column; overflow:hidden;
+  background:
+    radial-gradient(100% 60% at 50% 0%, #111d48 0%, rgba(0,0,0,0) 60%),
+    var(--bg);
+}
+
+/* ── top bar ───────────────────────────────────────────── */
+.topbar{
+  flex:none; height:calc(48px + env(safe-area-inset-top)); padding:env(safe-area-inset-top) 8px 0 10px; display:flex; align-items:center; justify-content:space-between;
+  background:linear-gradient(180deg,#0c1434,#070c1e); border-bottom:2px solid #1b2954;
+  position:relative; z-index:30;
+}
+.brand{
+  border:0; background:transparent; color:var(--amber); height:44px; padding:0 4px; display:flex; align-items:center; gap:7px;
+  font-family:'Press Start 2P','Galmuri11',monospace; font-size:9px; letter-spacing:.06em; cursor:pointer;
+}
+.brand-mark{display:inline-block; width:14px; height:14px; background:linear-gradient(135deg,var(--amber) 0 45%,#ff6a3a 45% 100%); box-shadow:2px 2px 0 #6b2a00;}
+.top-right{display:flex; align-items:center; gap:4px; min-width:0}
+.round-tag{font-family:'Press Start 2P','Galmuri11',monospace; font-size:8px; color:var(--muted); margin-right:4px; letter-spacing:.04em}
+.icon-btn,.exit-btn{
+  height:44px; min-width:44px; border:2px solid #2b3c6e; background:#0d1737; color:#dbe5ff;
+  display:inline-flex; align-items:center; justify-content:center; cursor:pointer; padding:0 9px;
+  box-shadow:inset 0 -3px 0 #050a1b;
+}
+.icon-btn{padding:0}
+.icon-btn svg{width:19px;height:19px;display:block}
+.icon-btn:active,.exit-btn:active{transform:translateY(2px);box-shadow:inset 0 -1px 0 #050a1b}
+.icon-btn.off{color:#63729c;border-color:#1e2a50}
+.exit-btn{font-size:11px; font-weight:700; color:#ffc7b8; border-color:#5b3230; background:#2a1417; white-space:nowrap}
+.exit-btn.arm{background:var(--red); border-color:#ffd0c9; color:#2a0402; animation:blink .35s steps(2) infinite}
+@keyframes blink{50%{opacity:.55}}
+
+/* ── shared screen ─────────────────────────────────────── */
+.screen{flex:1; min-height:0; display:flex; flex-direction:column; position:relative}
+.title-screen{
+  overflow-y:auto; overflow-x:hidden; padding:8px 12px calc(10px + env(safe-area-inset-bottom)); gap:7px;
+  background:
+    radial-gradient(circle at 18% 10%, rgba(95,231,255,.11) 0 2px, transparent 2.5px),
+    radial-gradient(circle at 82% 6%, rgba(255,201,74,.14) 0 2px, transparent 2.5px),
+    radial-gradient(circle at 62% 20%, rgba(255,255,255,.08) 0 1px, transparent 1.5px),
+    linear-gradient(180deg, rgba(20,34,82,.55), rgba(5,9,24,0) 42%);
+  scrollbar-width:thin; scrollbar-color:#33477e transparent;
+}
+.title-screen::-webkit-scrollbar{width:4px}
+.title-screen::-webkit-scrollbar-thumb{background:#33477e}
+
+/* logo */
+.title-hero{text-align:center; padding:2px 0 2px; flex:none; position:relative}
+.logo-sub{font-family:'Press Start 2P','Galmuri11',monospace; font-size:7px; letter-spacing:.14em; color:var(--cyan); margin-bottom:7px}
+.logo{
+  margin:0; font-weight:700; font-size:clamp(38px,11.8vw,52px); line-height:.96; letter-spacing:-.06em;
+  color:var(--amber); text-shadow:3px 3px 0 #8c3600, 6px 6px 0 rgba(0,0,0,.55);
+  white-space:nowrap;
+}
+.logo span{color:#fff1bd}
+.logo-en{
+  display:inline-block; margin-top:6px; padding:2px 8px 1px; font-family:'Press Start 2P','Galmuri11',monospace;
+  font-size:9px; letter-spacing:.24em; color:#0b1026; background:var(--cyan); box-shadow:2px 2px 0 #145c72;
+}
+
+/* showcase */
+.showcase-frame{
+  flex:none; position:relative; border:3px solid #334a86; background:#0a1026;
+  box-shadow:0 4px 0 #030614, inset 0 0 0 2px #0a1026, 0 0 0 1px #060a18;
+  overflow:hidden;
+}
+#showcase{display:block; width:100%; height:auto; aspect-ratio:360/150; image-rendering:pixelated; image-rendering:crisp-edges; image-rendering:pixelated; background:#111c47}
+.showcase-frame::after{
+  content:""; position:absolute; inset:0; pointer-events:none;
+  background:repeating-linear-gradient(0deg, rgba(0,0,0,.18) 0 1px, transparent 1px 3px);
+  box-shadow:inset 0 0 24px rgba(0,0,0,.35);
+}
+.showcase-badge,.showcase-trait{
+  position:absolute; z-index:2; font-size:10px; line-height:1; padding:4px 6px; letter-spacing:.02em;
+  background:rgba(5,9,24,.82); border:1px solid #384e88; color:#e9f1ff; pointer-events:none;
+}
+.showcase-badge{left:6px; top:6px; color:var(--amber); border-color:#6b4a14}
+.showcase-trait{right:6px; bottom:6px; color:var(--cyan); border-color:#235d75; font-size:9px}
+
+/* setup */
+.setup-block{flex:none; display:flex; flex-direction:column; gap:6px}
+.mode-row{display:grid; grid-template-columns:minmax(0,1fr) auto; gap:7px}
+.seg{display:flex; gap:3px; padding:3px; background:#070d21; border:2px solid var(--line); min-width:0}
+.seg button{
+  flex:1; min-height:44px; border:0; background:transparent; color:var(--muted); font-weight:700; font-size:13px;
+  cursor:pointer; padding:0 8px; white-space:nowrap; letter-spacing:-.01em;
+}
+.seg button.on{background:var(--amber); color:var(--amber-ink); box-shadow:inset 0 -4px 0 #b4650b}
+.seg button:active{transform:translateY(2px)}
+.mini-toggle{
+  min-height:44px; min-width:88px; border:2px solid var(--line); background:#0d1737; color:var(--muted);
+  font-weight:700; font-size:12px; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:6px; padding:0 9px;
+}
+.mini-toggle b{font-family:'Press Start 2P','Galmuri11',monospace; font-size:8px; color:#6576a3; letter-spacing:.03em}
+.mini-toggle.on{border-color:var(--cyan); color:#dffcff; background:#0d2c3c; box-shadow:inset 0 0 0 1px rgba(95,231,255,.2)}
+.mini-toggle.on b{color:var(--cyan)}
+.mini-toggle:active{transform:translateY(2px)}
+.diff-row{display:flex; align-items:center; gap:7px}
+.row-label{flex:none; font-size:11px; color:var(--muted); padding-left:2px; letter-spacing:.02em}
+.diff-row .seg{flex:1}
+.diff-row .seg button{min-height:44px; font-size:12px; padding:0 4px}
+.map-strip{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:5px}
+.map-btn{
+  min-height:44px; border:2px solid #24345f; background:#0b1330; color:#aab9de; font-weight:700; font-size:11.5px;
+  cursor:pointer; display:flex; align-items:center; justify-content:center; gap:4px; padding:0 2px;
+  box-shadow:inset 0 -3px 0 #050916;
+}
+.map-btn:active{transform:translateY(2px); box-shadow:none}
+.map-btn.on{border-color:var(--amber); color:#fff2c6; background:#2d2414; box-shadow:inset 0 0 0 1px #7c5515}
+.map-swatch{display:inline-block; width:9px; height:9px; flex:none; box-shadow:1px 1px 0 rgba(0,0,0,.6)}
+.m0{background:#77cf4f}.m1{background:#e5a34c}.m2{background:#c9f1ff}.m3{background:#ff6e42}
+
+/* tank selection */
+.tank-block{flex:none; display:flex; flex-direction:column; gap:5px}
+.tank-head{display:flex; align-items:center; justify-content:space-between; min-height:24px; font-size:11px; color:var(--muted); letter-spacing:.04em}
+.tank-head .tank-title{padding-left:2px}
+#tankIndex{font-family:'Press Start 2P','Galmuri11',monospace; font-size:8px; color:#7f91bd}
+.tank-strip{display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:4px}
+.tank-card{
+  position:relative; min-height:80px; padding:4px 1px 3px; border:2px solid #22325d; background:linear-gradient(180deg,#131d40,#0a112b);
+  color:#b6c5e9; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; gap:1px; cursor:pointer;
+  box-shadow:inset 0 -3px 0 #050916; overflow:hidden;
+}
+.tank-card canvas{display:block; width:54px; height:38px; image-rendering:pixelated}
+.tank-card b{font-size:11px; font-weight:700; line-height:1.1; white-space:nowrap; letter-spacing:-.03em}
+.tank-card small{font-size:9px; color:#8294c2; line-height:1.1; white-space:nowrap}
+.tank-card.on{border-color:var(--amber); background:linear-gradient(180deg,#2f2b32,#1a1930); color:#fff4cb; box-shadow:inset 0 0 0 1px #7c5515, 0 0 12px rgba(255,180,50,.15); transform:translateY(-2px)}
+.tank-card.on small{color:#ffd783}
+.tank-card:active{transform:translateY(1px)}
+.tank-card.on::after{content:""; position:absolute; left:50%; bottom:1px; width:16px; height:2px; background:var(--amber); transform:translateX(-50%)}
+.tank-detail{
+  border:2px solid #23325e; background:#0a112b; padding:6px 8px 7px; display:flex; flex-direction:column; gap:5px;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.025);
+}
+.td-top{display:flex; align-items:baseline; justify-content:space-between; gap:8px}
+.td-top b{font-size:14px; color:#ffecb2; letter-spacing:.01em}
+.td-top span{font-size:10px; color:var(--muted); white-space:nowrap}
+.td-stats{display:flex; align-items:center; gap:10px; font-size:10px; color:var(--muted); min-width:0}
+.td-stat{display:flex; align-items:center; gap:4px; white-space:nowrap}
+.td-stat b{color:#dfe8ff; font-size:10px; font-family:'Press Start 2P','Galmuri11',monospace; letter-spacing:-.04em}
+.pbar{display:inline-block; width:42px; height:6px; background:#071021; border:1px solid #2f4275; overflow:hidden}
+.pbar i{display:block; height:100%; background:repeating-linear-gradient(90deg,#7ce35b 0 4px,#3e8f34 4px 5px)}
+.pbar.spd i{background:repeating-linear-gradient(90deg,#5fe7ff 0 4px,#217b95 4px 5px)}
+.td-weapons{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:4px}
+.td-weapons span{position:relative; border:1px solid #2d3e70; background:#101a3c; padding:3px 4px 3px 15px; min-width:0; line-height:1.1}
+.td-weapons i{position:absolute; left:4px; top:4px; font-style:normal; font-family:'Press Start 2P','Galmuri11',monospace; font-size:7px; color:var(--amber)}
+.td-weapons b{display:block; font-size:10.5px; font-weight:700; color:#e7eeff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.td-weapons small{display:block; font-size:8.5px; color:#7e90bc; margin-top:1px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+
+/* footer */
+.title-foot{flex:none; margin-top:auto; display:flex; flex-direction:column; gap:6px; padding-top:2px}
+.record{text-align:center; font-size:10.5px; color:var(--muted); min-height:16px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.record b{color:var(--amber); font-family:'Press Start 2P','Galmuri11',monospace; font-size:9px; letter-spacing:-.02em}
+.cta{
+  width:100%; min-height:58px; border:2px solid #ffe49a; color:var(--amber-ink); cursor:pointer; padding:4px 10px 6px;
+  background:linear-gradient(180deg,#ffdb6b 0%,#ffb02e 48%,#ff8a1f 100%);
+  box-shadow:inset 0 -6px 0 #a9520a, 0 4px 0 #050916, 0 0 22px rgba(255,150,32,.18);
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; letter-spacing:.08em;
+  font-weight:700;
+}
+.cta-main{font-size:24px; line-height:1; text-shadow:1px 1px 0 rgba(255,255,255,.35)}
+.cta-small{font-size:9px; color:#5c3000; letter-spacing:.04em; line-height:1}
+.cta:active{transform:translateY(4px); box-shadow:inset 0 -2px 0 #a9520a}
+
+/* ── battle ────────────────────────────────────────────── */
+.battle-screen{overflow:hidden; background:#050916}
+.hud{
+  flex:none; display:grid; grid-template-columns:minmax(0,1fr) 86px minmax(0,1fr); gap:5px; align-items:center;
+  padding:5px 8px 6px; background:linear-gradient(180deg,#0b1330,#070c1e); border-bottom:2px solid #1a2852;
+}
+.fighter{min-width:0; border:2px solid #253666; background:#0d1635; padding:4px 5px 5px; position:relative}
+.fighter.p1{border-left:3px solid #3cb9d6}
+.fighter.p2{border-right:3px solid #c56a42}
+.fighter.active{border-color:var(--amber); box-shadow:inset 0 0 0 1px rgba(255,201,74,.25), 0 0 12px rgba(255,170,40,.15)}
+.fighter.p1.active{border-left-color:var(--cyan)}
+.fighter.p2.active{border-right-color:var(--red)}
+.fighter.dead{filter:grayscale(.9); opacity:.68}
+.fp-top{display:flex; align-items:center; gap:4px; min-width:0}
+.fp-side{font-family:'Press Start 2P','Galmuri11',monospace; font-size:7px; color:var(--cyan); flex:none; letter-spacing:0}
+.fighter.p2 .fp-side{color:#ff8c72}
+.fp-tank{flex:1; min-width:0; font-size:10.5px; font-weight:700; color:#edf3ff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; text-align:left}
+.fp-hpnum{flex:none; font-family:'Press Start 2P','Galmuri11',monospace; font-size:8px; color:#fff; letter-spacing:-.04em}
+.hpbar{position:relative; height:9px; background:#040815; border:1px solid #2a3a68; margin-top:3px; overflow:hidden}
+.hpbar i{display:block; height:100%; width:100%; background:repeating-linear-gradient(90deg,#7ce35b 0 8px,#3d9133 8px 9px); transition:width .22s steps(5)}
+.fighter.p2 .hpbar i{background:repeating-linear-gradient(90deg,#ffb14a 0 8px,#a15b1c 8px 9px)}
+.hpbar i.low{background:repeating-linear-gradient(90deg,#ff5a4e 0 8px,#8f1d24 8px 9px)!important}
+.shield-ind{position:absolute; inset:0; display:none; align-items:center; justify-content:center; font-family:'Press Start 2P','Galmuri11',monospace; font-size:6px; letter-spacing:.02em; background:rgba(40,174,220,.55); color:#f2feff}
+.fighter.shielded .shield-ind{display:flex}
+.center-hud{display:flex; flex-direction:column; align-items:center; gap:3px; min-width:0}
+.wind-box{display:flex; align-items:center; justify-content:center; gap:3px; width:100%; min-height:21px; background:#0b1431; border:1px solid #283a6a; font-size:9px; color:#dfeaff; white-space:nowrap; padding:1px 2px}
+.wind-label{font-family:'Press Start 2P','Galmuri11',monospace; font-size:6px; color:#7e91bd; letter-spacing:0}
+#windArrow{color:var(--cyan); font-size:10px; line-height:1; min-width:13px; text-align:center}
+#windVal{font-family:'Press Start 2P','Galmuri11',monospace; font-size:8px; letter-spacing:-.05em}
+.wind-box.gust #windArrow{color:var(--red)}
+.timer{display:flex; align-items:center; gap:4px; min-height:16px; color:#7889b3; font-size:8px}
+.timer span{font-family:'Press Start 2P','Galmuri11',monospace; font-size:6px; color:#687aa6}
+.timer b{font-family:'Press Start 2P','Galmuri11',monospace; font-size:10px; color:#8394bd; letter-spacing:.02em}
+.timer.show b{color:var(--amber)}
+.timer.urgent b{color:var(--red); animation:blink .5s steps(2) infinite}
+
+/* full-bleed stage: the canvas always fills the whole area; the 480x520 play world is centred
+   inside it by script and the extra axis is filled with continued sky / far hills / terrain */
+.stage{position:relative; flex:1; min-height:200px; background:#050916;
+  overflow:hidden; border-bottom:2px solid #1a2852}
+#game{display:block; width:100%; height:100%; image-rendering:pixelated; touch-action:none; background:#081027}
+.stage::after{
+  content:""; position:absolute; inset:0; pointer-events:none; z-index:3;
+  background:repeating-linear-gradient(0deg, rgba(0,0,0,.16) 0 1px, transparent 1px 3px);
+  box-shadow:inset 0 0 36px rgba(0,0,0,.55);
+}
+.turn-banner{
+  position:absolute; left:50%; top:42%; z-index:6; pointer-events:none; white-space:nowrap;
+  transform:translate(-50%,-50%) scale(.8); opacity:0;
+  padding:8px 18px 7px; background:rgba(4,8,22,.9); border:2px solid var(--amber); color:#ffecb0;
+  font-size:19px; font-weight:700; letter-spacing:.12em; box-shadow:4px 4px 0 rgba(0,0,0,.5), inset 0 0 0 1px #6e4a12;
+}
+.turn-banner.show{animation:bannerPop 1.05s steps(6,end) both}
+@keyframes bannerPop{
+  0%{opacity:0; transform:translate(-50%,-50%) scale(.65)}
+  12%{opacity:1; transform:translate(-50%,-50%) scale(1.06)}
+  22%{transform:translate(-50%,-50%) scale(1)}
+  76%{opacity:1}
+  100%{opacity:0; transform:translate(-50%,-58%) scale(1)}
+}
+.toast{
+  position:absolute; left:50%; bottom:9px; z-index:8; transform:translate(-50%,6px); opacity:0; pointer-events:none;
+  max-width:92%; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  background:rgba(4,8,22,.9); border:1px solid #344a80; color:#e9f0ff; font-size:11px; padding:5px 10px 4px;
+  transition:opacity .12s linear, transform .12s linear;
+}
+.toast.show{opacity:1; transform:translate(-50%,0)}
+.modal{position:absolute; inset:0; z-index:18; display:flex; align-items:center; justify-content:center; padding:14px; background:rgba(2,5,14,.74)}
+.modal-win{
+  width:min(304px,100%); background:linear-gradient(180deg,#14204a,#0b1230); border:3px solid var(--amber);
+  box-shadow:0 0 0 3px #050916, 7px 7px 0 rgba(0,0,0,.55), inset 0 0 0 2px #46310b;
+  padding:14px 14px 13px; text-align:center; animation:winPop .26s steps(4) both;
+}
+@keyframes winPop{0%{transform:scale(.82); opacity:.2} 70%{transform:scale(1.03); opacity:1} 100%{transform:scale(1); opacity:1}}
+.modal-kicker{font-family:'Press Start 2P','Galmuri11',monospace; font-size:7px; letter-spacing:.08em; color:var(--amber); margin-bottom:8px}
+.modal-title{font-size:34px; line-height:1; font-weight:700; letter-spacing:.04em; color:#fff1bd; text-shadow:3px 3px 0 #8c3600}
+.modal-title.lose{color:#c4d0ee; text-shadow:3px 3px 0 #1b2752}
+.modal-title.draw{color:#e8e2c8; text-shadow:3px 3px 0 #3b3b3b}
+.modal-score{font-family:'Press Start 2P','Galmuri11',monospace; font-size:15px; color:var(--amber); letter-spacing:.04em; min-height:19px; margin:10px 0 6px}
+.modal-lines{font-size:11px; line-height:1.65; color:#b8c6e9; margin-bottom:12px; min-height:34px}
+.modal-lines b{color:#ffe6a5}
+.modal-btns{display:grid; grid-template-columns:1.2fr 1fr; gap:7px}
+.btn-primary,.btn-ghost{min-height:46px; border:2px solid; font-weight:700; font-size:12.5px; cursor:pointer; letter-spacing:.02em}
+.btn-primary{background:var(--amber); border-color:#ffeab8; color:var(--amber-ink); box-shadow:inset 0 -4px 0 #a9580b}
+.btn-ghost{background:#0a1230; border-color:#3a4d83; color:#c8d5f5; box-shadow:inset 0 -4px 0 #050916}
+.btn-primary:active,.btn-ghost:active{transform:translateY(3px); box-shadow:none}
+
+/* deck */
+.deck{
+  flex:none; background:linear-gradient(180deg,#0a1025,#070c1c); border-top:2px solid #1d2b56;
+  padding:6px 9px calc(7px + env(safe-area-inset-bottom)); display:flex; flex-direction:column; gap:5px;
+}
+.deck.locked .adj-label{color:#5e6f99}
+.weapon-row{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:4px}
+.weapon{
+  position:relative; min-height:46px; border:2px solid #2a3c6d; background:linear-gradient(180deg,#152149,#0d1636); color:#b8c7ea;
+  padding:7px 2px 3px; cursor:pointer; display:flex; align-items:center; justify-content:center; line-height:1;
+  box-shadow:inset 0 -3px 0 #050916; overflow:hidden;
+}
+.weapon i{position:absolute; left:4px; top:3px; font-style:normal; font-family:'Press Start 2P','Galmuri11',monospace; font-size:6px; color:#6e81af; line-height:1}
+.weapon b{font-size:11px; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:100%; text-align:center}
+.weapon.on{border-color:var(--amber); background:linear-gradient(180deg,#49340f,#2c200b); color:#ffefbd; box-shadow:inset 0 0 0 1px #8a5b14; transform:translateY(-1px)}
+.weapon.on i{color:var(--amber)}
+.weapon.repair{border-color:#285a61; color:#a6e6dc; background:linear-gradient(180deg,#0f2b36,#0a1f28)}
+.weapon.repair i{color:#64c9c4}
+.weapon.repair.on{border-color:var(--cyan); color:#dcffff; background:linear-gradient(180deg,#0e3d4b,#0a2733); box-shadow:inset 0 0 0 1px #1e7d8e}
+.weapon.repair.used{opacity:.4}
+.weapon:active:not(:disabled){transform:translateY(2px)}
+.weapon:disabled{opacity:.48; cursor:default}
+.adjust-row{display:grid; grid-template-columns:32px 46px minmax(0,1fr) 46px 44px; gap:5px; align-items:center}
+.adj-label{font-size:10.5px; color:var(--muted); font-weight:700; padding-left:2px; white-space:nowrap}
+.step-btn{
+  width:46px; height:44px; border:2px solid #35497e; background:linear-gradient(180deg,#1a2a58,#111c40); color:#ecf2ff;
+  font-size:20px; font-weight:700; line-height:1; cursor:pointer; display:grid; place-items:center;
+  box-shadow:inset 0 -3px 0 #050916; touch-action:none; padding:0;
+}
+.step-btn:active:not(:disabled){transform:translateY(2px); box-shadow:inset 0 -1px 0 #050916; background:#24366d}
+.step-btn:disabled{opacity:.38; cursor:default}
+.adj-val{font-family:'Press Start 2P','Galmuri11',monospace; font-size:10px; color:var(--amber); text-align:right; letter-spacing:-.05em; white-space:nowrap}
+input[type=range]{
+  --fill:50%; -webkit-appearance:none; appearance:none; width:100%; height:44px; margin:0; padding:0; background:transparent;
+  cursor:pointer; touch-action:none; min-width:0;
+}
+input[type=range]::-webkit-slider-runnable-track{
+  height:14px; border:2px solid #3a4e84; background:linear-gradient(90deg,#f09b2f 0 var(--fill),#22345f var(--fill) 100%);
+  box-shadow:inset 0 2px 0 rgba(0,0,0,.45);
+}
+input[type=range]::-webkit-slider-thumb{
+  -webkit-appearance:none; appearance:none; width:20px; height:33px; margin-top:-11px;
+  background:linear-gradient(180deg,#ffe58b,#ffa12a); border:2px solid #2a1500; border-radius:0;
+  box-shadow:inset 0 -5px 0 #ab570b, 2px 2px 0 rgba(0,0,0,.45);
+}
+input[type=range]::-moz-range-track{height:14px; border:2px solid #3a4e84; background:#22345f; box-shadow:inset 0 2px 0 rgba(0,0,0,.45)}
+input[type=range]::-moz-range-progress{height:14px; background:#f09b2f}
+input[type=range]::-moz-range-thumb{width:18px; height:31px; border-radius:0; background:linear-gradient(180deg,#ffe58b,#ffa12a); border:2px solid #2a1500; box-shadow:inset 0 -5px 0 #ab570b}
+input[type=range]:disabled{opacity:.42; cursor:default}
+.power-wrap{position:relative; min-width:0}
+.power-ticks{position:absolute; left:5px; right:5px; top:50%; height:8px; transform:translateY(-50%); background:repeating-linear-gradient(90deg,transparent 0 calc(10% - 1px),rgba(3,7,18,.55) calc(10% - 1px) 10%); pointer-events:none}
+.move-fire-row{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.12fr); gap:7px; align-items:stretch}
+.move-wrap{display:flex; flex-direction:column; gap:4px; min-width:0}
+.fuel-line{display:flex; align-items:center; gap:5px; font-size:9px; color:var(--muted); height:10px; padding:0 1px}
+.fuelbar{flex:1; height:6px; background:#050916; border:1px solid #2b3d6d; overflow:hidden}
+.fuelbar i{display:block; height:100%; width:100%; background:repeating-linear-gradient(90deg,#5fe7ff 0 5px,#1b738c 5px 6px)}
+.move-btns{display:grid; grid-template-columns:1fr 1fr; gap:5px; flex:1}
+.move-btn{
+  min-height:50px; border:2px solid #35497e; background:linear-gradient(180deg,#1a2b59,#101a3d); color:#ecf2ff; font-size:19px; font-weight:700;
+  cursor:pointer; box-shadow:inset 0 -4px 0 #050916; touch-action:none; user-select:none; -webkit-user-select:none; padding:0;
+}
+.move-btn:active:not(:disabled),.move-btn.down:not(:disabled){transform:translateY(2px); background:#2a3e7a; box-shadow:inset 0 -1px 0 #050916; color:#ffe18b}
+.move-btn:disabled{opacity:.34; cursor:default}
+.fire-btn{
+  min-height:72px; border:2px solid #ffe59b; background:linear-gradient(180deg,#ffda68 0%,#ffae2d 55%,#ff891e 100%); color:var(--amber-ink);
+  cursor:pointer; padding:2px 4px 4px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px;
+  box-shadow:inset 0 -6px 0 #a64d08, 0 0 18px rgba(255,140,30,.18); letter-spacing:.06em; font-weight:700;
+}
+#fireLabel{font-size:25px; line-height:1.05; font-weight:700}
+.fire-btn small{font-size:9px; color:#5a2d00; letter-spacing:.03em; line-height:1}
+.fire-btn:active:not(:disabled){transform:translateY(4px); box-shadow:inset 0 -2px 0 #a64d08}
+.fire-btn:disabled{filter:grayscale(.72); opacity:.45; cursor:default}
+.fire-btn.repair-mode{background:linear-gradient(180deg,#9af7ef,#2dbac3); border-color:#d9ffff; box-shadow:inset 0 -6px 0 #0b6875}
+.fire-btn.repair-mode small{color:#073b43}
+
+@media (max-width:350px){
+  .logo{font-size:34px}
+  .tank-card b{font-size:9.5px}
+  .weapon b{font-size:9.5px}
+  .adjust-row{grid-template-columns:28px 44px minmax(0,1fr) 44px 38px; gap:3px}
+  .adj-val{font-size:8px}
+  .step-btn{width:44px}
+}
+/* compact height: everything stays on one screen (small phones, desktop 720p/768p, store preview) */
+@media (max-height:900px){
+  .title-screen{gap:3px; padding:4px 10px calc(6px + env(safe-area-inset-bottom))}
+  .logo{font-size:31px}
+  .logo-sub{font-size:6px; margin-bottom:3px}
+  .logo-en{margin-top:4px; font-size:8px}
+  #showcase{height:96px; aspect-ratio:auto; object-fit:cover}
+  .showcase-badge,.showcase-trait{font-size:9px; padding:3px 5px}
+  .setup-block{gap:4px}
+  .mode-row{gap:5px}
+  .map-strip{gap:4px}
+  .tank-head{min-height:20px}
+  .tank-strip{gap:3px}
+  .tank-card{min-height:66px; padding:2px 1px 2px}
+  .tank-card canvas{width:44px; height:31px}
+  .tank-card b{font-size:10px}
+  .tank-card small{font-size:8px}
+  .tank-detail{padding:4px 7px 5px; gap:3px}
+  .td-top b{font-size:12.5px}
+  .td-top span{font-size:9.5px}
+  .td-weapons span{padding:2px 4px 2px 13px}
+  .td-weapons b{font-size:10px}
+  .td-weapons small{font-size:8px}
+  .title-foot{gap:4px; padding-top:1px}
+  .record{font-size:9.5px}
+  .cta{min-height:52px; padding:3px 8px 4px}
+  .cta-main{font-size:21px}
+  .deck{gap:4px; padding-top:5px}
+  .weapon{min-height:42px}
+  .step-btn{height:42px}
+  .move-btn{min-height:46px}
+  .fire-btn{min-height:64px}
+  #fireLabel{font-size:22px}
+  .hud{padding-top:4px; padding-bottom:4px}
+}
+/* very short screens (older 360x600 / 320x568 phones) */
+@media (max-height:620px){
+  .title-hero{padding:0}
+  .logo{font-size:26px}
+  .logo-sub{display:none}
+  .logo-en{margin-top:2px; font-size:7px; padding:1px 6px}
+  #showcase{height:64px}
+  .showcase-badge,.showcase-trait{font-size:8px; padding:2px 4px}
+  .tank-head{min-height:16px}
+  .tank-card{min-height:56px; padding:1px 1px 1px}
+  .tank-card canvas{width:36px; height:26px}
+  .tank-detail{padding:3px 6px 4px; gap:2px}
+  .td-weapons span{padding:1px 4px 1px 12px}
+  .cta{min-height:46px}
+  .cta-main{font-size:19px}
+  .cta-small{font-size:8px}
+  .record{font-size:9px; min-height:12px}
+}
+@media (prefers-reduced-motion:reduce){
+  .turn-banner.show{animation-duration:.01s}
+  .modal-win{animation:none}
+}
+/* wide landscape screens (desktop / view-only link): use the full width instead of a narrow phone column */
+@media (min-width:900px) and (min-height:600px){
+  .topbar{padding-left:18px; padding-right:14px}
+  .title-screen{
+    display:grid; grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);
+    grid-template-rows:auto auto auto auto; align-content:center;
+    grid-template-areas:"hero setup" "show setup" "show tank" "foot foot";
+    column-gap:22px; row-gap:10px; padding:10px 20px calc(10px + env(safe-area-inset-bottom));
+  }
+  .title-hero{grid-area:hero; text-align:left; padding:2px 0 0}
+  .logo{font-size:48px}
+  .logo-sub{font-size:8px; margin-bottom:5px}
+  .logo-en{margin-top:6px; font-size:9px}
+  .showcase-frame{grid-area:show; align-self:start}
+  #showcase{height:auto; aspect-ratio:720/300; object-fit:fill}
+  .setup-block{grid-area:setup; align-self:start; gap:6px}
+  .tank-block{grid-area:tank; align-self:start; gap:6px}
+  .tank-head{min-height:20px}
+  .tank-card{min-height:82px}
+  .tank-card canvas{width:54px; height:38px}
+  .tank-card b{font-size:11.5px}
+  .tank-card small{font-size:9px}
+  .tank-detail{padding:6px 9px 7px}
+  .title-foot{grid-area:foot; margin-top:2px; padding-top:2px}
+  .record{font-size:10.5px}
+  .cta{min-height:56px}
+  .cta-main{font-size:24px}
+  .battle-screen{
+    display:grid; grid-template-columns:minmax(0,1fr) 370px; grid-template-rows:auto minmax(0,1fr);
+    grid-template-areas:"hud hud" "stage deck";
+  }
+  .battle-screen .hud{grid-area:hud; padding-left:14px; padding-right:14px}
+  .battle-screen .stage{grid-area:stage; border-bottom:0; min-height:0}
+  .battle-screen .deck{grid-area:deck; border-top:0; border-left:2px solid #1d2b56; padding:10px 12px 12px;
+    justify-content:center; gap:8px; overflow-y:auto}
+  .battle-screen .weapon{min-height:52px}
+  .battle-screen .step-btn{height:46px}
+  .battle-screen .move-btn{min-height:54px}
+  .battle-screen .fire-btn{min-height:76px}
+  .battle-screen #fireLabel{font-size:26px}
+}
+</style>
+</head>
+<body>
+<div class="tsa-back" role="navigation" aria-label="오늘의 1인앱으로 돌아가기"><a href="../../">← 오늘의 1인앱</a><span class="tsa-back-cat">게임 · 오늘의 1인앱</span></div>
+<div id="app">
+  <header class="topbar">
+    <button type="button" class="brand" id="brandBtn" aria-label="강철 포격전 홈">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span>IRON ARC</span>
+    </button>
+    <div class="top-right">
+      <span class="round-tag" id="roundTag"></span>
+      <button type="button" class="icon-btn" id="soundBtn" aria-label="소리 끄기">
+        <svg id="soundOnIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
+          <path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 8l4 8M20 8l-4 8" id="soundSlash" style="display:none"/>
+          <path d="M16 9c1.5 1.5 1.5 4.5 0 6M19 6c3 3 3 9 0 12" id="soundWaves"/>
+        </svg>
+      </button>
+      <button type="button" class="exit-btn" id="exitBtn" hidden>나가기</button>
+    </div>
+  </header>
+
+  <!-- TITLE -->
+  <section id="titleScreen" class="screen title-screen" aria-label="타이틀">
+    <div class="title-hero">
+      <div class="logo-sub">RETRO ARTILLERY · 199X</div>
+      <h1 class="logo">강철 <span>포격전</span></h1>
+      <div class="logo-en">IRON ARC</div>
+    </div>
+
+    <div class="showcase-frame">
+      <canvas id="showcase" width="720" height="300" aria-hidden="true"></canvas>
+      <div class="showcase-badge" id="showcaseBadge">초원 언덕</div>
+      <div class="showcase-trait" id="showcaseTrait">순한 바람</div>
+    </div>
+
+    <div class="setup-block">
+      <div class="mode-row">
+        <div class="seg" id="modeSeg" role="group" aria-label="모드">
+          <button type="button" data-mode="ai" class="on" aria-pressed="true">1P vs CPU</button>
+          <button type="button" data-mode="pvp" aria-pressed="false">2P 대전</button>
+        </div>
+        <button type="button" class="mini-toggle" id="timerToggle" aria-pressed="false" aria-label="턴당 30초 제한">
+          <span>30초</span><b>OFF</b>
+        </button>
+      </div>
+      <div class="diff-row" id="diffRow">
+        <span class="row-label" id="diffLabel">난이도</span>
+        <div class="seg" id="diffSeg" role="group" aria-label="CPU 난이도">
+          <button type="button" data-diff="easy" aria-pressed="false">쉬움</button>
+          <button type="button" data-diff="normal" class="on" aria-pressed="true">보통</button>
+          <button type="button" data-diff="hard" aria-pressed="false">어려움</button>
+        </div>
+        <div class="seg" id="pSlot" role="group" aria-label="탱크 담당 플레이어" hidden>
+          <button type="button" data-slot="p1" class="on" aria-pressed="true">P1 탱크</button>
+          <button type="button" data-slot="p2" aria-pressed="false">P2 탱크</button>
+        </div>
+      </div>
+      <div class="map-strip" id="mapStrip" role="group" aria-label="전장 선택">
+        <button type="button" class="map-btn on" data-map="0" aria-pressed="true" title="초원 언덕 — 순한 바람"><i class="map-swatch m0"></i>초원</button>
+        <button type="button" class="map-btn" data-map="1" aria-pressed="false" title="사막 협곡 — 강풍 주의"><i class="map-swatch m1"></i>사막</button>
+        <button type="button" class="map-btn" data-map="2" aria-pressed="false" title="설원 요새 — 높은 지형"><i class="map-swatch m2"></i>설원</button>
+        <button type="button" class="map-btn" data-map="3" aria-pressed="false" title="화산 지대 — 무거운 중력"><i class="map-swatch m3"></i>화산</button>
+      </div>
+    </div>
+
+    <div class="tank-block">
+      <div class="tank-head">
+        <span class="tank-title">탱크 선택</span>
+        <span id="tankIndex">01 / 05</span>
+      </div>
+      <div class="tank-strip" id="tankStrip" role="group" aria-label="탱크 5종">
+        <button type="button" class="tank-card on" data-tank="0" aria-pressed="true" aria-label="캐논 MK-1, 밸런스형">
+          <canvas width="108" height="76" aria-hidden="true"></canvas><b>캐논</b><small>밸런스</small>
+        </button>
+        <button type="button" class="tank-card" data-tank="1" aria-pressed="false" aria-label="스나이퍼, 정밀 저격형">
+          <canvas width="108" height="76" aria-hidden="true"></canvas><b>스나이퍼</b><small>정밀 저격</small>
+        </button>
+        <button type="button" class="tank-card" data-tank="2" aria-pressed="false" aria-label="모르타르, 고각 파괴형">
+          <canvas width="108" height="76" aria-hidden="true"></canvas><b>모르타르</b><small>고각 파괴</small>
+        </button>
+        <button type="button" class="tank-card" data-tank="3" aria-pressed="false" aria-label="플라즈마, 특수 연쇄형">
+          <canvas width="108" height="76" aria-hidden="true"></canvas><b>플라즈마</b><small>특수 연쇄</small>
+        </button>
+        <button type="button" class="tank-card" data-tank="4" aria-pressed="false" aria-label="타이탄, 중장갑 탱커">
+          <canvas width="108" height="76" aria-hidden="true"></canvas><b>타이탄</b><small>중장갑</small>
+        </button>
+      </div>
+      <div class="tank-detail" id="tankDetail">
+        <div class="td-top"><b id="tdName">캐논 MK-1</b><span id="tdRole">밸런스형</span></div>
+        <div class="td-stats">
+          <span class="td-stat">HP <b id="tdHp">100</b> <span class="pbar"><i id="tdHpBar" style="width:71%"></i></span></span>
+          <span class="td-stat">이동 <b id="tdSpd">52</b> <span class="pbar spd"><i id="tdSpdBar" style="width:81%"></i></span></span>
+        </div>
+        <div class="td-weapons" id="tdWeapons"></div>
+      </div>
+    </div>
+
+    <div class="title-foot">
+      <div class="record" id="recordLine">첫 출격을 기다리는 중</div>
+      <button type="button" class="cta" id="btnStart">
+        <span class="cta-main" id="ctaMain">출격!</span>
+        <span class="cta-small" id="ctaSmall">탭해서 시작</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- BATTLE -->
+  <section id="battleScreen" class="screen battle-screen" aria-label="전투" hidden>
+    <div class="hud">
+      <div class="fighter p1" id="f0">
+        <div class="fp-top"><span class="fp-side">P1</span><b class="fp-tank" id="f0tank">캐논 MK-1</b><span class="fp-hpnum" id="f0hp">100</span></div>
+        <div class="hpbar"><i id="hp0"></i><div class="shield-ind" id="sh0">SHLD</div></div>
+      </div>
+      <div class="center-hud">
+        <div class="wind-box" id="windBox" aria-label="바람">
+          <span class="wind-label">WIND</span><span id="windArrow">—</span><b id="windVal">0.0</b>
+        </div>
+        <div class="timer" id="timerBox"><span>TURN</span><b id="timerVal">--</b></div>
+      </div>
+      <div class="fighter p2" id="f1">
+        <div class="fp-top"><span class="fp-side" id="p2side">CPU</span><b class="fp-tank" id="f1tank">스나이퍼</b><span class="fp-hpnum" id="f1hp">82</span></div>
+        <div class="hpbar"><i id="hp1"></i><div class="shield-ind" id="sh1">SHLD</div></div>
+      </div>
+    </div>
+
+    <div class="stage" id="stage">
+      <canvas id="game" width="480" height="520" aria-label="탱크 포격 전장"></canvas>
+      <div class="turn-banner" id="turnBanner" aria-hidden="true"></div>
+      <div class="toast" id="hint" role="status" aria-live="polite"></div>
+      <div class="modal" id="resultModal" hidden>
+        <div class="modal-win" role="dialog" aria-modal="true" aria-labelledby="resTitle">
+          <div class="modal-kicker" id="resKicker">ROUND OVER</div>
+          <div class="modal-title" id="resTitle">승리!</div>
+          <div class="modal-score" id="resScore"></div>
+          <div class="modal-lines" id="resLines"></div>
+          <div class="modal-btns">
+            <button type="button" class="btn-primary" id="btnAgain">한 판 더</button>
+            <button type="button" class="btn-ghost" id="btnChange">탱크 변경</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="deck" id="deck">
+      <div class="weapon-row" id="weaponRow"></div>
+      <div class="adjust-row">
+        <div class="adj-label">각도</div>
+        <button type="button" class="step-btn" id="angMinus" aria-label="각도 2도 줄이기">−</button>
+        <input type="range" id="angleRange" min="-20" max="200" step="1" value="40" aria-label="각도">
+        <button type="button" class="step-btn" id="angPlus" aria-label="각도 2도 늘리기">+</button>
+        <output class="adj-val" id="angleVal" for="angleRange">40°</output>
+      </div>
+      <div class="adjust-row">
+        <div class="adj-label">파워</div>
+        <button type="button" class="step-btn" id="powMinus" aria-label="파워 줄이기">−</button>
+        <div class="power-wrap">
+          <input type="range" id="powerRange" min="10" max="100" step="1" value="62" aria-label="파워">
+          <div class="power-ticks" aria-hidden="true"></div>
+        </div>
+        <button type="button" class="step-btn" id="powPlus" aria-label="파워 늘리기">+</button>
+        <output class="adj-val" id="powerVal" for="powerRange">62</output>
+      </div>
+      <div class="move-fire-row">
+        <div class="move-wrap">
+          <div class="fuel-line"><span>연료</span><div class="fuelbar"><i id="fuelBar"></i></div></div>
+          <div class="move-btns">
+            <button type="button" class="move-btn" id="moveLeft" aria-label="왼쪽 이동">◀</button>
+            <button type="button" class="move-btn" id="moveRight" aria-label="오른쪽 이동">▶</button>
+          </div>
+        </div>
+        <button type="button" class="fire-btn" id="fireBtn" aria-label="발사">
+          <span id="fireLabel">발사!</span><small id="fireSub">탭</small>
+        </button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+(function(){
+'use strict';
+
+/* ── constants & data ─────────────────────────────────── */
+var W = 480, H = 520, CELL = 4, COLS = W / CELL;
+var TAU = Math.PI * 2;
+var DEG = Math.PI / 180;
+var TS = 1.2; /* battle tank sprite scale */
+var ANG_MIN = -20, ANG_MAX = 200;
+
+var SKEY = { best:'rt_best', wins:'rt_wins', losses:'rt_losses', streak:'rt_streak', bestStreak:'rt_bestStreak', sound:'rt_sound' };
+var save = { best:0, wins:0, losses:0, streak:0, bestStreak:0, sound:1 };
+
+var MAPS = [
+  { id:'meadow', name:'초원 언덕', short:'초원', trait:'순한 바람', theme:'meadow', windMul:0.9, gravMul:1.0,
+    sky:['#1b3f8f','#2b62bf','#4c95de','#8dd3ef'],
+    cloud:'#ffffff', cloudA:0.82,
+    top:'#6fce4a', topHi:'#b2f176', topDark:'#2f8732',
+    dirt:'#965a31', dirtLight:'#b87645', dirtDark:'#6e3e22',
+    rock:'#4a4a69', rockDark:'#33334e', rockLight:'#60618a',
+    far1:'#2f6b6a', far2:'#234e63',
+    height:function(x){ var c=x-240; return 408 - 20*Math.cos(c*0.011) - 9*Math.cos(c*0.027+0.5); }
+  },
+  { id:'desert', name:'사막 협곡', short:'사막', trait:'강풍 주의', theme:'desert', windMul:1.35, gravMul:1.0,
+    sky:['#5b234f','#a63d56','#e07750','#f6b76a'],
+    cloud:'#ffe2b8', cloudA:0.58,
+    top:'#efbe62', topHi:'#ffe39a', topDark:'#b77a34',
+    dirt:'#b36539', dirtLight:'#d58a50', dirtDark:'#7e3e24',
+    rock:'#6a3f47', rockDark:'#452b38', rockLight:'#8e5a58',
+    far1:'#7c334d', far2:'#592749',
+    height:function(x){ var c=x-240; return 404 - 22*Math.cos(c*0.010+0.3) - 14*Math.cos(c*0.024-0.6); }
+  },
+  { id:'snow', name:'설원 요새', short:'설원', trait:'높은 지형', theme:'snow', windMul:1.15, gravMul:1.05,
+    sky:['#183363','#2c5b94','#5b94c4','#b7dcec'],
+    cloud:'#f2fbff', cloudA:0.86,
+    top:'#eefaff', topHi:'#ffffff', topDark:'#a9cfeb',
+    dirt:'#7088ad', dirtLight:'#94b0d0', dirtDark:'#4b6288',
+    rock:'#3d4a6b', rockDark:'#293351', rockLight:'#5a6b92',
+    far1:'#3b6790', far2:'#315177',
+    height:function(x){ var d=(x-240)/84; return 424 - 48*Math.exp(-d*d) - 10*Math.cos((x-240)*0.032); }
+  },
+  { id:'volcano', name:'화산 지대', short:'화산', trait:'무거운 중력', theme:'volcano', windMul:0.7, gravMul:1.25,
+    sky:['#140d2c','#32153f','#6a213c','#b83b3e'],
+    cloud:'#c77b72', cloudA:0.32,
+    top:'#7b3b37', topHi:'#b85a3e', topDark:'#3b1e28',
+    dirt:'#4f2a37', dirtLight:'#733a43', dirtDark:'#2e1827',
+    rock:'#2b223a', rockDark:'#1b152b', rockLight:'#4a3855',
+    far1:'#4a1d3e', far2:'#2c1434',
+    height:function(x){ var c=x-240; return 406 + 16*Math.cos(c*0.018+0.4) + 8*Math.cos(c*0.055+1.1); }
+  }
+];
+
+var TANKS = [
+  { id:'cannon', name:'캐논 MK-1', short:'캐논', role:'밸런스형', style:'cannon',
+    color:'#ef4a3d', dark:'#8f1d24', light:'#ffae8b', hp:100, moveSpd:52, barrelLen:26, barrelW:5,
+    weapons:[
+      { name:'일반탄', tag:'기본', dmg:27, radius:23, spd:1.0, grav:1.0, wind:1.0, color:'#ffe27a', fx:'normal', desc:'무난한 한 발' },
+      { name:'2연발탄', tag:'연사', dmg:15, radius:16, spd:1.0, grav:1.0, wind:1.05, color:'#ffd166', fx:'twin', desc:'2발을 나란히 발사' },
+      { name:'고폭탄', tag:'폭발', dmg:42, radius:38, spd:0.96, grav:1.06, wind:0.95, color:'#ff7a3d', fx:'heavy', desc:'큰 크레이터를 뚫는다' }
+    ]
+  },
+  { id:'sniper', name:'스나이퍼', short:'스나이퍼', role:'정밀 저격형', style:'sniper',
+    color:'#3c8dff', dark:'#173a8a', light:'#9bd6ff', hp:82, moveSpd:58, barrelLen:36, barrelW:3,
+    weapons:[
+      { name:'철갑탄', tag:'초고속', dmg:30, radius:15, spd:1.28, grav:0.85, wind:0.25, color:'#bfe8ff', fx:'ap', desc:'빠르고 바람을 덜 탄다' },
+      { name:'관통탄', tag:'관통', dmg:25, radius:13, spd:1.15, grav:0.92, wind:0.4, color:'#78d8ff', fx:'pierce', desc:'땅을 파고들며 터진다' },
+      { name:'레이저', tag:'직선', dmg:27, radius:10, spd:1.0, grav:0, wind:0, color:'#66f5ff', fx:'laser', desc:'바람 없이 직선으로 쏜다' }
+    ]
+  },
+  { id:'mortar', name:'모르타르', short:'모르타르', role:'고각 파괴형', style:'mortar',
+    color:'#c6d43c', dark:'#5c6b1f', light:'#f1f59b', hp:112, moveSpd:44, barrelLen:16, barrelW:7,
+    weapons:[
+      { name:'박격포', tag:'고각', dmg:34, radius:29, spd:1.42, grav:1.55, wind:1.15, color:'#f3ef7c', fx:'mortar', desc:'높이 띄워 떨어뜨린다' },
+      { name:'클러스터', tag:'3분열', dmg:13, radius:18, spd:1.18, grav:1.12, wind:1.05, color:'#ffe066', fx:'cluster', desc:'정점에서 3발로 나뉜다' },
+      { name:'지진탄', tag:'대파괴', dmg:35, radius:48, spd:1.2, grav:1.3, wind:0.85, color:'#ff9c3a', fx:'quake', desc:'낙하 유도, 지형 대파괴' }
+    ]
+  },
+  { id:'plasma', name:'플라즈마', short:'플라즈마', role:'특수 연쇄형', style:'plasma',
+    color:'#a05cff', dark:'#43227f', light:'#e0b8ff', hp:92, moveSpd:62, barrelLen:24, barrelW:5,
+    weapons:[
+      { name:'플라즈마', tag:'부유', dmg:28, radius:26, spd:1.0, grav:0.84, wind:0.7, color:'#7cf7ff', fx:'plasma', desc:'천천히 날아가 터진다' },
+      { name:'바운스탄', tag:'1회 튕김', dmg:24, radius:23, spd:1.05, grav:0.95, wind:0.7, color:'#ff8cf5', fx:'bounce', desc:'지면에 한 번 튕긴다' },
+      { name:'연쇄폭격', tag:'다중', dmg:11, radius:17, spd:1.0, grav:0.98, wind:0.8, color:'#ff6bd8', fx:'barrage', desc:'연속으로 소폭발' }
+    ]
+  },
+  { id:'titan', name:'타이탄', short:'타이탄', role:'중장갑 탱커', style:'titan',
+    color:'#ff9a2e', dark:'#7d3c12', light:'#ffd58a', hp:140, moveSpd:36, barrelLen:28, barrelW:8,
+    weapons:[
+      { name:'중포탄', tag:'중화력', dmg:32, radius:30, spd:0.99, grav:1.04, wind:0.9, color:'#ffbe5c', fx:'normal', desc:'묵직한 한 방' },
+      { name:'쉴드탄', tag:'방어막+', dmg:18, radius:22, spd:1.0, grav:1.0, wind:0.9, color:'#7ff3ff', fx:'shield', desc:'1턴 방어막을 두른다' },
+      { name:'메가 밤', tag:'초대형', dmg:50, radius:48, spd:0.9, grav:1.09, wind:0.75, color:'#ff5c3a', fx:'mega', desc:'초대형 폭발' }
+    ]
+  }
+];
+
+/* P1 기본 조준 (거리 344px, 같은 높이 기준 거의 맞도록 튜닝) */
+var DEF_AIM = [[40,62],[32,32],[68,73],[50,54],[48,63]];
+
+var setup = { mode:'ai', diff:'normal', map:0, p1:0, p2:1, slot:'p1', timer:false };
+
+var game = {
+  screen:'title', battleId:0, time:0,
+  mapIdx:0, map:MAPS[0], mode:'ai', diff:'normal', timerOn:false,
+  players:[], terrain:new Float32Array(COLS), terrainDirty:true,
+  current:0, phase:'idle', wind:0, turnCount:0, turnTime:30, lastSec:99,
+  projectiles:[], delayed:[], blasts:[], particles:[], floaters:[], beam:null,
+  preview:[], previewHit:null, lastTrail:[[],[]], trailT:[[],[]],
+  settle:null, endDelayBase:null, over:false, winner:-1,
+  shake:0, timers:[], holdL:false, holdR:false, keyL:false, keyR:false,
+  aiSide:1
+};
+
+/* DOM shortcuts */
+function $(id){ return document.getElementById(id); }
+var titleScreen, battleScreen, resultModal, deck, weaponRow, angleRange, powerRange, angleVal, powerVal;
+var moveLeftBtn, moveRightBtn, fireBtn, fireLabel, fireSub, fuelBar, hintEl, turnBanner, exitBtn, soundBtn;
+var showcaseCtx, gameCtx, terrainCanvas, terrainCtx;
+/* full-bleed battle viewport: the 480x520 play world is never rescaled unevenly and never cropped;
+   the extra axis of the stage simply shows more sky / far hills / terrain around it */
+var BV = { cw:W, ch:H, dpr:1, sc:1, vw:W, vh:H, ox:0, oy:0, x0:0, x1:W, y0:0, y1:H, bw:W, bh:H };
+var terrainPadX = -1, terrainPadY = -1;
+var pad2 = function(n){ return n < 10 ? '0' + n : '' + n; };
+function clamp(v,a,b){ return v < a ? a : (v > b ? b : v); }
+function lerp(a,b,t){ return a + (b-a)*t; }
+function rand(a,b){ return a + Math.random()*(b-a); }
+function hash2(x,y){ var n = (x|0)*374761393 + (y|0)*668265263; n = (n ^ (n >> 13)) * 1274126177; return ((n ^ (n >> 16)) >>> 0) / 4294967295; }
+function hexToRgba(hex,a){
+  if(hex.charAt(0) !== '#') return hex;
+  var h = hex.slice(1);
+  if(h.length === 3) h = h[0]+h[0]+h[1]+h[1]+h[2]+h[2];
+  var n = parseInt(h,16);
+  return 'rgba(' + ((n>>16)&255) + ',' + ((n>>8)&255) + ',' + (n&255) + ',' + a + ')';
+}
+function turretY(tank){
+  var base = 24;
+  if(tank.style === 'titan') base = 29;
+  else if(tank.style === 'mortar') base = 25;
+  else if(tank.style === 'sniper') base = 22;
+  return base * TS;
+}
+function tankCenterY(t){ return t.y - 16 * TS; }
+function tankHitR(t){ return (t.tank.style === 'titan' ? 22 : 16) * TS; }
+
+/* ── saved values ─────────────────────────────────────── */
+function readInt(key, def){
+  try { var v = parseInt(localStorage.getItem(key),10); return isFinite(v) && v >= 0 ? v : def; } catch(e){ return def; }
+}
+function readSound(){
+  try { var v = localStorage.getItem(SKEY.sound); return v === null ? 1 : (v === '1' ? 1 : 0); } catch(e){ return 1; }
+}
+function loadSave(){
+  save.best = readInt(SKEY.best,0);
+  save.wins = readInt(SKEY.wins,0);
+  save.losses = readInt(SKEY.losses,0);
+  save.streak = readInt(SKEY.streak,0);
+  save.bestStreak = readInt(SKEY.bestStreak,0);
+  save.sound = readSound();
+}
+function writeKey(key,val){ try { localStorage.setItem(key, String(val)); } catch(e){} }
+
+/* ── sound ────────────────────────────────────────────── */
+var actx = null, master = null, noiseBuf = null, moveSfxAt = 0;
+function initAudio(){
+  if(actx){ if(actx.state === 'suspended'){ try{ actx.resume(); }catch(e){} } return; }
+  try {
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if(!AC) return;
+    actx = new AC();
+    master = actx.createGain();
+    master.gain.value = save.sound ? 0.16 : 0;
+    master.connect(actx.destination);
+  } catch(e){ actx = null; master = null; }
+}
+function noiseBuffer(){
+  if(noiseBuf || !actx) return noiseBuf;
+  try {
+    var len = Math.floor(actx.sampleRate * 1.0);
+    noiseBuf = actx.createBuffer(1, len, actx.sampleRate);
+    var d = noiseBuf.getChannelData(0);
+    for(var i=0;i<len;i++) d[i] = Math.random()*2 - 1;
+  } catch(e){ noiseBuf = null; }
+  return noiseBuf;
+}
+function tone(freq, dur, type, vol, slideTo, delay){
+  if(!actx || !save.sound) return;
+  try {
+    var t0 = actx.currentTime + (delay || 0);
+    var o = actx.createOscillator(), g = actx.createGain();
+    o.type = type || 'square';
+    o.frequency.setValueAtTime(freq, t0);
+    if(slideTo) o.frequency.exponentialRampToValueAtTime(Math.max(20,slideTo), t0 + dur);
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.exponentialRampToValueAtTime(Math.max(0.001, vol || 0.3), t0 + 0.008);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    o.connect(g); g.connect(master);
+    o.start(t0); o.stop(t0 + dur + 0.03);
+  } catch(e){}
+}
+function noiseSfx(dur, vol, type, f0, f1, delay){
+  if(!actx || !save.sound) return;
+  var buf = noiseBuffer(); if(!buf) return;
+  try {
+    var t0 = actx.currentTime + (delay || 0);
+    var src = actx.createBufferSource(); src.buffer = buf;
+    var flt = actx.createBiquadFilter(); flt.type = type || 'lowpass';
+    flt.frequency.setValueAtTime(f0 || 900, t0);
+    flt.frequency.exponentialRampToValueAtTime(Math.max(40,f1 || 120), t0 + dur);
+    var g = actx.createGain();
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.exponentialRampToValueAtTime(Math.max(0.001, vol || 0.4), t0 + 0.012);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    src.connect(flt); flt.connect(g); g.connect(master);
+    src.start(t0); src.stop(t0 + dur + 0.04);
+  } catch(e){}
+}
+function sfx(type, p){
+  if(!actx || !save.sound) return;
+  p = p || 1;
+  if(type === 'click') tone(540, 0.055, 'square', 0.16, 360);
+  else if(type === 'start'){ tone(330,0.09,'square',0.22,660); tone(660,0.13,'square',0.2,990,0.09); }
+  else if(type === 'shoot'){ tone(220,0.2,'sawtooth',0.32,70); noiseSfx(0.16,0.25,'highpass',1800,300); }
+  else if(type === 'mortar'){ tone(130,0.26,'square',0.36,45); noiseSfx(0.22,0.3,'lowpass',800,90); }
+  else if(type === 'wind'){ var wn = Math.max(0.35, Math.min(1, p || 0.5)); noiseSfx(0.6, 0.11 * wn, 'bandpass', 460 + wn*320, 160, 0.02); }
+  else if(type === 'laser'){ tone(1180,0.22,'sawtooth',0.24,260); tone(620,0.16,'square',0.12,180,0.03); noiseSfx(0.18,0.18,'highpass',4200,900); }
+  else if(type === 'explosion'){ var sz = p || 1; noiseSfx(0.22+0.2*Math.min(2,sz), 0.42,'lowpass', 900+sz*120, 70+sz*10); tone(95/Math.sqrt(sz), 0.26+0.08*Math.min(2,sz), 'sine', 0.38, 32); }
+  else if(type === 'death'){ noiseSfx(0.55,0.55,'lowpass',1100,55); tone(72,0.55,'sawtooth',0.34,24); }
+  else if(type === 'hit'){ tone(180,0.09,'square',0.2,90); }
+  else if(type === 'bounce'){ tone(520,0.07,'triangle',0.26,900); }
+  else if(type === 'split'){ tone(740,0.08,'square',0.18,520); tone(920,0.07,'square',0.13,660,0.06); }
+  else if(type === 'move'){ tone(84,0.035,'square',0.09,66); }
+  else if(type === 'heal'){ tone(520,0.1,'sine',0.25,660); tone(780,0.14,'sine',0.22,880,0.1); }
+  else if(type === 'shield'){ tone(420,0.14,'triangle',0.26,840); tone(840,0.16,'sine',0.14,1260,0.08); }
+  else if(type === 'thud'){ noiseSfx(0.1,0.2,'lowpass',340,70); }
+  else if(type === 'tick'){ tone(980,0.04,'square',0.1,880); }
+  else if(type === 'win'){ [523,659,784,1047].forEach(function(f,i){ tone(f,0.16,'square',0.24,null,i*0.11); }); }
+  else if(type === 'lose'){ [392,330,262,196].forEach(function(f,i){ tone(f,0.2,'sawtooth',0.2,null,i*0.15); }); }
+  else if(type === 'fall'){ tone(280,0.55,'sine',0.28,50); noiseSfx(0.3,0.2,'lowpass',500,80); }
+}
+function updateSoundBtn(){
+  var on = !!save.sound;
+  soundBtn.classList.toggle('off', !on);
+  soundBtn.setAttribute('aria-label', on ? '소리 끄기' : '소리 켜기');
+  $('soundWaves').style.display = on ? '' : 'none';
+  $('soundSlash').style.display = on ? 'none' : '';
+  if(master) master.gain.value = on ? 0.16 : 0;
+}
+function toggleSound(){
+  initAudio();
+  save.sound = save.sound ? 0 : 1;
+  writeKey(SKEY.sound, save.sound);
+  updateSoundBtn();
+  if(save.sound) sfx('click');
+}
+
+/* ── pixel drawing helpers ────────────────────────────── */
+function px(c,x,y,w,h,color){
+  c.fillStyle = color;
+  c.fillRect(Math.round(x), Math.round(y), Math.max(1,Math.round(w)), Math.max(1,Math.round(h)));
+}
+function pixelCircle(c,cx,cy,r,color,step){
+  step = step || 2;
+  c.fillStyle = color;
+  var r2 = Math.max(1, r);
+  for(var y=-r2; y<=r2; y+=step){
+    var span = Math.sqrt(Math.max(0, r2*r2 - y*y));
+    var x0 = Math.round((cx-span)/step)*step;
+    var x1 = Math.round((cx+span)/step)*step;
+    c.fillRect(x0, Math.round((cy+y)/step)*step, Math.max(step, x1-x0+step), step);
+  }
+}
+function pixelRing(c,cx,cy,r,color,thick,step){
+  step = step || 2; thick = thick || 3;
+  c.fillStyle = color;
+  var n = Math.max(16, Math.floor(r * 0.55));
+  for(var i=0;i<n;i++){
+    var a = i / n * TAU;
+    var x = Math.round((cx + Math.cos(a)*r)/step)*step;
+    var y = Math.round((cy + Math.sin(a)*r)/step)*step;
+    c.fillRect(x, y, thick, thick);
+  }
+}
+function drawPixelCloud(c,x,y,s,color){
+  c.fillStyle = color;
+  var rects = [[-24,0,48,8],[-12,-6,28,8],[2,-12,18,8],[12,-4,18,8],[-30,4,60,4]];
+  for(var i=0;i<rects.length;i++){
+    var q = rects[i];
+    c.fillRect(Math.round(x+q[0]*s), Math.round(y+q[1]*s), Math.max(2,Math.round(q[2]*s)), Math.max(2,Math.round(q[3]*s)));
+  }
+}
+function drawTank(c, tank, x, y, angleDeg, opts){
+  opts = opts || {};
+  var sc = opts.scale || TS;
+  var color = tank.color, dark = tank.dark, light = tank.light, style = tank.style;
+  var bw, th, bodyH, topW, tur, ty;
+  if(style === 'sniper'){ bw=40; th=8; bodyH=9; topW=34; tur=13; ty=22; }
+  else if(style === 'mortar'){ bw=40; th=9; bodyH=10; topW=34; tur=16; ty=25; }
+  else if(style === 'plasma'){ bw=36; th=9; bodyH=10; topW=28; tur=14; ty=24; }
+  else if(style === 'titan'){ bw=48; th=12; bodyH=14; topW=42; tur=20; ty=29; }
+  else { bw=36; th=9; bodyH=11; topW=30; tur=15; ty=24; }
+
+  c.save();
+  c.translate(Math.round(x), Math.round(y));
+  c.scale(sc, sc);
+  c.imageSmoothingEnabled = false;
+
+  /* ground shadow */
+  px(c, -bw/2-3, -2, bw+6, 3, 'rgba(0,0,0,.34)');
+
+  /* treads */
+  px(c, -bw/2, -th-1, bw, th, '#17192b');
+  px(c, -bw/2+1, -th-1, bw-2, 2, '#3d4366');
+  px(c, -bw/2, -2, bw, 2, '#0b0d19');
+  var tc = '#626a8d';
+  for(var wx=-bw/2+3; wx<bw/2-3; wx+=7){
+    px(c, wx, -th+2, 4, 4, '#262b43');
+    px(c, wx+1, -th+3, 2, 2, tc);
+  }
+  var treadOff = ((opts.tread || 0) % 7 + 7) % 7;
+  px(c, -bw/2 + 2 + treadOff, -th+1, 2, 2, '#a7b2da');
+  px(c, bw/2 - 4 - treadOff, -th+4, 2, 2, '#a7b2da');
+
+  /* hull */
+  var hy = -th - bodyH;
+  px(c, -topW/2, hy, topW, bodyH, dark);
+  px(c, -topW/2+2, hy+2, topW-4, bodyH-5, color);
+  px(c, -topW/2+3, hy, topW-6, 2, light);
+  px(c, -topW/2-1, hy+bodyH-4, topW+2, 4, dark);
+  var dir = Math.cos(angleDeg*DEG) >= 0 ? 1 : -1;
+  px(c, dir>0 ? topW/2-6 : -topW/2+2, hy+4, 4, 3, '#fff4a8');
+  px(c, dir>0 ? -topW/2+3 : topW/2-6, hy+4, 3, 3, '#2b3150');
+  if(style === 'titan'){
+    px(c, -topW/2+2, hy+6, topW-4, 3, '#4a4f69');
+    for(var rx=-topW/2+5; rx<topW/2-3; rx+=8) px(c, rx, hy+6, 2, 2, '#c9d0e8');
+    px(c, -topW/2, hy-2, 6, 4, dark); px(c, topW/2-6, hy-2, 6, 4, dark);
+  } else if(style === 'sniper'){
+    px(c, -topW/2+4, hy+5, 12, 2, dark);
+    px(c, topW/2-10, hy+5, 6, 2, dark);
+  } else if(style === 'mortar'){
+    px(c, -14, hy-3, 28, 4, dark);
+    px(c, 12, hy+2, 5, 6, '#ffcf5c'); px(c, 13, hy+1, 3, 2, '#fff3b0');
+  } else if(style === 'plasma'){
+    px(c, -topW/2+5, hy+5, 7, 2, '#7cf7ff');
+    px(c, topW/2-10, hy+5, 5, 2, '#2c1a57');
+  }
+
+  /* barrel */
+  c.save();
+  c.translate(0, -ty);
+  c.rotate(-angleDeg * DEG);
+  var bl = tank.barrelLen, bwd = tank.barrelW;
+  px(c, 0, -bwd/2, bl, bwd, '#555b7a');
+  px(c, 0, -bwd/2, Math.max(3, bl-4), 2, '#bfc7e4');
+  px(c, bl-4, -bwd/2-1, 4, bwd+2, dark);
+  if(style === 'sniper'){ px(c, bl-9, -1, 7, 2, '#7cf7ff'); px(c, 4, -2, Math.max(4, bl-15), 1, '#e3f6ff'); }
+  if(style === 'plasma'){ px(c, Math.max(4,bl-12), -1, 8, 2, '#e7ffff'); px(c, 2, -bwd/2, 3, bwd, '#c58bff'); }
+  if(style === 'mortar'){ px(c, 0, -bwd/2-1, 5, bwd+2, dark); px(c, bl-5, -bwd/2-2, 5, bwd+4, '#343a56'); }
+  if(style === 'titan'){ px(c, 4, -bwd/2+2, Math.max(4,bl-10), 2, '#ffd58a'); }
+  c.restore();
+
+  /* turret */
+  if(style === 'plasma'){
+    pixelCircle(c, 0, -ty-1, 9, dark, 2);
+    pixelCircle(c, 0, -ty-1, 6, color, 2);
+    pixelCircle(c, -1, -ty-3, 2, '#ecffff', 1);
+    pixelCircle(c, 4, -ty+3, 1, '#7cf7ff', 1);
+  } else if(style === 'titan'){
+    px(c, -11, -ty-4, 22, 10, dark);
+    px(c, -9, -ty-6, 18, 8, color);
+    px(c, -7, -ty-6, 12, 2, light);
+    px(c, -10, -ty+2, 20, 2, '#3e425a');
+  } else if(style === 'sniper'){
+    px(c, -7, -ty-3, 14, 8, dark);
+    px(c, -6, -ty-4, 12, 5, color);
+    px(c, -5, -ty-4, 8, 2, light);
+    px(c, -5, -ty-9, 11, 3, '#c9f6ff');
+    px(c, 8, -ty-14, 2, 10, '#9bc2ff');
+  } else if(style === 'mortar'){
+    px(c, -9, -ty-4, 18, 8, dark);
+    px(c, -8, -ty-5, 16, 5, color);
+    px(c, -6, -ty-5, 9, 2, light);
+    px(c, 7, -ty+1, 3, 4, dark);
+  } else {
+    px(c, -tur/2, -ty-3, tur, 8, dark);
+    px(c, -tur/2+2, -ty-4, tur-4, 6, color);
+    px(c, -tur/2+3, -ty-4, tur-8, 2, light);
+    px(c, -1, -ty-8, 3, 4, dark);
+  }
+
+  if(opts.flash > 0){
+    c.globalAlpha = Math.min(0.72, opts.flash * 2.4);
+    px(c, -topW/2-2, -ty-10, topW+4, ty+9, '#ffffff');
+    c.globalAlpha = 1;
+  }
+  c.restore();
+}
+
+/* ── terrain & maps ───────────────────────────────────── */
+function terrainAt(x){
+  var i = Math.floor(x / CELL);
+  if(i < 0) i = 0; else if(i >= COLS) i = COLS - 1;
+  return game.terrain[i];
+}
+function buildTerrain(){
+  for(var i=0;i<COLS;i++){
+    var wx = i*CELL + CELL/2;
+    var y = game.map.height(wx);
+    game.terrain[i] = clamp(y, 120, H - 16);
+  }
+  game.terrainDirty = true;
+}
+function carveCrater(cx,cy,r){
+  if(r <= 0) return;
+  var i0 = Math.max(0, Math.floor((cx - r) / CELL));
+  var i1 = Math.min(COLS - 1, Math.ceil((cx + r) / CELL));
+  var changed = false;
+  for(var i=i0;i<=i1;i++){
+    var px0 = i*CELL + CELL/2;
+    var dx = px0 - cx;
+    if(Math.abs(dx) >= r) continue;
+    var half = Math.sqrt(r*r - dx*dx);
+    var top = cy - half, bot = cy + half;
+    var cur = game.terrain[i];
+    if(top < cur && bot > cur){
+      game.terrain[i] = Math.min(H + 70, bot);
+      changed = true;
+    }
+  }
+  if(changed) game.terrainDirty = true;
+}
+function rebuildTerrain(){
+  var c = terrainCtx, m = game.map;
+  if(!c){ game.terrainDirty = false; return; }
+  var padX = Math.max(0, terrainPadX), padY = Math.max(0, terrainPadY);
+  var CW = W + padX * 2, CH = H + padY;
+  c.setTransform(1,0,0,1,0,0);
+  c.clearRect(0,0,CW,CH);
+  c.imageSmoothingEnabled = false;
+  var cMin = -Math.ceil(padX / CELL), cMax = COLS + Math.ceil(padX / CELL);
+  for(var i=cMin;i<cMax;i++){
+    var x = i*CELL + padX;
+    var inside = (i >= 0 && i < COLS);
+    var wx = i*CELL + CELL/2;
+    var y = inside ? Math.round(game.terrain[i]) : Math.round(clamp(m.height(wx), 120, H - 16));
+    if(y >= CH) continue;
+    var hi = inside ? i : (i + 5000);
+    var topH = 8;
+    px(c, x, y, CELL, topH, m.top);
+    px(c, x, y, CELL, 2, m.topHi);
+    if(hash2(hi,3) > 0.74) px(c, x+1, y+topH-3, 2, 2, m.topDark);
+    var dirtH = 32 + (((i % 3) + 3) % 3) * 4;
+    px(c, x, y+topH, CELL, Math.min(dirtH, CH-(y+topH)), m.dirt);
+    px(c, x, y+topH, CELL, 2, m.dirtLight);
+    var ry = y + topH + dirtH;
+    if(ry < CH){
+      px(c, x, ry, CELL, CH-ry, m.rock);
+      px(c, x, CH-18, CELL, 18, m.rockDark);
+      px(c, x, ry, CELL, 2, hexToRgba(m.dirtDark,0.45));
+    }
+    for(var yy=y+topH+5; yy<CH; yy+=9){
+      var h = hash2(hi*13+1, Math.floor(yy/9));
+      if(h > 0.66){
+        var inRock = yy >= ry;
+        c.fillStyle = inRock ? (h > 0.88 ? m.rockLight : m.rockDark) : (h > 0.88 ? '#d3935f' : m.dirtDark);
+        px(c, x + ((h*8|0) % 3), yy, 2, 2, c.fillStyle);
+      }
+    }
+    if(m.theme === 'volcano' && ry < CH && hash2(hi,99) > 0.8){
+      px(c, x+1, ry+4, 2, 8, '#ff5a2b'); px(c, x+1, ry+4, 2, 2, '#ffc04a');
+    }
+    if(m.theme === 'snow' && hash2(hi,55) > 0.78) px(c, x+1, y+1, 2, 2, '#ffffff');
+    if(m.theme === 'meadow' && hash2(hi,66) > 0.9){ px(c, x+1, y-2, 2, 2, '#ffe66d'); px(c, x+1, y, 1, 2, '#3f9a32'); }
+  }
+  game.terrainDirty = false;
+}
+
+/* ── sky & far scenery ────────────────────────────────── */
+function drawSky(c,m,time,forEach){
+  var x0 = BV.x0 - 16, x1 = BV.x1 + 16, vw = x1 - x0, bot = BV.y1 + 16;
+  var bands = m.sky, bh = H / bands.length;
+  for(var i=0;i<bands.length;i++){ c.fillStyle = bands[i]; c.fillRect(x0, Math.floor(i*bh), vw, Math.ceil(bh)+1); }
+  if(BV.y0 < 0){ c.fillStyle = bands[0]; c.fillRect(x0, BV.y0 - 16, vw, -BV.y0 + 17); }
+  if(BV.y1 > H){ c.fillStyle = bands[bands.length-1]; c.fillRect(x0, H, vw, BV.y1 - H + 16); }
+  for(var b=1;b<bands.length;b++){
+    var y0 = Math.floor(b*bh);
+    c.fillStyle = bands[b];
+    for(var x=Math.floor(x0/8)*8; x<x1; x+=8){ if(((x/8 + b) & 1) === 0) c.fillRect(x, y0-4, 4, 4); }
+  }
+  if(m.theme === 'volcano'){
+    var glow = c.createLinearGradient(0, 300, 0, 420);
+    glow.addColorStop(0,'rgba(255,90,45,0)'); glow.addColorStop(1,'rgba(255,110,50,.3)');
+    c.fillStyle = glow; c.fillRect(x0, 300, vw, Math.max(130, bot - 300));
+  }
+}
+function drawSkyObjects(c,m,time){
+  if(m.theme === 'meadow'){
+    pixelCircle(c, 390, 78, 38, 'rgba(255,230,109,.16)', 4);
+    pixelCircle(c, 390, 78, 26, '#ffe66d', 4);
+    pixelCircle(c, 380, 70, 8, '#fff5b0', 4);
+  } else if(m.theme === 'desert'){
+    pixelCircle(c, 100, 98, 46, 'rgba(255,221,150,.15)', 4);
+    pixelCircle(c, 100, 98, 32, '#ffdd96', 4);
+    pixelCircle(c, 90, 88, 9, '#fff2c7', 4);
+  } else if(m.theme === 'snow'){
+    pixelCircle(c, 390, 82, 34, 'rgba(230,250,255,.18)', 4);
+    pixelCircle(c, 390, 82, 22, '#edfaff', 4);
+  } else {
+    pixelCircle(c, 112, 92, 42, 'rgba(255,120,70,.15)', 4);
+    pixelCircle(c, 112, 92, 24, '#ff9a5c', 4);
+    pixelCircle(c, 104, 86, 8, '#ffd0a1', 4);
+  }
+  var n = (m.theme === 'volcano') ? 3 : 4;
+  var vw = BV.x1 - BV.x0;
+  n = Math.max(n, Math.ceil(vw / 150));
+  var span = vw + 140, speed = 4 + m.windMul * 5;
+  for(var i=0;i<n;i++){
+    var cx = BV.x0 - 70 + ((i * (span / n) + 40 + time * speed) % span + span) % span;
+    var cy = 110 + (i % 2) * 44 + (i===1?8:0);
+    var cs = (m.theme === 'desert') ? 1.15 : (i%2 ? 0.8 : 1.0);
+    c.globalAlpha = m.cloudA;
+    drawPixelCloud(c, cx, cy, cs, m.cloud);
+    c.globalAlpha = 1;
+  }
+}
+function pulsePlateau(x,start,end,slant){
+  if(x < start - slant || x > end + slant) return 0;
+  if(x < start) return (x - (start - slant)) / slant;
+  if(x > end) return ((end + slant) - x) / slant;
+  return 1;
+}
+function drawFar(c,m,time){
+  var x, y, fx0 = Math.floor((BV.x0 - 16)/8)*8, fx1 = BV.x1 + 16, bot = BV.y1 + 16;
+  if(m.theme === 'meadow'){
+    c.fillStyle = m.far1;
+    for(x=fx0;x<fx1;x+=8){ y = 338 - 22*Math.cos((x-128)*0.008) - 12*Math.cos(x*0.021); c.fillRect(x, Math.floor(y), 8, bot-y); }
+    c.fillStyle = m.far2;
+    for(x=fx0;x<fx1;x+=8){ y = 360 - 22*Math.cos((x-340)*0.007) - 8*Math.cos(x*0.026+1); c.fillRect(x, Math.floor(y), 8, bot-y); }
+  } else if(m.theme === 'desert'){
+    c.fillStyle = m.far1;
+    for(x=fx0;x<fx1;x+=8){
+      y = 352 - 32*pulsePlateau(x,36,150,44) - 24*pulsePlateau(x,210,292,34) - 30*pulsePlateau(x,354,460,40);
+      c.fillRect(x, Math.floor(y), 8, bot-y);
+    }
+    c.fillStyle = m.far2;
+    for(x=fx0;x<fx1;x+=8){
+      y = 372 - 22*pulsePlateau(x,80,190,30) - 30*pulsePlateau(x,264,356,28) - 18*pulsePlateau(x,410,486,26);
+      c.fillRect(x, Math.floor(y), 8, bot-y);
+    }
+  } else if(m.theme === 'snow'){
+    c.fillStyle = m.far1;
+    for(x=fx0;x<fx1;x+=8){
+      var d1 = Math.abs(x-126)/112, d2 = Math.abs(x-348)/142;
+      var h1 = d1 < 1 ? 126*(1-d1) : 0, h2 = d2 < 1 ? 156*(1-d2) : 0;
+      y = 366 - Math.max(h1,h2);
+      c.fillRect(x, Math.floor(y), 8, bot-y);
+    }
+    c.fillStyle = m.far2;
+    for(x=fx0;x<fx1;x+=8){
+      var d3 = Math.abs(x-246)/150, h3 = d3 < 1 ? 102*(1-d3) : 0;
+      y = 388 - h3; c.fillRect(x, Math.floor(y), 8, bot-y);
+    }
+    c.fillStyle = 'rgba(235,250,255,.55)';
+    for(x=fx0;x<fx1;x+=8){
+      var dd = Math.abs(x-126)/112;
+      if(dd<0.3) c.fillRect(x, Math.floor(366 - 126*(1-dd)), 8, 10);
+    }
+  } else {
+    c.fillStyle = m.far2;
+    for(x=fx0;x<fx1;x+=8){
+      var dv = Math.abs(x-338)/178, hv = dv < 1 ? 166*(1-dv) : 0;
+      y = 372 - hv; c.fillRect(x, Math.floor(y), 8, bot-y);
+    }
+    c.fillStyle = m.far1;
+    for(x=fx0;x<fx1;x+=8){
+      var dv2 = Math.abs(x-96)/120, hv2 = dv2 < 1 ? 70*(1-dv2) : 0;
+      y = 380 - hv2; c.fillRect(x, Math.floor(y), 8, bot-y);
+    }
+    c.fillStyle = '#ff6a35';
+    px(c, 328, 206, 20, 8, '#ff6a35'); px(c, 332, 204, 12, 4, '#ffc04a'); px(c, 338, 198, 4, 12, '#ff7a3a');
+    for(var k=0;k<4;k++){
+      var sx = 338 + Math.sin(time*0.5 + k*1.7) * (10+k*8);
+      var sy = 178 - k*22 - ((time*8)%18);
+      c.globalAlpha = 0.25 - k*0.04;
+      pixelCircle(c, sx, sy, 15-k*2, '#7c5b7c', 4);
+      c.globalAlpha = 1;
+    }
+  }
+}
+function drawWeather(c,m,time){
+  var x0 = BV.x0 - 16, vw = (BV.x1 + 16) - x0, y0 = BV.y0 - 16, vh = (BV.y1 + 16) - y0;
+  if(m.theme === 'snow'){
+    var cnt = Math.max(46, Math.round(46 * vw / W));
+    for(var i=0;i<cnt;i++){
+      var xx = x0 + (hash2(i,5)*vw + Math.sin(time*0.7 + i)*14 + vw) % vw;
+      var yy = y0 + (hash2(i,9)*vh + time*(34 + hash2(i,2)*38)) % vh;
+      c.fillStyle = 'rgba(255,255,255,' + (0.4 + hash2(i,3)*0.5) + ')';
+      c.fillRect(Math.floor(xx/2)*2, Math.floor(yy/2)*2, (i%4===0?3:2), 2);
+    }
+  } else if(m.theme === 'volcano'){
+    var cnt2 = Math.max(26, Math.round(26 * vw / W));
+    for(var j=0;j<cnt2;j++){
+      var bx = x0 + (hash2(j,5)*vw + Math.sin(time*0.8 + j)*12 + vw) % vw;
+      var by = y0 + vh - ((hash2(j,9)*vh + time*(22 + hash2(j,2)*48)) % vh);
+      c.globalAlpha = 0.45 + hash2(j,3)*0.5;
+      c.fillStyle = j%3===0 ? '#ffd166' : '#ff6a3a';
+      c.fillRect(Math.floor(bx/2)*2, Math.floor(by/2)*2, 3, 3);
+    }
+    c.globalAlpha = 1;
+  }
+}
+
+/* ── title showcase ───────────────────────────────────── */
+function drawShowcase(time){
+  var c = showcaseCtx, LW = 360, LH = 150;
+  c.setTransform(2,0,0,2,0,0);
+  c.clearRect(0,0,LW,LH);
+  c.imageSmoothingEnabled = false;
+  var m = MAPS[setup.map];
+  var sx = LW / W, sy = LH / H;
+
+  /* sky */
+  var bands = m.sky, bh = LH / bands.length;
+  for(var i=0;i<bands.length;i++){ c.fillStyle = bands[i]; c.fillRect(0, Math.floor(i*bh), LW, Math.ceil(bh)+1); }
+  for(var b=1;b<bands.length;b++){
+    var y0 = Math.floor(b*bh); c.fillStyle = bands[b];
+    for(var x=0;x<LW;x+=6){ if(((x/6+b)&1)===0) c.fillRect(x, y0-3, 3, 3); }
+  }
+  if(m.theme === 'meadow'){ pixelCircle(c, 296, 28, 15, '#ffe66d', 3); pixelCircle(c, 292, 24, 4, '#fff5b0', 3); }
+  else if(m.theme === 'desert'){ pixelCircle(c, 70, 30, 16, '#ffdd96', 3); pixelCircle(c, 65, 25, 5, '#fff2c7', 3); }
+  else if(m.theme === 'snow'){ pixelCircle(c, 296, 28, 13, '#edfaff', 3); }
+  else { pixelCircle(c, 82, 32, 14, '#ff9a5c', 3); pixelCircle(c, 335, 48, 16, '#ff6a35', 3); }
+
+  for(var k=0;k<3;k++){
+    var span = LW + 80;
+    var cx = ((k*137 + 30 + time*(4 + m.windMul*4)) % span + span) % span - 40;
+    var cy = 20 + (k%2)*22;
+    c.globalAlpha = m.cloudA;
+    drawPixelCloud(c, cx, cy, 0.46, m.cloud);
+    c.globalAlpha = 1;
+  }
+
+  /* far scenery */
+  if(m.theme === 'meadow'){
+    c.fillStyle = m.far1;
+    for(var fx=0;fx<LW;fx+=6){ var fy=103 - 8*Math.cos((fx-92)*0.018); c.fillRect(fx, Math.floor(fy), 6, LH-fy); }
+    c.fillStyle = m.far2;
+    for(var fx2=0;fx2<LW;fx2+=6){ var fy2=109 - 8*Math.cos((fx2-270)*0.018); c.fillRect(fx2, Math.floor(fy2), 6, LH-fy2); }
+  } else if(m.theme === 'desert'){
+    c.fillStyle = m.far1;
+    for(var dx=0;dx<LW;dx+=6){ var dy=106 - 12*pulsePlateau(dx,36,104,24) - 10*pulsePlateau(dx,174,214,18) - 12*pulsePlateau(dx,274,326,20); c.fillRect(dx, Math.floor(dy), 6, LH-dy); }
+  } else if(m.theme === 'snow'){
+    c.fillStyle = m.far1;
+    for(var wx=0;wx<LW;wx+=6){ var wd=Math.abs(wx-92)/64; var wh=wd<1?34*(1-wd):0; var wd2=Math.abs(wx-276)/74; var wh2=wd2<1?40*(1-wd2):0; var wy=116-Math.max(wh,wh2); c.fillRect(wx, Math.floor(wy), 6, LH-wy); }
+  } else {
+    c.fillStyle = m.far2;
+    for(var vx=0;vx<LW;vx+=6){ var vd=Math.abs(vx-252)/74; var vh=vd<1?42*(1-vd):0; var vy=116-vh; c.fillRect(vx, Math.floor(vy), 6, LH-vy); }
+    c.fillStyle = '#ff6a35'; c.fillRect(246, 77, 12, 4); c.fillRect(250, 74, 5, 3);
+  }
+
+  /* terrain */
+  for(var tx=0;tx<LW;tx+=3){
+    var wx2 = tx / sx;
+    var yy = Math.round(m.height(wx2) * sy);
+    px(c, tx, yy, 3, 3, m.top);
+    if(tx%6===0) px(c, tx, yy, 3, 1, m.topHi);
+    px(c, tx, yy+3, 3, LH-yy, m.dirt);
+    if(yy+11 < LH) px(c, tx, Math.max(yy+11, LH-8), 3, LH-Math.max(yy+11,LH-8), m.rockDark);
+    if(m.theme === 'volcano' && tx%9===0) px(c, tx, yy+5, 1, 4, '#ff6a35');
+  }
+
+  /* tanks */
+  var p1 = setup.p1, p2 = (setup.mode === 'pvp') ? setup.p2 : (setup.p1 + 1) % TANKS.length;
+  var t1 = TANKS[p1], t2 = TANKS[p2];
+  var a1 = DEF_AIM[p1][0], a2 = 180 - DEF_AIM[p2][0];
+  var x1 = 68 * sx, y1 = Math.round(m.height(68) * sy);
+  var x2 = 412 * sx, y2 = Math.round(m.height(412) * sy);
+  drawTank(c, t1, x1, y1, a1, {scale:0.56, tread:0});
+  drawTank(c, t2, x2, y2, a2, {scale:0.56, tread:0});
+
+  /* VS plaque */
+  px(c, 165, 9, 30, 14, 'rgba(5,9,24,.78)');
+  px(c, 165, 9, 30, 1, '#ffc94a'); px(c, 165, 22, 30, 1, '#ffc94a');
+  c.font = 'bold 8px "Press Start 2P","Galmuri11",monospace';
+  c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = '#ffc94a';
+  c.fillText('VS', 180, 17);
+
+  /* scan sheen */
+  c.fillStyle = 'rgba(255,255,255,.035)';
+  c.fillRect(0, (time*22)%LH, LW, 6);
+}
+
+/* ── UI: title ────────────────────────────────────────── */
+function activeTankIndex(){
+  return (setup.mode === 'pvp' && setup.slot === 'p2') ? setup.p2 : setup.p1;
+}
+function paintTankCards(){
+  var cards = document.querySelectorAll('.tank-card');
+  for(var i=0;i<cards.length;i++){
+    var btn = cards[i], cv = btn.querySelector('canvas');
+    if(!cv) continue;
+    var c = get2d(cv);
+    if(!c) continue;
+    var tank = TANKS[i];
+    c.setTransform(1,0,0,1,0,0);
+    c.clearRect(0,0,cv.width,cv.height);
+    c.imageSmoothingEnabled = false;
+    c.save();
+    c.scale(2,2);
+    var g = c.createLinearGradient(0,0,0,38);
+    if(tank.id === 'cannon'){ g.addColorStop(0,'#233c78'); g.addColorStop(1,'#101a3c'); }
+    else if(tank.id === 'sniper'){ g.addColorStop(0,'#1d315f'); g.addColorStop(1,'#0e1735'); }
+    else if(tank.id === 'mortar'){ g.addColorStop(0,'#2d3d44'); g.addColorStop(1,'#121c28'); }
+    else if(tank.id === 'plasma'){ g.addColorStop(0,'#33215f'); g.addColorStop(1,'#140f2e'); }
+    else { g.addColorStop(0,'#4a2d1e'); g.addColorStop(1,'#1d1420'); }
+    c.fillStyle = g; c.fillRect(0,0,54,38);
+    /* tiny ground strip */
+    c.fillStyle = '#1a2544'; c.fillRect(0,33,54,5);
+    c.fillStyle = hexToRgba(tank.color,.4); c.fillRect(0,33,54,1);
+    /* dotted accent pixels */
+    c.fillStyle = hexToRgba(tank.light,.28);
+    c.fillRect(5,6,2,2); c.fillRect(46,10,1,1); c.fillRect(39,5,1,1);
+    drawTank(c, tank, 27, 34, 58, {scale:0.68, tread:0});
+    c.restore();
+  }
+}
+function renderTitleSelection(){
+  var t = TANKS[activeTankIndex()];
+  var m = MAPS[setup.map];
+  var modeBtns = $('modeSeg').querySelectorAll('button');
+  for(var i=0;i<modeBtns.length;i++){
+    var on = modeBtns[i].getAttribute('data-mode') === setup.mode;
+    modeBtns[i].classList.toggle('on', on);
+    modeBtns[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+  }
+  $('diffRow').hidden = false;
+  $('diffLabel').textContent = setup.mode === 'pvp' ? '탱크' : '난이도';
+  $('diffSeg').hidden = setup.mode === 'pvp';
+  $('pSlot').hidden = setup.mode !== 'pvp';
+  var dBtns = $('diffSeg').querySelectorAll('button');
+  for(var j=0;j<dBtns.length;j++){
+    var dOn = dBtns[j].getAttribute('data-diff') === setup.diff;
+    dBtns[j].classList.toggle('on', dOn);
+    dBtns[j].setAttribute('aria-pressed', dOn ? 'true' : 'false');
+  }
+  var sBtns = $('pSlot').querySelectorAll('button');
+  for(var s=0;s<sBtns.length;s++){
+    var sOn = sBtns[s].getAttribute('data-slot') === setup.slot;
+    sBtns[s].classList.toggle('on', sOn);
+    sBtns[s].setAttribute('aria-pressed', sOn ? 'true' : 'false');
+  }
+  var tt = $('timerToggle');
+  tt.classList.toggle('on', setup.timer);
+  tt.setAttribute('aria-pressed', setup.timer ? 'true' : 'false');
+  tt.querySelector('b').textContent = setup.timer ? 'ON' : 'OFF';
+
+  var mapBtns = $('mapStrip').querySelectorAll('.map-btn');
+  for(var k=0;k<mapBtns.length;k++){
+    var mOn = parseInt(mapBtns[k].getAttribute('data-map'),10) === setup.map;
+    mapBtns[k].classList.toggle('on', mOn);
+    mapBtns[k].setAttribute('aria-pressed', mOn ? 'true' : 'false');
+  }
+  var cards = $('tankStrip').querySelectorAll('.tank-card');
+  var actIdx = activeTankIndex();
+  for(var q=0;q<cards.length;q++){
+    var on2 = q === actIdx;
+    cards[q].classList.toggle('on', on2);
+    cards[q].setAttribute('aria-pressed', on2 ? 'true' : 'false');
+  }
+  $('tankIndex').textContent = pad2(actIdx+1) + ' / 05';
+  $('tdName').textContent = t.name;
+  $('tdRole').textContent = t.role;
+  $('tdHp').textContent = t.hp;
+  $('tdHpBar').style.width = Math.round(t.hp/145*100) + '%';
+  $('tdSpd').textContent = t.moveSpd;
+  $('tdSpdBar').style.width = Math.round(t.moveSpd/64*100) + '%';
+  var wh = '';
+  for(var w=0;w<t.weapons.length;w++){
+    var ww = t.weapons[w];
+    wh += '<span><i>' + (w+1) + '</i><b>' + ww.name + '</b><small>' + ww.tag + '</small></span>';
+  }
+  $('tdWeapons').innerHTML = wh;
+  $('showcaseBadge').textContent = m.name;
+  $('showcaseTrait').textContent = m.trait;
+  if(save.best === 0 && save.wins === 0 && save.losses === 0){
+    $('recordLine').textContent = '첫 출격을 기다리는 중';
+  } else {
+    $('recordLine').innerHTML = '최고 <b>' + save.best.toLocaleString('ko-KR') + '</b> · ' + save.wins + '승 ' + save.losses + '패 · 연승 <b>' + save.streak + '</b>';
+  }
+  $('ctaMain').textContent = setup.mode === 'ai' ? '출격!' : '대전 시작!';
+  $('ctaSmall').textContent = setup.mode === 'ai' ? (setup.diff === 'easy' ? '쉬움 난이도' : (setup.diff === 'hard' ? '어려움 난이도' : '보통 난이도')) : '한 폰에서 번갈아 플레이';
+  renderShowcaseNow();
+}
+
+/* ── players & battle setup ───────────────────────────── */
+function makePlayer(id, tankIdx, isAI){
+  var T = TANKS[tankIdx];
+  return {
+    id:id, tank:T, isAI:!!isAI, name:isAI ? 'CPU' : ('P'+(id+1)),
+    hp:T.hp, maxHp:T.hp, x:0, y:0, vy:0, angle:45, power:60, fuel:100,
+    weapon:0, repairUsed:false, shield:0, shieldSetTurn:-99, alive:true, flash:0, treadPhase:0
+  };
+}
+function clearTimers(){
+  for(var i=0;i<game.timers.length;i++) clearTimeout(game.timers[i]);
+  game.timers = [];
+}
+function later(fn, ms){
+  var bid = game.battleId;
+  var id = setTimeout(function(){
+    var ix = game.timers.indexOf(id); if(ix > -1) game.timers.splice(ix,1);
+    if(game.battleId !== bid || game.over) return;
+    fn();
+  }, ms);
+  game.timers.push(id);
+}
+var toastTimer = null;
+function showToast(text, ms){
+  if(!text) return;
+  hintEl.textContent = text;
+  hintEl.classList.add('show');
+  if(toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ hintEl.classList.remove('show'); }, ms || 1700);
+}
+function showTurnBanner(text){
+  turnBanner.textContent = text;
+  turnBanner.classList.remove('show');
+  void turnBanner.offsetWidth;
+  turnBanner.classList.add('show');
+}
+function startBattle(){
+  initAudio();
+  game.battleId++;
+  clearTimers();
+  clearHolds();
+  if(toastTimer){ clearTimeout(toastTimer); toastTimer = null; }
+  game.screen = 'battle';
+  game.over = false; game.winner = -1;
+  game.mode = setup.mode; game.diff = setup.diff; game.timerOn = setup.timer;
+  game.mapIdx = setup.map; game.map = MAPS[setup.map];
+  game.turnCount = 0; game.current = 0; game.phase = 'aim'; game.wind = 0; game.turnTime = 30; game.lastSec = 99;
+  game.projectiles = []; game.delayed = []; game.blasts = []; game.particles = []; game.floaters = []; game.beam = null;
+  game.preview = []; game.previewHit = null; game.lastTrail = [[],[]]; game.trailT = [[],[]];
+  game.settle = null; game.endDelayBase = null; game.shake = 0;
+  buildTerrain();
+
+  var p2Idx = setup.mode === 'pvp' ? setup.p2 : (setup.p1 + 1) % TANKS.length;
+  var p1 = makePlayer(0, setup.p1, false);
+  var p2 = makePlayer(1, p2Idx, setup.mode === 'ai');
+  game.players = [p1, p2];
+  p1.x = 68; p1.y = clamp(terrainAt(p1.x), 0, H - 1);
+  p2.x = 412; p2.y = clamp(terrainAt(p2.x), 0, H - 1);
+  var d1 = DEF_AIM[setup.p1], d2 = DEF_AIM[p2Idx];
+  p1.angle = d1[0]; p1.power = d1[1];
+  p2.angle = 180 - d2[0]; p2.power = d2[1];
+
+  titleScreen.hidden = true; battleScreen.hidden = false; resultModal.hidden = true;
+  exitBtn.hidden = false; resetExitBtn();
+  resizeBattleView();
+  game.exitArmed = false;
+  game.phase = 'aim';
+  updateHud();
+  beginTurn(true);
+  renderBattleNow();
+}
+
+/* ── input state helpers ──────────────────────────────── */
+function canControl(){
+  if(game.screen !== 'battle' || game.over) return false;
+  var p = game.players[game.current];
+  return !!p && p.alive && !p.isAI && game.phase === 'aim';
+}
+function clearHolds(){
+  game.holdL = false; game.holdR = false; game.keyL = false; game.keyR = false;
+  if(moveLeftBtn){ moveLeftBtn.classList.remove('down'); moveRightBtn.classList.remove('down'); }
+}
+function syncHoldClasses(){
+  if(!moveLeftBtn) return;
+  var p = game.players[game.current];
+  var lock = !canControl() || !p;
+  moveLeftBtn.classList.toggle('down', !lock && (game.holdL || game.keyL));
+  moveRightBtn.classList.toggle('down', !lock && (game.holdR || game.keyR));
+}
+function movingDir(){
+  var d = 0;
+  if(game.holdL || game.keyL) d -= 1;
+  if(game.holdR || game.keyR) d += 1;
+  return d;
+}
+
+/* ── UI: battle HUD & deck ────────────────────────────── */
+function updateHud(){
+  if(game.screen !== 'battle') return;
+  $('roundTag').textContent = game.over ? 'END' : ('R' + game.turnCount);
+  for(var i=0;i<2;i++){
+    var p = game.players[i], f = $('f'+i);
+    f.classList.toggle('active', !game.over && game.current === i);
+    f.classList.toggle('shielded', p.shield > 0);
+    f.classList.toggle('dead', !p.alive);
+    $('f'+i+'tank').textContent = p.tank.name;
+    $('f'+i+'hp').textContent = Math.max(0, Math.ceil(p.hp));
+    var bar = $('hp'+i);
+    bar.style.width = Math.max(0, p.hp / p.maxHp * 100) + '%';
+    bar.classList.toggle('low', p.hp / p.maxHp <= 0.3);
+    $('sh'+i).textContent = 'SHLD ' + Math.ceil(p.shield);
+  }
+  $('p2side').textContent = game.mode === 'ai' ? 'CPU' : 'P2';
+  var aw = Math.abs(game.wind);
+  $('windArrow').textContent = aw < 0.25 ? '—' : (game.wind > 0 ? '▶' : '◀').repeat(aw > 5 ? 2 : 1);
+  $('windVal').textContent = aw.toFixed(1);
+  $('windBox').classList.toggle('gust', aw > 5);
+  updateTimerUI();
+}
+function updateTimerUI(){
+  var p = game.players[game.current];
+  var show = game.timerOn && !game.over && p && !p.isAI && game.phase !== 'over';
+  var box = $('timerBox'), tv = $('timerVal');
+  box.classList.toggle('show', show);
+  if(!show){ tv.textContent = '--'; box.classList.remove('urgent'); return; }
+  tv.textContent = pad2(Math.max(0, Math.ceil(game.turnTime)));
+  box.classList.toggle('urgent', game.turnTime <= 10);
+}
+function updateSliderFills(){
+  angleRange.style.setProperty('--fill', ((game.players[game.current].angle - ANG_MIN) / (ANG_MAX - ANG_MIN) * 100) + '%');
+  powerRange.style.setProperty('--fill', ((game.players[game.current].power - 10) / 90 * 100) + '%');
+}
+function updateAngleUI(){
+  var p = game.players[game.current];
+  angleRange.value = Math.round(p.angle);
+  angleVal.textContent = Math.round(p.angle) + '°';
+  updateSliderFills();
+}
+function updatePowerUI(){
+  var p = game.players[game.current];
+  powerRange.value = Math.round(p.power);
+  powerVal.textContent = Math.round(p.power);
+  updateSliderFills();
+}
+function updateDeck(){
+  if(game.screen !== 'battle') return;
+  var p = game.players[game.current];
+  if(!p) return;
+  var ctrl = canControl();
+  var repairOK = !p.repairUsed && p.hp < p.maxHp;
+  var html = '';
+  for(var i=0;i<p.tank.weapons.length;i++){
+    html += '<button type="button" class="weapon' + (p.weapon === i ? ' on' : '') + '" data-w="' + i + '" aria-pressed="' + (p.weapon === i) + '"' + (ctrl ? '' : ' disabled') + '><i>' + (i+1) + '</i><b>' + p.tank.weapons[i].name + '</b></button>';
+  }
+  var repairCls = 'weapon repair' + (p.weapon === 3 ? ' on' : '') + (p.repairUsed ? ' used' : '');
+  html += '<button type="button" class="' + repairCls + '" data-w="3" aria-pressed="' + (p.weapon === 3) + '"' + ((ctrl && repairOK) ? '' : ' disabled') + '><i>4</i><b>' + (p.repairUsed ? '수리됨' : '수리') + '</b></button>';
+  weaponRow.innerHTML = html;
+
+  var controls = [angleRange, powerRange, $('angMinus'), $('angPlus'), $('powMinus'), $('powPlus')];
+  for(var c=0;c<controls.length;c++) controls[c].disabled = !ctrl;
+  deck.classList.toggle('locked', !ctrl);
+  angleRange.value = Math.round(p.angle);
+  powerRange.value = Math.round(p.power);
+  angleVal.textContent = Math.round(p.angle) + '°';
+  powerVal.textContent = Math.round(p.power);
+  updateSliderFills();
+  fireBtn.disabled = !ctrl;
+  fireBtn.classList.toggle('repair-mode', p.weapon === 3);
+  fireLabel.textContent = p.weapon === 3 ? '수리!' : '발사!';
+  fireSub.textContent = ctrl ? (p.weapon === 3 ? '35 회복' : '탭') : (p.isAI ? 'CPU' : '대기');
+  fuelBar.style.width = Math.round(p.fuel) + '%';
+  if(!ctrl) clearHolds();
+  syncHoldClasses();
+}
+
+/* ── aiming & preview ─────────────────────────────────── */
+function muzzlePoint(p, angleDeg){
+  var a = angleDeg * DEG;
+  var ty = turretY(p.tank);
+  var len = p.tank.barrelLen * TS + 3;
+  return { x: p.x + Math.cos(a)*len, y: p.y - ty - Math.sin(a)*len };
+}
+function rayCast(owner, origin, angleDeg, maxDist){
+  var a = angleDeg * DEG, dx = Math.cos(a), dy = -Math.sin(a);
+  var x = origin.x, y = origin.y, dist = 0, step = 3;
+  while(dist < maxDist){
+    x += dx*step; y += dy*step; dist += step;
+    if(x < -16 || x > W+16 || y > H+16) return { x:x, y:y, dist:dist, hit:'out', tank:null };
+    if(y < -16) return { x:x, y:y, dist:dist, hit:'out', tank:null };
+    if(x >= 0 && x <= W && y >= terrainAt(x)) return { x:x, y:Math.min(y, terrainAt(x)), dist:dist, hit:'terrain', tank:null };
+    if(y >= 0){
+      for(var i=0;i<game.players.length;i++){
+        var t = game.players[i];
+        if(!t.alive || t.id === owner.id) continue;
+        var rr = tankHitR(t);
+        if(Math.hypot(x - t.x, y - tankCenterY(t)) < rr) return { x:x, y:y, dist:dist, hit:'tank', tank:t };
+      }
+    }
+  }
+  return { x:x, y:y, dist:dist, hit:'out', tank:null };
+}
+function computePreview(){
+  game.preview = []; game.previewHit = null;
+  if(game.phase !== 'aim' || game.over) return;
+  var p = game.players[game.current];
+  if(!p || !p.alive || p.isAI) return;
+  if(p.weapon === 3) return;
+  var w = p.tank.weapons[p.weapon];
+  var m = muzzlePoint(p, p.angle);
+  if(w.fx === 'laser'){
+    var ray = rayCast(p, m, p.angle, 520);
+    var a0 = p.angle * DEG;
+    var pts = Math.max(1, Math.floor(ray.dist / 13));
+    for(var i=1;i<=pts;i++){
+      var d = i*13;
+      game.preview.push({ x:m.x + Math.cos(a0)*d, y:m.y - Math.sin(a0)*d });
+    }
+    game.previewHit = { x:ray.x, y:ray.y };
+    return;
+  }
+  var a = p.angle * DEG;
+  var v0 = (95 + p.power * 2.1) * w.spd;
+  var x = m.x, y = m.y, vx = Math.cos(a)*v0, vy = -Math.sin(a)*v0;
+  var g = 170 * game.map.gravMul * w.grav;
+  var wa = game.wind * 2.0 * game.map.windMul * w.wind;
+  var dt = 0.035;
+  for(var k=0;k<24;k++){
+    vy += g*dt; vx += wa*dt; x += vx*dt; y += vy*dt;
+    if(k % 2 === 0) game.preview.push({ x:x, y:y });
+    if(game.preview.length >= 13) break;
+    if(x < 0 || x > W || y > H){ break; }
+    if(y >= terrainAt(x)){ game.previewHit = { x:x, y:terrainAt(x) }; break; }
+  }
+}
+
+/* ── weapons & effects ────────────────────────────────── */
+function addBlast(x,y,r,color,fx){
+  game.blasts.push({ x:x, y:y, r:r, t:0, dur:0.36, color:color, fx:fx || 'normal' });
+  if(game.blasts.length > 30) game.blasts.shift();
+}
+function spawnBurst(x,y,colors,count,power){
+  power = power || 1;
+  var map = game.map;
+  for(var i=0;i<count;i++){
+    var a = Math.random()*TAU;
+    var sp = rand(30, 175) * power;
+    var life = rand(0.35, 0.95);
+    game.particles.push({
+      x:x + rand(-5,5), y:y + rand(-6,6),
+      vx:Math.cos(a)*sp, vy:Math.sin(a)*sp - 36*power,
+      life:life, max:life, grav:rand(170, 360),
+      size:2 + (Math.random() < 0.35 ? 2 : 0),
+      color:colors[(Math.random()*colors.length)|0]
+    });
+  }
+  if(game.particles.length > 320) game.particles.splice(0, game.particles.length - 320);
+}
+function floatText(x,y,text,color,size){
+  game.floaters.push({ x:x, y:y, text:text, color:color, size:size || 13, life:1.05, max:1.05 });
+}
+function applyDamage(t, dmg, px0, py0){
+  if(!t.alive || dmg <= 0) return;
+  if(t.shield > 0){
+    var ab = Math.min(t.shield, dmg);
+    t.shield -= ab; dmg -= ab;
+    floatText(t.x, t.y - 66, 'SHLD -' + ab, '#7ff3ff', 11);
+    spawnBurst(t.x, t.y - 22, ['#7ff3ff','#ffffff','#a6f7ff'], 8, 0.5);
+    sfx('shield');
+    if(t.shield <= 0) t.shield = 0;
+  }
+  if(dmg > 0){
+    t.hp = Math.max(0, t.hp - dmg);
+    t.flash = 0.34;
+    floatText(t.x + rand(-8,8), t.y - 66, '-' + dmg, '#ff6a5e', 15);
+    spawnBurst(t.x, t.y - 22, ['#ff5e58','#ffd166','#ffffff'], 10, 0.65);
+    if(t.hp <= 0){
+      t.alive = false;
+      spawnBurst(t.x, t.y - 20, [t.tank.color, t.tank.light, '#ffb13b', '#5b5f7c'], 42, 1.35);
+      addBlast(t.x, t.y - 18, 38, t.tank.color, 'death');
+      game.shake = Math.min(12, game.shake + 7);
+      sfx('death');
+    } else {
+      sfx('hit');
+    }
+  }
+  updateHud();
+}
+function explode(x,y,w,ownerId,scale){
+  scale = scale || 1;
+  var r = w.radius * scale;
+  x = clamp(x, 4, W-4); y = clamp(y, 4, H+4);
+  var groundY0 = terrainAt(x);
+  carveCrater(x,y,r);
+  /* airburst right over the ground still tears the ground open beneath it */
+  if(groundY0 > y && groundY0 - y < r + 20) carveCrater(x, groundY0 + r*0.1, r*0.86);
+  addBlast(x,y,r,w.color,w.fx);
+  var cols = [w.color, '#ffffff', '#ffd166', '#ff7a3d', game.map.dirt, game.map.top];
+  spawnBurst(x, y, cols, Math.min(70, Math.max(18, Math.floor(r * 1.45))), 0.7 + r/42);
+  game.shake = Math.min(12, game.shake + Math.min(8, 1.5 + r*0.13));
+  sfx('explosion', Math.max(0.7, r/24));
+  for(var i=0;i<game.players.length;i++){
+    var t = game.players[i];
+    if(!t.alive) continue;
+    var d = Math.hypot(t.x - x, (t.y - 15*TS) - y);
+    if(d < r + 14){
+      var fac = clamp(1 - (d / (r + 14)) * 0.55, 0.42, 1);
+      var dmg = Math.max(1, Math.round(w.dmg * scale * fac));
+      applyDamage(t, dmg, x, y);
+    }
+  }
+  updateHud();
+}
+function impactProjectile(p, x, y){
+  game.lastTrail[p.owner] = p.trail.slice();
+  var w = p.weapon;
+  if(p.fx === 'barrage'){
+    explode(x,y,w,p.owner,0.8);
+    var offs = [[-28,-6,0.09],[26,-11,0.17],[5,15,0.25],[-12,9,0.33]];
+    for(var i=0;i<offs.length;i++){
+      game.delayed.push({
+        t:offs[i][2], x:clamp(x+offs[i][0],8,W-8), y:clamp(y+offs[i][1],4,H+14),
+        w:{ dmg:9, radius:16, color:w.color, fx:'normal' }, owner:p.owner, scale:1
+      });
+    }
+    game.shake = Math.min(12, game.shake + 4);
+  } else {
+    explode(x,y,w,p.owner,1);
+  }
+}
+function spawnProjectile(owner, w, opts){
+  opts = opts || {};
+  var ang = (opts.angle != null ? opts.angle : owner.angle);
+  var pw = (opts.power != null ? opts.power : owner.power);
+  var m = muzzlePoint(owner, ang);
+  var a = ang * DEG;
+  var v0 = (95 + pw * 2.1) * (opts.spdMul != null ? opts.spdMul : w.spd);
+  var p = {
+    owner:owner.id, weapon:w, x:m.x, y:m.y,
+    vx:Math.cos(a)*v0, vy:-Math.sin(a)*v0,
+    g:170 * game.map.gravMul * w.grav,
+    windAcc:game.wind * 2.0 * game.map.windMul * w.wind,
+    fx:w.fx, color:w.color,
+    bounces:(w.fx === 'bounce' ? 1 : 0),
+    pierce:(w.fx === 'pierce' ? 34 : 0),
+    apex:false, split:false, t:0,
+    trail:[{x:m.x, y:m.y}], trailT:0,
+    size:(w.fx === 'mega' ? 5 : (w.fx === 'cluster' || w.fx === 'quake' ? 4 : 3)),
+    alive:true
+  };
+  game.projectiles.push(p);
+  return p;
+}
+function splitCluster(p){
+  p.alive = false;
+  game.lastTrail[p.owner] = p.trail.slice();
+  var baseW = p.weapon;
+  var bombW = { dmg:13, radius:19, spd:1.0, grav:1.12, wind:1.05, color:baseW.color, fx:'clusterBomb', name:baseW.name };
+  for(var k=-1;k<=1;k++){
+    var np = {
+      owner:p.owner, weapon:bombW, x:p.x, y:p.y,
+      vx:p.vx*0.72 + k*54, vy:Math.max(26, p.vy) + (k === 0 ? 8 : 0),
+      g:p.g, windAcc:p.windAcc, fx:'clusterBomb', color:p.color,
+      bounces:0, pierce:0, apex:true, split:true, t:0,
+      trail:[{x:p.x, y:p.y}], trailT:0, size:3, alive:true
+    };
+    game.projectiles.push(np);
+  }
+  spawnBurst(p.x, p.y, [baseW.color,'#ffffff','#ffd166'], 12, 0.55);
+  sfx('split');
+}
+function checkTankHit(p, nx, ny){
+  for(var i=0;i<game.players.length;i++){
+    var t = game.players[i];
+    if(!t.alive || t.id === p.owner) continue;
+    var rr = tankHitR(t);
+    if(Math.hypot(nx - t.x, ny - tankCenterY(t)) < rr) return t;
+  }
+  return null;
+}
+function stepProjectile(p, dt){
+  var sub = 4, sdt = dt / sub;
+  for(var s=0; s<sub && p.alive; s++){
+    p.t += sdt;
+    if(p.fx === 'cluster' && !p.split && p.t > 0.18 && p.vy > 12){ splitCluster(p); return; }
+    if((p.fx === 'quake' || p.fx === 'mega' || p.fx === 'heavy') && !p.apex && p.vy > 0) p.apex = true;
+    if(p.fx === 'quake' && p.apex){
+      p.vy += 300 * sdt;
+      p.vx *= Math.max(0, 1 - 0.9 * sdt);
+    } else if(p.fx === 'mega' && p.apex){
+      p.vy += 80 * sdt;
+    }
+    p.vy += p.g * sdt;
+    p.vx += p.windAcc * sdt;
+
+    var nx = p.x + p.vx * sdt, ny = p.y + p.vy * sdt;
+    if(nx < -40 || nx > W + 40 || ny > H + 70){
+      p.alive = false;
+      game.lastTrail[p.owner] = p.trail.slice();
+      return;
+    }
+    if(nx >= 0 && nx <= W){
+      var th = terrainAt(nx);
+      if(ny >= th){
+        if(p.bounces > 0){
+          p.bounces--;
+          ny = th - 5;
+          p.vy = -Math.abs(p.vy) * 0.62;
+          p.vx *= 0.85;
+          if(Math.abs(p.vx) < 24) p.vx += (p.vx >= 0 ? 1 : -1) * 36;
+          sfx('bounce');
+          spawnBurst(nx, ny, ['#ff8cf5','#ffffff', p.color], 8, 0.45);
+          p.x = nx; p.y = ny;
+          continue;
+        }
+        if(p.pierce > 0){
+          p.pierce -= Math.hypot(nx - p.x, ny - p.y);
+          carveCrater(nx, ny, 8);
+          spawnBurst(nx, ny, [p.color, game.map.dirt], 3, 0.3);
+          p.x = nx; p.y = ny;
+          if(p.pierce <= 0){ impactProjectile(p, nx, ny); p.alive = false; break; }
+          continue;
+        }
+        impactProjectile(p, nx, Math.min(ny, th));
+        p.alive = false;
+        break;
+      }
+    }
+    var hitT = checkTankHit(p, nx, ny);
+    if(hitT){
+      impactProjectile(p, nx, ny);
+      p.alive = false;
+      break;
+    }
+    p.x = nx; p.y = ny;
+  }
+  if(p.alive){
+    p.trailT += dt;
+    if(p.trailT >= 0.032){
+      p.trailT = 0;
+      p.trail.push({ x:p.x, y:p.y });
+      if(p.trail.length > 160) p.trail.shift();
+    }
+  }
+}
+function updateProjectiles(dt){
+  if(!game.projectiles.length) return;
+  var list = game.projectiles.slice();
+  for(var i=0;i<list.length;i++){ if(list[i].alive) stepProjectile(list[i], dt); }
+  game.projectiles = game.projectiles.filter(function(p){ return p.alive; });
+}
+function updateDelayed(dt){
+  if(!game.delayed.length) return;
+  for(var i=0;i<game.delayed.length;i++) game.delayed[i].t -= dt;
+  var fire = [];
+  var keep = [];
+  for(var j=0;j<game.delayed.length;j++){
+    if(game.delayed[j].t <= 0) fire.push(game.delayed[j]); else keep.push(game.delayed[j]);
+  }
+  game.delayed = keep;
+  for(var k=0;k<fire.length;k++){ var d = fire[k]; explode(d.x, d.y, d.w, d.owner, d.scale || 1); }
+}
+function updateFx(dt){
+  var i;
+  for(i=game.particles.length-1; i>=0; i--){
+    var p = game.particles[i];
+    p.life -= dt;
+    if(p.life <= 0){ game.particles.splice(i,1); continue; }
+    p.vy += p.grav * dt;
+    p.vx *= (1 - 0.55*dt);
+    p.x += p.vx * dt; p.y += p.vy * dt;
+  }
+  for(i=game.floaters.length-1; i>=0; i--){
+    var f = game.floaters[i];
+    f.life -= dt; f.y -= 24*dt;
+    if(f.life <= 0) game.floaters.splice(i,1);
+  }
+  for(i=game.blasts.length-1; i>=0; i--){
+    game.blasts[i].t += dt;
+    if(game.blasts[i].t >= game.blasts[i].dur) game.blasts.splice(i,1);
+  }
+  if(game.beam){ game.beam.life -= dt; if(game.beam.life <= 0) game.beam = null; }
+  if(game.shake > 0) game.shake = Math.max(0, game.shake - dt * (16 + game.shake * 4));
+  for(i=0;i<game.players.length;i++){ if(game.players[i].flash > 0) game.players[i].flash = Math.max(0, game.players[i].flash - dt); }
+}
+
+/* ── firing ───────────────────────────────────────────── */
+function doFire(p){
+  doFireCore(p);
+  /* paint the first frame synchronously so the shot shows even before the next rAF */
+  renderBattleNow();
+}
+function doFireCore(p){
+  if(game.over || !p || !p.alive) return;
+  if(game.phase === 'flying' || game.phase === 'settle' || game.phase === 'over') return;
+  clearHolds();
+  game.preview = []; game.previewHit = null;
+
+  if(p.weapon === 3){
+    if(p.repairUsed || p.hp >= p.maxHp){ p.weapon = 0; updateDeck(); return; }
+    var heal = Math.min(35, p.maxHp - p.hp);
+    p.hp += heal;
+    p.repairUsed = true;
+    p.weapon = 0;
+    floatText(p.x, p.y - 68, '+' + heal, '#7ce35b', 15);
+    spawnBurst(p.x, p.y - 24, ['#7ce35b','#d9ffb8','#ffffff'], 18, 0.55);
+    sfx('heal');
+    game.phase = 'flying'; game.settle = 0.95; game.endDelayBase = null;
+    updateHud(); updateDeck();
+    return;
+  }
+
+  var w = p.tank.weapons[p.weapon];
+  if(w.fx === 'shield'){
+    p.shield = 32;
+    p.shieldSetTurn = game.turnCount;
+    floatText(p.x, p.y - 68, 'SHIELD 32', '#7ff3ff', 12);
+    sfx('shield');
+  }
+
+  if(w.fx === 'laser'){
+    var m = muzzlePoint(p, p.angle);
+    var ray = rayCast(p, m, p.angle, 560);
+    var a = p.angle * DEG;
+    for(var d=0; d<=ray.dist; d+=6){
+      var lx = m.x + Math.cos(a)*d, ly = m.y - Math.sin(a)*d;
+      if(ly >= 0 && ly <= H && lx >= 0 && lx <= W) carveCrater(lx, ly, 7);
+    }
+    var tr = [];
+    for(var dd=0; dd<=ray.dist; dd+=14) tr.push({ x:m.x + Math.cos(a)*dd, y:m.y - Math.sin(a)*dd });
+    game.lastTrail[p.id] = tr;
+    game.beam = { x1:m.x, y1:m.y, x2:ray.x, y2:ray.y, life:0.38, max:0.38, color:w.color };
+    game.shake = Math.max(game.shake, 3.5);
+    sfx('laser');
+    if(ray.hit === 'tank'){
+      applyDamage(ray.tank, w.dmg, ray.x, ray.y);
+      spawnBurst(ray.x, ray.y, [w.color,'#ffffff','#ffb13b'], 26, 0.9);
+      addBlast(ray.x, ray.y, 22, w.color, 'laser');
+    } else if(ray.hit === 'terrain'){
+      carveCrater(ray.x, ray.y, 15);
+      spawnBurst(ray.x, ray.y, [w.color,'#ffffff', game.map.dirt], 18, 0.75);
+      addBlast(ray.x, ray.y, 18, w.color, 'laser');
+    }
+    game.phase = 'flying'; game.settle = 1.0; game.endDelayBase = null;
+    updateHud(); updateDeck();
+    return;
+  }
+
+  if(w.fx === 'twin'){
+    spawnProjectile(p, w, { angle:p.angle - 2.2 });
+    spawnProjectile(p, w, { angle:p.angle + 2.2 });
+    sfx('shoot');
+    game.shake = Math.max(game.shake, 1.5);
+  } else {
+    spawnProjectile(p, w);
+    if(w.fx === 'mortar' || w.fx === 'quake' || w.fx === 'mega' || w.fx === 'heavy') sfx('mortar');
+    else sfx('shoot');
+    game.shake = Math.max(game.shake, w.fx === 'mega' ? 4.5 : 1.8);
+  }
+  var mz = muzzlePoint(p, p.angle);
+  spawnBurst(mz.x, mz.y, ['#fff3b0', w.color, '#ffd166', '#ffffff'], 12, 0.55);
+  game.phase = 'flying'; game.settle = 1.0; game.endDelayBase = 0.55;
+  updateHud(); updateDeck();
+}
+
+/* ── turns & AI ───────────────────────────────────────── */
+function randomizeWind(first){
+  if(first && game.turnCount === 1){
+    game.wind = Math.round((Math.random()*5 - 2.5) * 10) / 10;
+    return;
+  }
+  var nw = game.wind + (Math.random()*7 - 3.5);
+  if(Math.random() < 0.14) nw += (Math.random() < 0.5 ? -1 : 1) * (3 + Math.random()*3);
+  game.wind = clamp(Math.round(nw*10)/10, -9.5, 9.5);
+}
+function beginTurn(first){
+  if(game.over) return;
+  clearTimers();
+  game.turnCount++;
+  var p = game.players[game.current];
+  if(p.shield > 0 && p.shieldSetTurn < game.turnCount) p.shield = 0;
+  p.fuel = 100;
+  if(p.weapon === 3) p.weapon = 0;
+  clearHolds();
+  game.projectiles = []; game.delayed = [];
+  game.settle = null; game.endDelayBase = null;
+  game.preview = []; game.previewHit = null;
+  randomizeWind(!!first);
+  if(Math.abs(game.wind) > 0.6) sfx('wind', Math.min(1, Math.abs(game.wind) / 7));
+  game.turnTime = 30; game.lastSec = 99;
+  game.phase = 'aim';
+  updateHud(); updateDeck(); computePreview(); updateTimerUI();
+  showTurnBanner(p.isAI ? 'CPU 턴' : ('P' + (p.id+1) + ' 턴'));
+  if(p.isAI){
+    startAITurn();
+  } else if(first){
+    showToast('슬라이더로 각도·파워를 맞추고 발사!', 2300);
+  }
+}
+function finishTurn(){
+  if(game.over) return;
+  game.settle = null;
+  var alive = [];
+  for(var i=0;i<game.players.length;i++) if(game.players[i].alive) alive.push(game.players[i]);
+  if(alive.length <= 1){
+    endRound(alive.length === 1 ? alive[0].id : -1);
+    return;
+  }
+  clearHolds();
+  game.current = 1 - game.current;
+  beginTurn(false);
+}
+function pickAIWeapon(ai,target){
+  var r = Math.random(), wi = 0;
+  if(game.diff === 'normal') wi = r < 0.6 ? 0 : (r < 0.82 ? 1 : 2);
+  else if(game.diff === 'hard') wi = r < 0.32 ? 0 : (r < 0.6 ? 1 : 2);
+  else wi = r < 0.8 ? 0 : 1;
+  var w = ai.tank.weapons[wi];
+  if(w.fx === 'bounce') wi = (wi === 1 ? 2 : 0);
+  if(ai.tank.id === 'sniper' && ai.tank.weapons[wi].fx === 'laser' && game.diff === 'easy') wi = 0;
+  return wi;
+}
+function chooseAIShot(ai,target){
+  var wi = pickAIWeapon(ai, target);
+  var diff = game.diff;
+  var errA = diff === 'easy' ? 5.5 : (diff === 'normal' ? 2.4 : 0.9);
+  var errP = diff === 'easy' ? 8.0 : (diff === 'normal' ? 3.2 : 1.1);
+  var w = ai.tank.weapons[wi];
+  if(w.fx === 'laser'){
+    var ang0 = Math.atan2((ai.y - turretY(ai.tank)) - tankCenterY(target), target.x - ai.x) / DEG;
+    var mp = muzzlePoint(ai, ang0);
+    var ray = rayCast(ai, mp, ang0, 560);
+    if(ray.hit === 'tank' && ray.tank === target){
+      return { weapon:wi, angle:clamp(ang0 + rand(-errA,errA), ANG_MIN, ANG_MAX), power:50 };
+    }
+    wi = 0; w = ai.tank.weapons[0];
+  }
+  var best = searchShot(ai, target, w);
+  if(!best) best = { angle: target.x >= ai.x ? 45 : 135, power: 60 };
+  return {
+    weapon: wi,
+    angle: clamp(best.angle + rand(-errA,errA), ANG_MIN, ANG_MAX),
+    power: clamp(best.power + rand(-errP,errP), 10, 100)
+  };
+}
+function simulateShot(ai, target, w, angle, power){
+  var a = angle * DEG;
+  var m = muzzlePoint(ai, angle);
+  var x = m.x, y = m.y;
+  var v0 = (95 + power*2.1) * w.spd;
+  var vx = Math.cos(a)*v0, vy = -Math.sin(a)*v0;
+  var g = 170 * game.map.gravMul * w.grav;
+  var wa = game.wind * 2.0 * game.map.windMul * w.wind;
+  var dt = 0.025;
+  var tcx = target.x, tcy = tankCenterY(target);
+  var tr = tankHitR(target);
+  for(var i=0;i<280;i++){
+    vy += g*dt; vx += wa*dt; x += vx*dt; y += vy*dt;
+    if(x < -20 || x > W+20 || y > H+40) return Math.abs(x - target.x) + 180;
+    if(Math.hypot(x - tcx, y - tcy) < tr) return -50;
+    if(x >= 0 && x <= W && y >= terrainAt(x)){
+      return Math.abs(x - tcx) + Math.max(0, Math.abs(y - (target.y - 10))) * 0.14;
+    }
+  }
+  return 999;
+}
+function searchShot(ai, target, w){
+  var right = target.x >= ai.x;
+  var minA = (w.fx === 'mortar' || w.fx === 'quake' || w.fx === 'cluster') ? 34 : 6;
+  var maxA = (w.fx === 'mortar' || w.fx === 'quake' || w.fx === 'cluster') ? 86 : 86;
+  var best = null;
+  for(var d=minA; d<=maxA; d+=2){
+    var angle = right ? d : (180 - d);
+    for(var pw=12; pw<=100; pw+=2.5){
+      var cost = simulateShot(ai, target, w, angle, pw);
+      if(!best || cost < best.cost) best = { angle:angle, power:pw, cost:cost };
+    }
+  }
+  return best;
+}
+function startAITurn(){
+  var ai = game.players[1], target = game.players[0];
+  game.phase = 'aiThink';
+  updateDeck();
+  showToast('CPU 조준 중...', 900);
+  later(function(){
+    if(game.over || game.phase !== 'aiThink') return;
+    if(ai.hp < ai.maxHp * 0.36 && !ai.repairUsed && Math.random() < 0.5){
+      ai.weapon = 3; updateDeck();
+      later(function(){
+        if(game.over || game.phase !== 'aiThink') return;
+        doFire(ai);
+      }, 450);
+      return;
+    }
+    var shot = chooseAIShot(ai, target);
+    ai.weapon = shot.weapon; ai.angle = shot.angle; ai.power = shot.power;
+    updateDeck();
+    var wait = game.diff === 'easy' ? 720 : (game.diff === 'normal' ? 560 : 420);
+    later(function(){
+      if(game.over || game.phase !== 'aiThink') return;
+      doFire(ai);
+    }, wait);
+  }, 620);
+}
+
+/* ── round end ────────────────────────────────────────── */
+function endRound(winner){
+  if(game.over) return;
+  game.over = true; game.winner = winner;
+  game.phase = 'over'; game.settle = null;
+  clearTimers(); clearHolds();
+  var modal = resultModal, titleEl = $('resTitle'), kicker = $('resKicker'), scoreEl = $('resScore'), lines = $('resLines');
+  titleEl.className = 'modal-title';
+  var won = false, diffName = game.diff === 'easy' ? '쉬움' : (game.diff === 'hard' ? '어려움' : '보통');
+  var p0 = game.players[0], p1 = game.players[1];
+  var newBest = false;
+  if(game.mode === 'ai'){
+    if(winner === 0){
+      won = true;
+      var bonus = game.diff === 'hard' ? 300 : (game.diff === 'normal' ? 150 : 0);
+      var score = 500 + bonus + Math.round(p0.hp * 4) + Math.round((p0.hp / p0.maxHp) * 120);
+      save.wins += 1; save.streak += 1;
+      if(save.streak > save.bestStreak){ save.bestStreak = save.streak; writeKey(SKEY.bestStreak, save.bestStreak); }
+      writeKey(SKEY.wins, save.wins); writeKey(SKEY.streak, save.streak);
+      if(score > save.best){ save.best = score; newBest = true; writeKey(SKEY.best, save.best); }
+      kicker.textContent = 'MISSION CLEAR';
+      titleEl.textContent = '승리!';
+      scoreEl.textContent = '+' + score.toLocaleString('ko-KR');
+      lines.innerHTML = (newBest ? '<b>NEW RECORD!</b><br>' : '') + '남은 HP ' + Math.ceil(p0.hp) + ' · ' + diffName + ' 난이도<br>최고 ' + save.best.toLocaleString('ko-KR') + ' · 연승 ' + save.streak;
+      sfx('win');
+    } else if(winner === 1){
+      save.losses += 1; save.streak = 0;
+      writeKey(SKEY.losses, save.losses); writeKey(SKEY.streak, save.streak);
+      kicker.textContent = 'MISSION FAILED';
+      titleEl.textContent = '패배...'; titleEl.className = 'modal-title lose';
+      scoreEl.textContent = '';
+      lines.innerHTML = '전적 ' + save.wins + '승 ' + save.losses + '패 · 연승 0<br>각도와 파워를 바꿔 다시 도전!';
+      sfx('lose');
+    } else {
+      save.streak = 0; writeKey(SKEY.streak, save.streak);
+      kicker.textContent = 'ROUND OVER';
+      titleEl.textContent = '무승부'; titleEl.className = 'modal-title draw';
+      scoreEl.textContent = '';
+      lines.innerHTML = '둘 다 추락!<br>전적 ' + save.wins + '승 ' + save.losses + '패';
+      sfx('lose');
+    }
+  } else {
+    kicker.textContent = 'ROUND OVER';
+    if(winner === 0){ titleEl.textContent = 'P1 승리!'; sfx('win'); }
+    else if(winner === 1){ titleEl.textContent = 'P2 승리!'; sfx('win'); }
+    else { titleEl.textContent = '무승부'; titleEl.className = 'modal-title draw'; sfx('lose'); }
+    scoreEl.textContent = game.turnCount + ' TURN';
+    lines.innerHTML = p0.tank.name + ' vs ' + p1.tank.name + '<br>' + (winner === 0 ? 'P1' : (winner === 1 ? 'P2' : '양쪽')) + '의 승부!';
+  }
+  modal.hidden = false;
+  updateHud(); updateDeck();
+  renderBattleNow();
+}
+function showTitle(){
+  game.battleId++;
+  clearTimers(); clearHolds();
+  if(toastTimer){ clearTimeout(toastTimer); toastTimer = null; }
+  hintEl.classList.remove('show');
+  turnBanner.classList.remove('show');
+  game.screen = 'title'; game.phase = 'idle'; game.over = false;
+  titleScreen.hidden = false; battleScreen.hidden = true; resultModal.hidden = true;
+  titleScreen.scrollTop = 0;
+  $('roundTag').textContent = '';
+  exitBtn.hidden = true;
+  game.exitArmed = false; resetExitBtn();
+  renderTitleSelection();
+  paintTankCards();
+  updateSoundBtn();
+}
+function resetExitBtn(){
+  exitBtn.textContent = '나가기';
+  exitBtn.classList.remove('arm');
+}
+var exitTimer = null;
+function handleExit(){
+  if(game.screen !== 'battle') return;
+  if(!game.exitArmed){
+    game.exitArmed = true;
+    exitBtn.textContent = '확인?';
+    exitBtn.classList.add('arm');
+    if(exitTimer) clearTimeout(exitTimer);
+    var showTime = 4000;
+    exitTimer = setTimeout(function(){ game.exitArmed = false; resetExitBtn(); }, showTime);
+    sfx('click');
+    return;
+  }
+  if(exitTimer) clearTimeout(exitTimer);
+  game.exitArmed = false;
+  showTitle();
+}
+
+/* ── battle update ────────────────────────────────────── */
+function movePlayer(p, dir, dt){
+  if(!p || p.isAI || !p.alive || p.fuel <= 0) return;
+  var sp = p.tank.moveSpd;
+  var nx = clamp(p.x + dir * sp * dt, 14, W - 14);
+  var moved = Math.abs(nx - p.x);
+  if(moved > 0.01){
+    p.x = nx;
+    var ny = terrainAt(p.x);
+    if(ny < p.y) p.y = ny;
+    p.fuel = Math.max(0, p.fuel - moved * (100/130));
+    p.treadPhase += dir * moved;
+    fuelBar.style.width = Math.round(p.fuel) + '%';
+    var now = nowMs();
+    if(now - moveSfxAt > 130){ moveSfxAt = now; sfx('move'); }
+    if(p.fuel <= 0){ clearHolds(); syncHoldClasses(); }
+  }
+}
+function updateBattle(dt){
+  updateFx(dt);
+  if(game.over) return;
+  var p = game.players[game.current];
+
+  /* movement during aim */
+  if(game.phase === 'aim' && p && !p.isAI && p.alive){
+    var dir = movingDir();
+    if(dir !== 0) movePlayer(p, dir, dt);
+  }
+
+  /* falling & surface follow */
+  for(var i=0;i<game.players.length;i++){
+    var t = game.players[i];
+    if(!t.alive) continue;
+    var th = terrainAt(t.x);
+    if(t.y < th - 0.3){
+      t.vy += 980 * dt;
+      t.y += t.vy * dt;
+      if(t.y >= th){
+        t.y = th;
+        if(t.vy > 140){ spawnBurst(t.x, t.y, [game.map.dirt, game.map.top], 7, 0.35); sfx('thud'); }
+        t.vy = 0;
+      }
+    } else if(t.y > th + 0.3 && t.vy === 0){
+      t.y = th;
+    }
+    if(t.y > H + 4){
+      t.alive = false; t.hp = 0;
+      floatText(clamp(t.x, 30, W-30), H - 30, '추락!', '#ffd166', 15);
+      sfx('fall');
+      updateHud();
+      if(game.phase === 'aim' && game.current === t.id){
+        game.phase = 'settle'; game.settle = 0.6; updateDeck();
+      }
+    }
+  }
+
+  /* turn timer */
+  if(game.phase === 'aim' && game.timerOn && p && !p.isAI && p.alive && !game.over){
+    game.turnTime -= dt;
+    var sec = Math.max(0, Math.ceil(game.turnTime));
+    if(sec !== game.lastSec){
+      game.lastSec = sec;
+      updateTimerUI();
+      if(sec <= 5 && sec > 0) sfx('tick');
+    }
+    if(game.turnTime <= 0){
+      game.turnTime = 0; updateTimerUI();
+      showToast('시간 초과! 자동 발사', 900);
+      doFire(p);
+    }
+  }
+
+  /* flying projectiles */
+  if(game.phase === 'flying'){
+    updateProjectiles(dt);
+    updateDelayed(dt);
+    if(game.projectiles.length === 0 && game.delayed.length === 0){
+      if(game.settle == null) game.settle = (game.endDelayBase != null ? game.endDelayBase : 0.55);
+      else game.settle -= dt;
+      if(game.settle != null && game.settle <= 0){
+        if(game.over) return;
+        finishTurn();
+        return;
+      }
+    }
+  } else if(game.phase === 'settle' && game.settle != null){
+    game.settle -= dt;
+    if(game.settle <= 0){
+      // any death from self-inflicted fall
+      var aliveN = 0, lastAlive = -1;
+      for(var a=0;a<game.players.length;a++) if(game.players[a].alive){ aliveN++; lastAlive = game.players[a].id; }
+      if(aliveN <= 1) endRound(aliveN === 1 ? lastAlive : -1);
+      else { game.phase = 'aim'; game.current = 1 - game.current; beginTurn(false); }
+    }
+  } else if(game.phase === 'aiThink'){
+    if(p && !p.alive){
+      // safety: AI died unexpectedly
+      var alive2 = -1;
+      for(var b=0;b<game.players.length;b++) if(game.players[b].alive) alive2 = game.players[b].id;
+      endRound(alive2);
+    }
+  }
+  syncHoldClasses();
+}
+
+/* ── battle render ────────────────────────────────────── */
+function resizeBattleView(){
+  var cv = $('game'); if(!cv) return false;
+  var r = cv.getBoundingClientRect();
+  var cw = Math.round(r.width), ch = Math.round(r.height);
+  if(cw < 2 || ch < 2) return false;
+  var dpr = 1; try { dpr = Math.min(2, window.devicePixelRatio || 1); } catch(e){ dpr = 1; }
+  /* uniform scale: the whole 480x520 play world stays visible, unstretched and uncropped */
+  var sc = Math.min(cw / W, ch / H);
+  var vw = cw / sc, vh = ch / sc;        /* logical viewport; the extra axis shows more landscape */
+  var ox = (vw - W) / 2, oy = (vh - H) / 2;
+  var bw = Math.max(1, Math.round(cw * dpr)), bh = Math.max(1, Math.round(ch * dpr));
+  if(cv.width !== bw || cv.height !== bh){ cv.width = bw; cv.height = bh; }
+  BV.cw = cw; BV.ch = ch; BV.dpr = dpr; BV.sc = sc; BV.vw = vw; BV.vh = vh;
+  BV.ox = ox; BV.oy = oy; BV.bw = bw; BV.bh = bh;
+  BV.x0 = -ox; BV.x1 = W + ox; BV.y0 = -oy; BV.y1 = H + oy;
+  var padX = Math.ceil(ox), padY = Math.ceil(oy);
+  if(padX !== terrainPadX || padY !== terrainPadY){
+    terrainPadX = padX; terrainPadY = padY;
+    if(terrainCanvas){ terrainCanvas.width = W + padX * 2; terrainCanvas.height = H + padY; }
+    game.terrainDirty = true;
+  }
+  return true;
+}
+function ensureBattleView(){
+  var cv = $('game'); if(!cv) return;
+  var r = cv.getBoundingClientRect();
+  var cw = Math.round(r.width), ch = Math.round(r.height);
+  if(cw < 2 || ch < 2) return;
+  var dpr = 1; try { dpr = Math.min(2, window.devicePixelRatio || 1); } catch(e){ dpr = 1; }
+  if(cw !== BV.cw || ch !== BV.ch || cv.width !== Math.max(1, Math.round(cw * dpr)) || cv.height !== Math.max(1, Math.round(ch * dpr))){
+    resizeBattleView();
+  }
+}
+function drawLastTrails(c){
+  for(var who=0; who<2; who++){
+    var tr = game.lastTrail[who];
+    if(!tr || tr.length < 2) continue;
+    var col = who === 0 ? 'rgba(95,231,255,.30)' : 'rgba(255,130,100,.28)';
+    for(var i=0;i<tr.length;i+=2){
+      c.fillStyle = col;
+      c.fillRect(Math.round(tr[i].x/2)*2, Math.round(tr[i].y/2)*2, 2, 2);
+    }
+  }
+}
+function drawPreview(c,time){
+  if(!game.preview.length && !game.previewHit) return;
+  var len = game.preview.length;
+  for(var i=0;i<len;i++){
+    var pt = game.preview[i];
+    var a = 0.28 + 0.62 * (1 - i/Math.max(1,len));
+    c.fillStyle = i%4 === 0 ? 'rgba(95,231,255,' + a + ')' : 'rgba(255,238,170,' + a + ')';
+    var s = (i%3 === 0) ? 3 : 2;
+    c.fillRect(Math.round(pt.x), Math.round(pt.y), s, s);
+  }
+  if(game.previewHit){
+    var hx = Math.round(game.previewHit.x), hy = Math.round(game.previewHit.y);
+    var pulse = Math.sin(time*10) > 0 ? 1 : 0;
+    px(c, hx-5, hy-1, 11, 2, '#ffd166');
+    px(c, hx-1, hy-5, 2, 11, '#ffd166');
+    if(pulse) px(c, hx-2, hy-2, 4, 4, '#ffffff');
+  }
+}
+function drawShield(c,t,time){
+  var r = (t.tank.style === 'titan' ? 34 : 29) * TS;
+  var cy = t.y - 19 * TS;
+  var pulse = 0.55 + Math.sin(time*5)*0.18;
+  c.globalAlpha = 0.35;
+  pixelCircle(c, t.x, cy, r, '#48cbea', 4);
+  c.globalAlpha = 1;
+  pixelRing(c, t.x, cy, r, 'rgba(127,243,255,' + pulse + ')', 3, 2);
+  pixelRing(c, t.x, cy, r-6, 'rgba(127,243,255,' + (pulse*0.45) + ')', 2, 2);
+}
+function drawTankHud(c,t,time){
+  var bw = 34, y0 = t.y - 62;
+  px(c, t.x-bw/2-2, y0-2, bw+4, 8, '#040815');
+  px(c, t.x-bw/2-1, y0-1, bw+2, 6, '#24345f');
+  var arr = Math.max(0, Math.round(bw * (t.hp / t.maxHp)));
+  px(c, t.x-bw/2, y0, arr, 4, t.hp/t.maxHp <= 0.3 ? '#ff5a4e' : (t.id === 0 ? '#7ce35b' : '#ffb14a'));
+  if(t.id === game.current && !game.over){
+    var by = y0 - 12 + Math.round(Math.sin(time*6)*2);
+    px(c, t.x-5, by, 10, 3, 'rgba(255,201,74,.9)');
+    px(c, t.x-3, by+3, 6, 3, 'rgba(255,201,74,.9)');
+    px(c, t.x-1, by+6, 2, 2, 'rgba(255,201,74,.9)');
+  }
+}
+function drawProjectile(c,p){
+  var tr = p.trail;
+  if(tr && tr.length > 1){
+    c.fillStyle = hexToRgba(p.color, 0.4);
+    for(var i=Math.max(0,tr.length-34); i<tr.length; i+=2){
+      c.fillRect(Math.round(tr[i].x/2)*2, Math.round(tr[i].y/2)*2, 2, 2);
+    }
+  }
+  var r = p.size;
+  pixelCircle(c, p.x, p.y, r+2, 'rgba(4,8,22,.65)', 2);
+  pixelCircle(c, p.x, p.y, r, p.color, 1);
+  pixelCircle(c, p.x-1, p.y-1, Math.max(1, Math.floor(r/2)), '#ffffff', 1);
+}
+function drawBeam(c){
+  var b = game.beam; if(!b) return;
+  var a = clamp(b.life / b.max, 0, 1);
+  var dx = b.x2 - b.x1, dy = b.y2 - b.y1, len = Math.hypot(dx,dy);
+  if(len < 1) return;
+  var ux = dx/len, uy = dy/len;
+  var t = performance.now() / 1000;
+  c.globalAlpha = a * 0.28;
+  px(c, Math.min(b.x1,b.x2), Math.min(b.y1,b.y2), Math.max(4, Math.abs(dx)), Math.max(4, Math.abs(dy)), b.color);
+  c.globalAlpha = 1;
+  for(var d=0; d<len; d+=6){
+    var flick = hash2(Math.floor(d/6), Math.floor(t*30)) > 0.55;
+    var wid = flick ? 4 : 2;
+    c.fillStyle = flick ? '#ffffff' : b.color;
+    c.fillRect(Math.round((b.x1 + ux*d)/2)*2, Math.round((b.y1 + uy*d)/2)*2, wid, wid);
+  }
+  pixelCircle(c, b.x2, b.y2, 7, b.color, 2);
+  pixelCircle(c, b.x2, b.y2, 3, '#ffffff', 1);
+}
+function renderBattle(){
+  var c = gameCtx;
+  ensureBattleView();
+  var bw = BV.bw, bh = BV.bh;
+  c.setTransform(1,0,0,1,0,0);
+  c.imageSmoothingEnabled = false;
+  c.clearRect(0,0,bw,bh);
+  var m = game.map;
+  c.save();
+  c.setTransform(bw / BV.vw, 0, 0, bh / BV.vh, 0, 0);   /* uniform logical → device scale (pixel-crisp) */
+  if(game.shake > 0.25){
+    c.translate(Math.round(rand(-1,1)*game.shake), Math.round(rand(-1,1)*game.shake));
+  }
+  c.translate(BV.ox, BV.oy);                             /* 480x520 world centred in the full-bleed stage */
+  drawSky(c,m,game.time);
+  drawSkyObjects(c,m,game.time);
+  drawFar(c,m,game.time);
+  if(game.terrainDirty) rebuildTerrain();
+  c.drawImage(terrainCanvas, -Math.max(0,terrainPadX), -Math.max(0,terrainPadY));
+  drawLastTrails(c);
+  if(game.phase === 'aim') drawPreview(c, game.time);
+
+  for(var i=0;i<game.players.length;i++){
+    var p = game.players[i];
+    if(!p.alive) continue;
+    if(p.shield > 0) drawShield(c,p,game.time);
+    drawTank(c, p.tank, p.x, p.y, p.angle, { tread:p.treadPhase, flash:p.flash });
+    drawTankHud(c, p, game.time);
+  }
+  for(var j=0;j<game.projectiles.length;j++) drawProjectile(c, game.projectiles[j]);
+  if(game.beam) drawBeam(c);
+
+  /* explosion bursts */
+  for(var b=0;b<game.blasts.length;b++){
+    var bl = game.blasts[b];
+    var pr = clamp(bl.t / bl.dur, 0, 1);
+    var rr = bl.r * (0.25 + 0.75 * (1 - Math.pow(1-pr, 2)));
+    var alpha = 1 - pr;
+    c.globalAlpha = alpha * 0.7;
+    pixelCircle(c, bl.x, bl.y, rr, bl.color, 4);
+    c.globalAlpha = alpha * 0.9;
+    pixelCircle(c, bl.x, bl.y, rr*0.56, '#ffd166', 4);
+    pixelCircle(c, bl.x, bl.y, rr*0.28, '#ffffff', 4);
+    c.globalAlpha = 1;
+    pixelRing(c, bl.x, bl.y, rr + 2, hexToRgba('#ffffff', alpha*0.55), 3, 4);
+  }
+
+  /* particles */
+  for(var k=0;k<game.particles.length;k++){
+    var pt = game.particles[k];
+    c.globalAlpha = clamp(pt.life / pt.max * 1.6, 0, 1);
+    c.fillStyle = pt.color;
+    c.fillRect(Math.round(pt.x), Math.round(pt.y), pt.size, pt.size);
+  }
+  c.globalAlpha = 1;
+
+  drawWeather(c,m,game.time);
+
+  /* floating combat text */
+  c.textAlign = 'center'; c.textBaseline = 'middle';
+  for(var f=0;f<game.floaters.length;f++){
+    var ft = game.floaters[f];
+    c.globalAlpha = clamp(ft.life / ft.max * 1.8, 0, 1);
+    c.font = 'bold ' + ft.size + 'px "Galmuri11","Press Start 2P",monospace';
+    c.lineWidth = 3; c.strokeStyle = 'rgba(4,8,20,.92)';
+    c.strokeText(ft.text, Math.round(ft.x), Math.round(ft.y));
+    c.fillStyle = ft.color;
+    c.fillText(ft.text, Math.round(ft.x), Math.round(ft.y));
+  }
+  c.globalAlpha = 1;
+  c.restore();
+}
+
+/* ── synchronous render helpers (never wait for rAF) ──── */
+function nowMs(){ return (window.performance && performance.now) ? performance.now() : Date.now(); }
+function renderShowcaseNow(){
+  if(!showcaseCtx) return;
+  try { drawShowcase(nowMs() / 1000); } catch(err){ logLoopError(err); }
+}
+function renderBattleNow(){
+  if(!gameCtx || game.screen !== 'battle') return;
+  try { renderBattle(); } catch(err){ logLoopError(err); }
+}
+function renderNow(){
+  if(game.screen === 'title') renderShowcaseNow(); else renderBattleNow();
+}
+
+/* ── main loop (rAF with watchdog fallback timer) ─────── */
+var lastTs = 0, loopErrLogged = false;
+var loopPending = false, loopGen = 0;
+var loopUseTimer = (typeof window.requestAnimationFrame !== 'function');
+var lastTickAt = 0, watchdogTimer = null;
+function logLoopError(err){
+  if(!loopErrLogged){ loopErrLogged = true; if(window.console && console.error) console.error(err); }
+}
+function armLoop(){
+  if(loopPending) return;
+  loopPending = true;
+  var gen = loopGen;
+  if(loopUseTimer){
+    setTimeout(function(){
+      if(gen !== loopGen) return;
+      loopPending = false;
+      loop(nowMs());
+    }, 16);
+    return;
+  }
+  try {
+    window.requestAnimationFrame(function(ts){
+      if(gen !== loopGen) return;
+      loopPending = false;
+      loop(ts || nowMs());
+    });
+  } catch(e){
+    loopPending = false;
+    switchLoopToTimer();
+  }
+}
+function switchLoopToTimer(){
+  if(loopUseTimer) return;
+  loopUseTimer = true;
+  loopGen++;
+  loopPending = false;
+  if(watchdogTimer){ clearInterval(watchdogTimer); watchdogTimer = null; }
+  armLoop();
+}
+function startLoopWatchdog(){
+  if(loopUseTimer || watchdogTimer) return;
+  lastTickAt = nowMs();
+  watchdogTimer = setInterval(function(){
+    if(loopUseTimer) return;
+    /* rAF never delivered a frame for 120ms: fall back to setTimeout ticking */
+    if(nowMs() - lastTickAt > 120) switchLoopToTimer();
+  }, 80);
+}
+function loop(ts){
+  lastTickAt = nowMs();
+  ts = ts || lastTickAt;
+  try {
+    if(!lastTs) lastTs = ts;
+    var dt = Math.min(0.05, Math.max(0.001, (ts - lastTs) / 1000));
+    lastTs = ts;
+    game.time += dt;
+    if(game.screen === 'title'){
+      if(showcaseCtx) drawShowcase(ts / 1000);
+    } else {
+      updateBattle(dt);
+      if(gameCtx) renderBattle();
+    }
+  } catch(err){
+    logLoopError(err);
+  }
+  armLoop();
+}
+
+/* ── step button repeat helper ────────────────────────── */
+function bindStepButton(btn, fn){
+  var delayT = null, repT = null, active = false, lastPointer = 0;
+  function stop(){
+    active = false;
+    if(delayT) clearTimeout(delayT);
+    if(repT) clearInterval(repT);
+    delayT = null; repT = null;
+  }
+  btn.addEventListener('pointerdown', function(e){
+    lastPointer = Date.now();
+    e.preventDefault();
+    if(!canControl() || active) return;
+    initAudio();
+    active = true;
+    runStep();
+    delayT = setTimeout(function(){
+      repT = setInterval(function(){
+        if(!canControl()){ stop(); return; }
+        runStep();
+      }, 55);
+    }, 280);
+  });
+  function runStep(){ fn(); renderBattleNow(); }
+  ['pointerup','pointercancel','pointerleave','lostpointercapture'].forEach(function(ev){
+    btn.addEventListener(ev, function(){ lastPointer = Date.now(); stop(); });
+  });
+  /* click fallback: scripted clicks / old WebViews without PointerEvent (guarded against double-run on real touch) */
+  btn.addEventListener('click', function(){
+    if(Date.now() - lastPointer < 500) return;
+    if(!canControl()) return;
+    initAudio();
+    runStep();
+  });
+  btn.addEventListener('contextmenu', function(e){ e.preventDefault(); });
+}
+
+/* ── event bindings ───────────────────────────────────── */
+function bindEvents(){
+  /* title setup */
+  $('modeSeg').addEventListener('click', function(e){
+    var b = e.target.closest('button'); if(!b) return;
+    setup.mode = b.getAttribute('data-mode');
+    if(setup.mode === 'ai') setup.slot = 'p1';
+    initAudio(); sfx('click');
+    renderTitleSelection(); paintTankCards();
+  });
+  $('diffSeg').addEventListener('click', function(e){
+    var b = e.target.closest('button'); if(!b) return;
+    setup.diff = b.getAttribute('data-diff');
+    initAudio(); sfx('click');
+    renderTitleSelection();
+  });
+  $('mapStrip').addEventListener('click', function(e){
+    var b = e.target.closest('.map-btn'); if(!b) return;
+    setup.map = parseInt(b.getAttribute('data-map'),10) || 0;
+    initAudio(); sfx('click');
+    renderTitleSelection();
+  });
+  $('timerToggle').addEventListener('click', function(){
+    setup.timer = !setup.timer;
+    initAudio(); sfx('click');
+    renderTitleSelection();
+  });
+  $('pSlot').addEventListener('click', function(e){
+    var b = e.target.closest('button'); if(!b) return;
+    setup.slot = b.getAttribute('data-slot');
+    initAudio(); sfx('click');
+    renderTitleSelection();
+  });
+  $('tankStrip').addEventListener('click', function(e){
+    var b = e.target.closest('.tank-card'); if(!b) return;
+    var idx = parseInt(b.getAttribute('data-tank'),10) || 0;
+    if(setup.mode === 'pvp' && setup.slot === 'p2') setup.p2 = idx; else setup.p1 = idx;
+    initAudio(); sfx('click');
+    renderTitleSelection(); paintTankCards();
+  });
+  $('btnStart').addEventListener('click', function(){
+    initAudio(); sfx('start');
+    startBattle();
+  });
+  $('brandBtn').addEventListener('click', function(){
+    if(game.screen === 'battle') handleExit();
+  });
+  soundBtn.addEventListener('click', toggleSound);
+  exitBtn.addEventListener('click', handleExit);
+
+  /* weapon chips */
+  weaponRow.addEventListener('click', function(e){
+    var b = e.target.closest('.weapon'); if(!b || b.disabled || !canControl()) return;
+    var p = game.players[game.current];
+    var wi = parseInt(b.getAttribute('data-w'),10);
+    if(wi === 3 && (p.repairUsed || p.hp >= p.maxHp)) return;
+    p.weapon = wi;
+    initAudio();
+    sfx('click');
+    updateDeck(); computePreview(); renderBattleNow();
+    if(wi === 3) showToast('수리 키트 · 체력 35 회복 (1회)', 1300);
+    else if(p.tank.weapons[wi]) showToast(p.tank.weapons[wi].name + ' · ' + p.tank.weapons[wi].desc, 1400);
+  });
+
+  /* sliders */
+  angleRange.addEventListener('input', function(){
+    if(!canControl()){ updateAngleUI(); return; }
+    var p = game.players[game.current];
+    p.angle = clamp(parseFloat(angleRange.value) || 0, ANG_MIN, ANG_MAX);
+    updateAngleUI(); computePreview(); renderBattleNow();
+  });
+  powerRange.addEventListener('input', function(){
+    if(!canControl()){ updatePowerUI(); return; }
+    var p = game.players[game.current];
+    p.power = clamp(parseFloat(powerRange.value) || 10, 10, 100);
+    updatePowerUI(); computePreview(); renderBattleNow();
+  });
+  bindStepButton($('angMinus'), function(){
+    if(!canControl()) return;
+    var p = game.players[game.current];
+    p.angle = clamp(p.angle - 2, ANG_MIN, ANG_MAX);
+    updateAngleUI(); computePreview();
+  });
+  bindStepButton($('angPlus'), function(){
+    if(!canControl()) return;
+    var p = game.players[game.current];
+    p.angle = clamp(p.angle + 2, ANG_MIN, ANG_MAX);
+    updateAngleUI(); computePreview();
+  });
+  bindStepButton($('powMinus'), function(){
+    if(!canControl()) return;
+    var p = game.players[game.current];
+    p.power = clamp(p.power - 2, 10, 100);
+    updatePowerUI(); computePreview();
+  });
+  bindStepButton($('powPlus'), function(){
+    if(!canControl()) return;
+    var p = game.players[game.current];
+    p.power = clamp(p.power + 2, 10, 100);
+    updatePowerUI(); computePreview();
+  });
+
+  /* hold movement buttons */
+  function bindHoldButton(btn, key){
+    var lastPointer = 0, burstT = null;
+    function nudge(){
+      if(canControl()) movePlayer(game.players[game.current], key === 'holdL' ? -1 : 1, 0.04);
+      syncHoldClasses();
+      renderBattleNow();
+    }
+    btn.addEventListener('pointerdown', function(e){
+      lastPointer = Date.now();
+      e.preventDefault();
+      if(!canControl()) return;
+      initAudio();
+      try{ if(btn.setPointerCapture) btn.setPointerCapture(e.pointerId); }catch(_){}
+      game[key] = true;
+      nudge();
+    });
+    ['pointerup','pointercancel','pointerleave','lostpointercapture'].forEach(function(ev){
+      btn.addEventListener(ev, function(){ lastPointer = Date.now(); game[key] = false; syncHoldClasses(); });
+    });
+    /* click fallback: one short nudge for scripted/click-only environments */
+    btn.addEventListener('click', function(){
+      if(Date.now() - lastPointer < 500) return;
+      if(!canControl()) return;
+      initAudio();
+      game[key] = true;
+      nudge();
+      if(burstT) clearTimeout(burstT);
+      burstT = setTimeout(function(){ burstT = null; game[key] = false; syncHoldClasses(); }, 180);
+    });
+    btn.addEventListener('contextmenu', function(e){ e.preventDefault(); });
+  }
+  bindHoldButton(moveLeftBtn, 'holdL');
+  bindHoldButton(moveRightBtn, 'holdR');
+
+  fireBtn.addEventListener('click', function(){
+    if(!canControl()) return;
+    initAudio();
+    doFire(game.players[game.current]);
+  });
+
+  $('btnAgain').addEventListener('click', function(){
+    initAudio(); sfx('click');
+    startBattle();
+  });
+  $('btnChange').addEventListener('click', function(){
+    initAudio(); sfx('click');
+    showTitle();
+  });
+
+  /* keyboard */
+  document.addEventListener('keydown', function(e){
+    var key = e.key;
+    if(key === 'm' || key === 'M'){
+      if(!e.repeat) toggleSound();
+      return;
+    }
+    if(game.screen === 'title'){
+      if((key === 'Enter' || key === ' ') && document.activeElement && document.activeElement.tagName !== 'BUTTON'){
+        e.preventDefault(); initAudio(); sfx('start'); startBattle();
+      }
+      return;
+    }
+    if(game.screen !== 'battle') return;
+    if(!resultModal.hidden){
+      if(key === 'Enter'){ e.preventDefault(); startBattle(); }
+      else if(key === 'Escape'){ e.preventDefault(); showTitle(); }
+      return;
+    }
+    if(key === 'Escape'){ e.preventDefault(); handleExit(); return; }
+    if(!canControl()) return;
+    var p = game.players[game.current];
+    if(key === 'ArrowLeft'){ e.preventDefault(); game.keyL = true; syncHoldClasses(); if(canControl()) movePlayer(p, -1, 0.04); renderBattleNow(); }
+    else if(key === 'ArrowRight'){ e.preventDefault(); game.keyR = true; syncHoldClasses(); if(canControl()) movePlayer(p, 1, 0.04); renderBattleNow(); }
+    else if(key === 'ArrowUp'){
+      e.preventDefault();
+      var st = e.shiftKey ? 6 : 2;
+      p.angle = clamp(p.angle + st, ANG_MIN, ANG_MAX);
+      updateAngleUI(); computePreview(); renderBattleNow();
+    } else if(key === 'ArrowDown'){
+      e.preventDefault();
+      var st2 = e.shiftKey ? 6 : 2;
+      p.angle = clamp(p.angle - st2, ANG_MIN, ANG_MAX);
+      updateAngleUI(); computePreview(); renderBattleNow();
+    } else if(key === ' '){
+      e.preventDefault();
+      if(!e.repeat) doFire(p);
+    } else if(key === '1' || key === '2' || key === '3'){
+      var wi = parseInt(key,10) - 1;
+      if(p.tank.weapons[wi]){
+        p.weapon = wi; updateDeck(); computePreview(); renderBattleNow();
+        showToast(p.tank.weapons[wi].name + ' · ' + p.tank.weapons[wi].desc, 1300);
+      }
+    } else if(key === '4'){
+      if(!p.repairUsed && p.hp < p.maxHp){
+        p.weapon = 3; updateDeck(); computePreview(); renderBattleNow();
+        showToast('수리 키트 · 체력 35 회복 (1회)', 1300);
+      }
+    }
+  });
+  document.addEventListener('keyup', function(e){
+    if(e.key === 'ArrowLeft'){ game.keyL = false; syncHoldClasses(); }
+    else if(e.key === 'ArrowRight'){ game.keyR = false; syncHoldClasses(); }
+  });
+  window.addEventListener('blur', clearHolds);
+  window.addEventListener('pointerup', clearHolds);
+  window.addEventListener('pointercancel', clearHolds);
+  document.addEventListener('contextmenu', function(e){
+    if(game.screen === 'battle') e.preventDefault();
+  });
+}
+
+/* ── boot ─────────────────────────────────────────────── */
+function get2d(el){
+  try { return (el && el.getContext) ? el.getContext('2d') : null; } catch(e){ return null; }
+}
+function guardCanvases(){
+  var sc = $('showcase'), gm = $('game');
+  if(sc && (sc.width < 1 || sc.height < 1)){ sc.width = 720; sc.height = 300; }
+  if(gm && (gm.width < 1 || gm.height < 1)){ gm.width = 480; gm.height = 520; }
+}
+function boot(){
+  titleScreen = $('titleScreen'); battleScreen = $('battleScreen'); resultModal = $('resultModal');
+  deck = $('deck'); weaponRow = $('weaponRow'); angleRange = $('angleRange'); powerRange = $('powerRange');
+  angleVal = $('angleVal'); powerVal = $('powerVal'); moveLeftBtn = $('moveLeft'); moveRightBtn = $('moveRight');
+  fireBtn = $('fireBtn'); fireLabel = $('fireLabel'); fireSub = $('fireSub'); fuelBar = $('fuelBar');
+  hintEl = $('hint'); turnBanner = $('turnBanner'); exitBtn = $('exitBtn'); soundBtn = $('soundBtn');
+
+  showcaseCtx = get2d($('showcase'));
+  gameCtx = get2d($('game'));
+  terrainCanvas = document.createElement('canvas'); terrainCanvas.width = W; terrainCanvas.height = H;
+  terrainCtx = get2d(terrainCanvas);
+
+  loadSave();
+  updateSoundBtn();
+  bindEvents();
+  renderTitleSelection();
+  paintTankCards();
+  guardCanvases();
+  renderShowcaseNow();
+
+  var onViewportChange = function(){ guardCanvases(); resizeBattleView(); renderNow(); };
+  window.addEventListener('resize', onViewportChange);
+  window.addEventListener('orientationchange', onViewportChange);
+  window.addEventListener('load', function(){ resizeBattleView(); renderNow(); });
+  if(typeof ResizeObserver === 'function'){
+    try { new ResizeObserver(function(){ if(resizeBattleView()) renderNow(); }).observe($('stage')); } catch(e){}
+  }
+  document.addEventListener('visibilitychange', function(){
+    if(document.hidden) return;
+    lastTs = 0;
+    renderNow();
+  });
+
+  lastTickAt = nowMs();
+  armLoop();
+  startLoopWatchdog();
+}
+if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+else boot();
+
+})();
+</script>
+</body>
+</html>

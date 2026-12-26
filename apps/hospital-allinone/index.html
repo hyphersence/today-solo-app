@@ -1,0 +1,1097 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>병원 올인원 — 문진표·복약·실손·수치 기록장 | 오늘의 1인앱</title>
+<meta name="description" content="진료 전 3분 증상 문진표, 약 복용 체크와 처방 D-day, 1~4세대 실손 예상 환급액 계산, 혈압·혈당·체온 기록을 한 곳에 모았어요.">
+<meta property="og:site_name" content="오늘의 1인앱">
+<meta property="og:title" content="병원 올인원 — 문진표·복약·실손·수치 기록장">
+<meta property="og:description" content="진료 전 3분 증상 문진표, 약 복용 체크와 처방 D-day, 1~4세대 실손 예상 환급액 계산, 혈압·혈당·체온 기록을 한 곳에 모았어요.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://hyphersence.github.io/today-solo-app/apps/hospital-allinone/">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://hyphersence.github.io/today-solo-app/apps/hospital-allinone/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="병원 올인원 — 문진표·복약·실손·수치 기록장">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="병원 올인원 — 문진표·복약·실손·수치 기록장">
+<meta name="twitter:description" content="진료 전 3분 증상 문진표, 약 복용 체크와 처방 D-day, 1~4세대 실손 예상 환급액 계산, 혈압·혈당·체온 기록을 한 곳에 모았어요.">
+<meta name="twitter:image" content="https://hyphersence.github.io/today-solo-app/apps/hospital-allinone/og-image.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon.png?v=1">
+<link rel="apple-touch-icon" sizes="180x180" href="icon.png?v=1">
+<style id="tsa-back-css">
+html,body{overflow-x:clip}
+.tsa-back{width:100%;align-self:stretch;flex:0 0 auto;position:relative;z-index:900;display:flex;align-items:center;gap:6px;height:26px;padding:0 8px;background:#0f172a;color:#dbe4f5;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;font-size:11.5px;font-weight:700;letter-spacing:-.01em;line-height:1;box-sizing:border-box}
+.tsa-back a{display:inline-flex;align-items:center;gap:4px;height:26px;padding:0 4px;color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
+.tsa-back a:active{opacity:.7}
+.tsa-back .tsa-back-cat{margin-left:auto;font-weight:600;opacity:.62;white-space:nowrap}
+</style>
+<style>
+:root {
+  --bg: #f3f7f6;
+  --card: #ffffff;
+  --ink: #172321;
+  --ink-soft: #586966;
+  --line: #d9e3e0;
+  --accent: #0f766e;
+  --accent-soft: #e0f2f0;
+  --warn: #b45309;
+  --warn-soft: #fef3c7;
+  --bad: #c0392b;
+  --bad-soft: #fdecea;
+  --ok: #157a49;
+  --ok-soft: #e6f5ed;
+  --shadow: 0 1px 2px rgba(15,35,32,0.04), 0 6px 18px rgba(15,35,32,0.05);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #101615;
+    --card: #182120;
+    --ink: #ecf2f1;
+    --ink-soft: #96a8a5;
+    --line: #2a3735;
+    --accent: #2dd4bf;
+    --accent-soft: #15312e;
+    --warn: #fbbf24;
+    --warn-soft: #332810;
+    --bad: #f87171;
+    --bad-soft: #361c1a;
+    --ok: #4ade80;
+    --ok-soft: #152d20;
+    --shadow: none;
+  }
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body {
+  margin: 0; padding: 0;
+  background: var(--bg); color: var(--ink);
+  font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  line-height: 1.45; overflow-x: hidden;
+}
+.app {
+  max-width: 760px; margin: 0 auto;
+  padding: 14px 14px calc(32px + env(safe-area-inset-bottom));
+  display: flex; flex-direction: column; gap: 12px;
+}
+.top {
+  display: flex; align-items: center; justify-content: space-between;
+  padding-right: 0;
+}
+.title {
+  margin: 0; font-family: "Do Hyeon", Pretendard, sans-serif;
+  font-size: 26px; line-height: 1.1;
+}
+/* Help pill */
+.pk-help-btn {
+  position: fixed; top: calc(8px + env(safe-area-inset-top)); right: 10px; z-index: 990;
+  appearance: none; border: 1px solid rgba(20,40,36,0.18);
+  background: rgba(255,255,255,0.92); color: #162421;
+  font-family: inherit; font-size: 11.5px; font-weight: 800;
+  padding: 5px 9px; border-radius: 999px; cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+@media (prefers-color-scheme: dark) {
+  .pk-help-btn { background: rgba(24,33,32,0.92); color: #edf3f2; border-color: rgba(255,255,255,0.18); }
+}
+
+/* Official shortcut bar */
+.link-bar {
+  display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px;
+}
+.link-bar::-webkit-scrollbar { display: none; }
+.lk {
+  flex: 1 0 auto; min-height: 40px; padding: 0 11px; border-radius: 10px;
+  text-decoration: none; font-size: 13px; font-weight: 700; color: #fff;
+  display: inline-flex; align-items: center; justify-content: center; gap: 3px;
+  white-space: nowrap; box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+}
+.lk:active { transform: scale(0.97); }
+.lk.er { background: #c93b2e; }
+.lk.dr { background: #1e5799; }
+.lk.nh { background: #0f766e; }
+.lk.ck { background: #b86e00; }
+
+/* Main tabs */
+.tabs {
+  display: grid; grid-template-columns: repeat(5, 1fr); gap: 3px;
+  background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 4px;
+}
+.tab {
+  appearance: none; border: none; background: transparent; color: var(--ink-soft);
+  font-family: inherit; font-size: 12.5px; font-weight: 700; padding: 0 2px;
+  min-height: 44px; border-radius: 10px; cursor: pointer; white-space: nowrap;
+}
+/* Nearby hospital finder */
+.nb-search-row { display: flex; gap: 6px; }
+.nb-search-row input {
+  flex: 1; min-width: 0; min-height: 44px; padding: 0 12px;
+  border: 1.5px solid var(--line); border-radius: 11px;
+  background: var(--bg); color: var(--ink); font-family: inherit; font-size: 14px; font-weight: 600;
+}
+.nb-search-row .btn { flex: 0 0 auto; min-width: 68px; }
+.nb-gps-btn {
+  width: 100%; min-height: 44px; border-radius: 11px;
+  border: 1.5px solid var(--accent); background: var(--accent-soft); color: var(--accent);
+  font-family: inherit; font-size: 14px; font-weight: 800; cursor: pointer;
+}
+.nb-gps-btn:active { transform: scale(0.98); }
+.nb-item {
+  border: 1px solid var(--line); border-radius: 14px; padding: 12px;
+  background: var(--bg); display: flex; flex-direction: column; gap: 6px;
+}
+.nb-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+.nb-name { font-size: 15px; font-weight: 800; line-height: 1.25; }
+.nb-meta { font-size: 12.5px; color: var(--ink-soft); line-height: 1.4; }
+.nb-badges { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+.badge.open { background: var(--ok-soft); color: var(--ok); }
+.badge.closed { background: var(--bad-soft); color: var(--bad); }
+.nb-actions { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 2px; }
+.nb-act {
+  appearance: none; flex: 1 0 auto; min-height: 36px; padding: 0 10px; border-radius: 9px;
+  border: 1px solid var(--line); background: var(--card); color: var(--ink);
+  text-decoration: none; font-family: inherit; font-size: 12.5px; font-weight: 700;
+  display: inline-flex; align-items: center; justify-content: center; gap: 3px; cursor: pointer;
+}
+.nb-act.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+@media (prefers-color-scheme: dark) { .nb-act.primary { color: #091312; } }
+.nb-map-wrap {
+  display: none; flex-direction: column; gap: 8px;
+  border: 1.5px solid var(--accent); border-radius: 14px; padding: 10px; background: var(--bg);
+}
+.nb-map-wrap.show { display: flex; }
+.nb-map-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 13.5px; font-weight: 800; }
+.nb-map-frame { width: 100%; height: 240px; border: 0; border-radius: 10px; background: var(--card); }
+.tab.active { background: var(--accent); color: #fff; }
+@media (prefers-color-scheme: dark) {
+  .tab.active { color: #091312; }
+}
+
+.panel { display: none; flex-direction: column; gap: 12px; }
+.panel.active { display: flex; }
+
+.card {
+  background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+  padding: 15px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 12px;
+}
+.card-title {
+  margin: 0; font-size: 15.5px; font-weight: 800;
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+}
+.disclaimer {
+  font-size: 12px; color: var(--ink-soft); background: var(--bg);
+  border-radius: 10px; padding: 8px 10px; line-height: 1.45;
+}
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.field label { font-size: 12.5px; font-weight: 700; color: var(--ink-soft); }
+.field input, .field select, .field textarea {
+  width: 100%; min-width: 0; min-height: 42px; padding: 0 10px;
+  border: 1.5px solid var(--line); border-radius: 10px;
+  background: var(--bg); color: var(--ink); font-family: inherit; font-size: 14px; font-weight: 600;
+}
+.field textarea { min-height: 60px; padding: 8px 10px; resize: vertical; }
+
+/* Chips */
+.chip-wrap { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip {
+  appearance: none; min-height: 38px; padding: 0 11px; border-radius: 999px;
+  border: 1px solid var(--line); background: var(--bg); color: var(--ink-soft);
+  font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer;
+}
+.chip.on { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+
+/* Doctor summary card */
+.summary-box {
+  background: var(--accent-soft); border: 1.5px solid var(--accent);
+  border-radius: 14px; padding: 13px; font-size: 14px; line-height: 1.55;
+  white-space: pre-wrap;
+}
+
+/* Buttons */
+.btn-row { display: flex; gap: 8px; }
+.btn {
+  appearance: none; flex: 1; min-height: 44px; padding: 0 12px; border-radius: 11px;
+  border: 1.5px solid var(--line); background: var(--bg); color: var(--ink);
+  font-family: inherit; font-size: 14px; font-weight: 800; cursor: pointer;
+}
+.btn:active { transform: scale(0.97); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+@media (prefers-color-scheme: dark) {
+  .btn.primary { color: #091312; }
+}
+.btn.del {
+  flex: 0 0 auto; min-height: 34px; padding: 0 9px; font-size: 12px;
+  color: var(--bad); border-color: var(--bad-soft); background: var(--bad-soft);
+}
+
+/* Time slots for medication */
+.slot-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.slot-btn {
+  appearance: none; min-height: 56px; border-radius: 12px;
+  border: 1.5px solid var(--line); background: var(--bg); color: var(--ink-soft);
+  font-family: inherit; font-size: 13.5px; font-weight: 800; cursor: pointer;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+}
+.slot-btn.on { background: var(--ok-soft); border-color: var(--ok); color: var(--ok); }
+
+/* Receipt */
+.receipt {
+  background: var(--bg); border: 1px solid var(--line); border-radius: 12px;
+  padding: 12px; display: flex; flex-direction: column; gap: 7px;
+}
+.rc-row { display: flex; justify-content: space-between; align-items: center; font-size: 14px; }
+.rc-row span:first-child { color: var(--ink-soft); font-weight: 600; }
+.rc-row strong { font-variant-numeric: tabular-nums; font-weight: 800; }
+.rc-total {
+  border-top: 1.5px dashed var(--line); padding-top: 8px; margin-top: 2px;
+  font-size: 16.5px; color: var(--accent);
+}
+
+/* Checklist */
+.chk-list { display: flex; flex-direction: column; gap: 6px; }
+.chk-row {
+  appearance: none; width: 100%; min-height: 44px; padding: 0 12px;
+  border-radius: 10px; border: 1px solid var(--line); background: var(--bg);
+  color: var(--ink); font-family: inherit; font-size: 13.5px; font-weight: 700;
+  text-align: left; cursor: pointer; display: flex; align-items: center; gap: 8px;
+}
+.chk-row.on { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+.chk-row::before { content: "○"; font-weight: 800; }
+.chk-row.on::before { content: "✓"; }
+
+/* List item */
+.log-row {
+  border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px;
+  background: var(--bg); display: flex; flex-direction: column; gap: 3px;
+}
+.log-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.log-sub { font-size: 12.5px; color: var(--ink-soft); }
+.badge {
+  background: var(--accent-soft); color: var(--accent); font-size: 11.5px;
+  font-weight: 800; padding: 2px 8px; border-radius: 999px;
+}
+.badge.warn { background: var(--warn-soft); color: var(--warn); }
+
+/* Help modal */
+.pk-help-bg {
+  position: fixed; inset: 0; z-index: 999; background: rgba(10,18,16,0.52);
+  display: none; align-items: center; justify-content: center; padding: 18px;
+}
+.pk-help-bg.open { display: flex; }
+.pk-help-card {
+  width: 100%; max-width: 360px; background: var(--card); color: var(--ink);
+  border-radius: 18px; padding: 18px; box-shadow: 0 16px 40px rgba(0,0,0,0.22);
+}
+.pk-help-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+.pk-help-head h3 { margin: 0; font-size: 16.5px; font-weight: 800; }
+.pk-help-x { appearance: none; border: none; background: var(--bg); color: var(--ink); width: 32px; height: 32px; border-radius: 999px; font-size: 16px; cursor: pointer; }
+.pk-help-list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.pk-help-list li { font-size: 13.5px; background: var(--bg); border-radius: 10px; padding: 8px 10px; }
+.pk-help-list li b { display: block; color: var(--accent); font-size: 13px; margin-bottom: 2px; }
+.pk-help-ok { margin-top: 12px; width: 100%; min-height: 42px; border: none; border-radius: 11px; background: var(--accent); color: #fff; font-family: inherit; font-size: 14px; font-weight: 800; cursor: pointer; }
+@media (prefers-color-scheme: dark) {
+  .pk-help-ok { color: #091312; }
+}
+
+.toast {
+  position: fixed; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom));
+  transform: translateX(-50%); background: var(--ink); color: var(--card);
+  padding: 10px 16px; border-radius: 999px; font-size: 13.5px; font-weight: 700;
+  opacity: 0; pointer-events: none; transition: opacity 0.2s; z-index: 40;
+}
+.toast.show { opacity: 1; }
+
+/* pk-fb feedback widget */
+.pk-fb-btn{position:fixed;top:calc(8px + env(safe-area-inset-top));right:82px;z-index:990;appearance:none;border:1px solid rgba(20,30,28,0.18);background:rgba(255,255,255,0.92);color:#b91c1c;font-family:inherit;font-size:11px;font-weight:800;padding:5px 8px;border-radius:999px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,0.08);line-height:1.1}
+@media (prefers-color-scheme:dark){.pk-fb-btn{background:rgba(28,32,36,0.92);color:#fca5a5;border-color:rgba(255,255,255,0.18)}}
+.pk-fb-bg{position:fixed;inset:0;z-index:999;background:rgba(10,16,20,0.52);display:none;align-items:center;justify-content:center;padding:16px}
+.pk-fb-bg.open{display:flex}
+.pk-fb-card{width:100%;max-width:380px;max-height:86vh;overflow-y:auto;background:#fff;color:#182026;border-radius:18px;padding:16px;box-shadow:0 16px 40px rgba(0,0,0,0.24);font-family:inherit}
+@media (prefers-color-scheme:dark){.pk-fb-card{background:#1a2026;color:#eef2f5}}
+.pk-fb-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.pk-fb-head h3{margin:0;font-size:16px;font-weight:800}
+.pk-fb-x{appearance:none;border:none;background:rgba(120,130,140,0.15);color:inherit;width:30px;height:30px;border-radius:999px;font-size:16px;cursor:pointer}
+.pk-fb-note{font-size:11.5px;line-height:1.45;background:rgba(120,130,140,0.1);border-radius:10px;padding:8px 10px;margin-bottom:10px;opacity:0.9}
+.pk-fb-cats{display:flex;gap:6px;margin-bottom:8px}
+.pk-fb-cat{appearance:none;flex:1;min-height:34px;border-radius:9px;border:1px solid rgba(120,130,140,0.3);background:transparent;color:inherit;font-family:inherit;font-size:12px;font-weight:700;cursor:pointer}
+.pk-fb-cat.on{background:#b91c1c;border-color:#b91c1c;color:#fff}
+.pk-fb-ta{width:100%;min-height:70px;box-sizing:border-box;border-radius:10px;border:1px solid rgba(120,130,140,0.35);background:transparent;color:inherit;font-family:inherit;font-size:13.5px;padding:8px 10px;resize:vertical;margin-bottom:8px}
+.pk-fb-sub{width:100%;min-height:40px;border:none;border-radius:10px;background:#1f2937;color:#fff;font-family:inherit;font-size:13.5px;font-weight:800;cursor:pointer;margin-bottom:12px}
+@media (prefers-color-scheme:dark){.pk-fb-sub{background:#e5e7eb;color:#111827}}
+.pk-fb-list{display:flex;flex-direction:column;gap:6px}
+.pk-fb-item{border:1px solid rgba(120,130,140,0.25);border-radius:10px;padding:8px 10px;font-size:12.5px}
+.pk-fb-ih{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:3px;font-size:11px;opacity:0.78}
+.pk-fb-del{appearance:none;border:none;background:rgba(185,28,28,0.12);color:#b91c1c;border-radius:6px;font-size:11px;font-weight:700;padding:2px 6px;cursor:pointer}
+@media (prefers-color-scheme:dark){.pk-fb-del{color:#fca5a5}}
+
+
+/* pk-top-clear: guarantee zero overlap under fixed !신고 + ?사용법 pills */
+body{padding-top:calc(38px + env(safe-area-inset-top)) !important}
+.pk-fb-btn{top:calc(6px + env(safe-area-inset-top)) !important;right:82px !important}
+.pk-help-btn{top:calc(6px + env(safe-area-inset-top)) !important;right:10px !important}
+
+</style>
+</head>
+<body>
+<div class="tsa-back" role="navigation" aria-label="오늘의 1인앱으로 돌아가기"><a href="../../">← 오늘의 1인앱</a><span class="tsa-back-cat">생활툴 · 오늘의 1인앱</span></div>
+<div class="app">
+  <header class="top">
+    <h1 class="title">병원 올인원</h1>
+  </header>
+
+  <nav class="link-bar" aria-label="공식 의료 정보 바로가기">
+    <a class="lk er" href="https://www.e-gen.or.kr">응급의료포털 ↗</a>
+    <a class="lk dr" href="https://www.health.kr">약학정보원 ↗</a>
+    <a class="lk nh" href="https://www.nhis.or.kr">건강보험 ↗</a>
+    <a class="lk ck" href="https://www.nhis.or.kr/nhis/healthin/retrieveHltMng.do">건강iN 검진 ↗</a>
+  </nav>
+
+  <nav class="tabs" id="mainTabs">
+    <button class="tab active" data-tab="visit">문진표</button>
+    <button class="tab" data-tab="med">복약</button>
+    <button class="tab" data-tab="ins">실손</button>
+    <button class="tab" data-tab="vit">수치</button>
+  </nav>
+
+  <!-- TAB 0: 주변 병원·약국 찾기 -->
+  <section class="panel" id="panel-nearby">
+    <div class="card">
+      <h2 class="card-title">내 주변 병원·약국 찾기</h2>
+      <button type="button" class="nb-gps-btn" id="nbGpsBtn">📍 현재 위치로 바로 찾기</button>
+      <div class="nb-search-row">
+        <input type="text" id="nbArea" placeholder="동네·역 이름 (예: 서울 강남역, 서현역)" enterkeyhint="search">
+        <button type="button" class="btn primary" id="nbSearchBtn">검색</button>
+      </div>
+      <div class="chip-wrap" id="nbDeptChips"></div>
+      <div class="nb-map-wrap" id="nbMapWrap">
+        <div class="nb-map-head">
+          <span id="nbMapTitle">지도</span>
+          <button type="button" class="btn del" id="nbMapClose">닫기</button>
+        </div>
+        <iframe class="nb-map-frame" id="nbMapFrame" title="병원 위치 지도"></iframe>
+        <a class="nb-act primary" id="nbMapLink" href="https://maps.google.com">지도 앱에서 길찾기 ↗</a>
+      </div>
+      <div class="disclaimer" id="nbStatus">현재 위치 버튼을 누르거나 동네·역 이름을 입력하고 검색해 보세요. (공휴일·야간 진료 여부는 방문 전 전화로 확인하세요.)</div>
+      <div id="nbList" style="display:flex;flex-direction:column;gap:8px"></div>
+    </div>
+  </section>
+
+  <!-- TAB 1: 문진표 -->
+  <section class="panel active" id="panel-visit">
+    <div class="card">
+      <h2 class="card-title">진료 전 증상 정리</h2>
+      <div class="chip-wrap" id="symChips"></div>
+      <div class="grid2">
+        <div class="field">
+          <label>증상 시작일</label>
+          <input type="date" id="vsStart">
+        </div>
+        <div class="field">
+          <label>체온 (℃ · 선택)</label>
+          <input type="number" id="vsTemp" step="0.1" placeholder="예: 37.8">
+        </div>
+        <div class="field" style="grid-column:1/-1">
+          <label>불편·통증 강도: <strong id="vsPainVal">4 / 10</strong></label>
+          <input type="range" id="vsPain" min="1" max="10" value="4" style="padding:0;min-height:36px">
+        </div>
+        <div class="field" style="grid-column:1/-1">
+          <label>현재 복용약 · 알레르기</label>
+          <input type="text" id="vsMeds" placeholder="예: 타이레놀 1정 복용 / 페니실린 알레르기">
+        </div>
+        <div class="field" style="grid-column:1/-1">
+          <label>추가 메모 (의사에게 물어볼 것)</label>
+          <textarea id="vsMemo" placeholder="예: 밤에 기침 심함, 내일 출근 가능 여부 질문"></textarea>
+        </div>
+      </div>
+      <div class="summary-box" id="vsSummary"></div>
+      <div class="btn-row">
+        <button class="btn" id="vsCopyBtn" type="button">요약 복사</button>
+        <button class="btn primary" id="vsSaveBtn" type="button">진료 기록 저장</button>
+      </div>
+      <div class="disclaimer">이 앱은 의료 진단·처방을 하지 않으며, 진료 시 증상을 빠짐없이 전달하기 위한 개인 정리 도구입니다. 응급 증상(흉통·호흡곤란·의식저하 등)은 즉시 119를 이용하세요.</div>
+    </div>
+
+    <div class="card">
+      <h2 class="card-title">저장된 진료 메모</h2>
+      <div id="vsList" style="display:flex;flex-direction:column;gap:7px"></div>
+    </div>
+  </section>
+
+  <!-- TAB 2: 복약 체크 -->
+  <section class="panel" id="panel-med">
+    <div class="card">
+      <h2 class="card-title"><span>오늘 복약 체크</span><span class="badge" id="mdToday"></span></h2>
+      <div class="slot-grid" id="mdSlots">
+        <button type="button" class="slot-btn" data-slot="아침"><span>아침</span><small>미체크</small></button>
+        <button type="button" class="slot-btn" data-slot="점심"><span>점심</span><small>미체크</small></button>
+        <button type="button" class="slot-btn" data-slot="저녁"><span>저녁</span><small>미체크</small></button>
+        <button type="button" class="slot-btn" data-slot="취침전"><span>취침전</span><small>미체크</small></button>
+      </div>
+      <div class="field">
+        <label>복용 후 컨디션 · 이상반응 메모</label>
+        <input type="text" id="mdNote" placeholder="예: 식후 복용 시 속쓰림 없음">
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 class="card-title">처방 · 영양제 등록 (D-day)</h2>
+      <div class="grid2">
+        <div class="field">
+          <label>약·영양제 이름</label>
+          <input type="text" id="mdName" placeholder="예: 감기약 처방 3일분">
+        </div>
+        <div class="field">
+          <label>복용 종료일</label>
+          <input type="date" id="mdEnd">
+        </div>
+        <div class="field" style="grid-column:1/-1">
+          <label>용법 메모</label>
+          <input type="text" id="mdRule" placeholder="예: 아침·저녁 식후 30분">
+        </div>
+      </div>
+      <button class="btn primary" id="mdAddBtn" type="button">복약 목록 추가</button>
+      <div id="mdList" style="display:flex;flex-direction:column;gap:7px"></div>
+      <div class="disclaimer">복용량 변경·중단은 반드시 처방 의사·약사와 상의하세요. 성분 확인은 상단 '약학정보원'을 이용하세요.</div>
+    </div>
+  </section>
+
+  <!-- TAB 3: 실손 계산 -->
+  <section class="panel" id="panel-ins">
+    <div class="card">
+      <h2 class="card-title">실손보험 예상 환급액 계산기</h2>
+      <div class="grid2">
+        <div class="field">
+          <label>가입 세대</label>
+          <select id="inGen">
+            <option value="1">1세대 (2009.09 이전)</option>
+            <option value="2">2세대 (2009.10~2017.03)</option>
+            <option value="3">3세대 (2017.04~2021.06)</option>
+            <option value="4" selected>4세대 (2021.07 이후)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>진료 유형</label>
+          <select id="inType">
+            <option value="out" selected>통원 (의원·병원)</option>
+            <option value="big">통원 (상급종합병원)</option>
+            <option value="in">입원</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>급여 진료비 (원)</label>
+          <input type="number" id="inCov" value="35000" step="1000">
+        </div>
+        <div class="field">
+          <label>비급여 진료비 (원)</label>
+          <input type="number" id="inUncov" value="25000" step="1000">
+        </div>
+      </div>
+      <div class="receipt" id="inReceipt"></div>
+      <div class="disclaimer">단순 참고용 추정치입니다. 실제 지급액은 가입 상품의 자기부담금·공제 한도·비급여 특약 및 심사 결과에 따라 달라질 수 있어요.</div>
+    </div>
+
+    <div class="card">
+      <h2 class="card-title">청구 서류 체크리스트</h2>
+      <div class="chk-list" id="inDocs"></div>
+    </div>
+  </section>
+
+  <!-- TAB 4: 수치 기록 -->
+  <section class="panel" id="panel-vit">
+    <div class="card">
+      <h2 class="card-title">빠른 BMI 계산 (참고용)</h2>
+      <div class="grid2">
+        <div class="field">
+          <label>키 (cm)</label>
+          <input type="number" id="bmH" value="172" step="1">
+        </div>
+        <div class="field">
+          <label>체중 (kg)</label>
+          <input type="number" id="bmW" value="68" step="0.5">
+        </div>
+      </div>
+      <div class="receipt" id="bmRes"></div>
+    </div>
+
+    <div class="card">
+      <h2 class="card-title">혈압 · 혈당 · 체온 · 체중 기록</h2>
+      <div class="grid2">
+        <div class="field">
+          <label>항목</label>
+          <select id="vtKind">
+            <option value="혈압">혈압 (mmHg)</option>
+            <option value="공복혈당">공복혈당 (mg/dL)</option>
+            <option value="식후혈당">식후혈당 (mg/dL)</option>
+            <option value="체온">체온 (℃)</option>
+            <option value="체중">체중 (kg)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>측정값</label>
+          <input type="text" id="vtVal" placeholder="예: 122/78 또는 96">
+        </div>
+        <div class="field" style="grid-column:1/-1">
+          <label>메모</label>
+          <input type="text" id="vtMemo" placeholder="예: 기상 직후 안정 상태">
+        </div>
+      </div>
+      <div class="btn-row">
+        <button class="btn" id="vtCopyBtn" type="button">요약 복사</button>
+        <button class="btn primary" id="vtAddBtn" type="button">기록 추가</button>
+      </div>
+      <div id="vtList" style="display:flex;flex-direction:column;gap:7px"></div>
+      <div class="disclaimer">일반 성인 참고 범위: 혈압 120/80 미만, 공복혈당 100 미만, 체온 36.1~37.2℃. 이상 수치는 반드시 의료진과 상담하세요.</div>
+    </div>
+  </section>
+</div>
+
+<button type="button" class="pk-help-btn" id="pkHelpBtn" aria-label="사용법">? 사용법</button>
+<div class="pk-help-bg" id="pkHelpBg" role="dialog" aria-modal="true" aria-label="사용법">
+  <div class="pk-help-card">
+    <div class="pk-help-head">
+      <h3>병원 올인원 사용법</h3>
+      <button type="button" class="pk-help-x" id="pkHelpX" aria-label="닫기">×</button>
+    </div>
+    <ul class="pk-help-list">
+      <li><b>주변 찾기</b>현재 위치나 동네·역 이름으로 병원·진료과·응급실·약국을 찾고 영업시간·전화·지도까지 바로 확인해요.</li>
+      <li><b>문진표</b>증상·시작일·통증 점수·복용약을 정리해 진료실에서 1장 요약으로 보여 주거나 복사해요.</li>
+      <li><b>복약 체크</b>아침·점심·저녁·취침전 복용을 탭 한 번으로 기록하고 처방 종료 D-day를 관리해요.</li>
+      <li><b>실손 계산</b>1~4세대 실손 예상 환급액을 계산하고 청구 서류를 빠짐없이 체크해요.</li>
+      <li><b>수치 기록</b>혈압·혈당·체온·체중과 BMI를 쌓아 진료 때 바로 참고하세요.</li>
+    </ul>
+    <button type="button" class="pk-help-ok" id="pkHelpOk">닫기</button>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  var SYMS = ["두통", "발열·오한", "기침·가래", "목 통증", "복통", "소화불량", "어지럼", "피부 발진", "근육·관절통", "피로감"];
+  var DOCS = ["진료비 계산서·영수증", "진료비 세부내역서", "처방전 또는 약제비 영수증", "진단서·소견서 (입원·고액 시)", "신분증 사본 (최초 청구 시)"];
+  var symOn = {};
+  var toastEl = document.getElementById("toast"), toastT = null;
+
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    clearTimeout(toastT);
+    toastT = setTimeout(function(){ toastEl.classList.remove("show"); }, 1600);
+  }
+  function todayStr(){
+    var d = new Date();
+    return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0");
+  }
+  function fmtWon(n){ return Math.round(n || 0).toLocaleString() + "원"; }
+  function copyText(txt){
+    try {
+      var ta = document.createElement("textarea");
+      ta.value = txt;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.left = "-9999px";
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = document.execCommand("copy");
+      document.body.removeChild(ta);
+      toast(ok ? "복사했어요!" : "요약 박스를 길게 눌러 복사해 주세요");
+    } catch(e) {
+      toast("요약 박스를 길게 눌러 복사해 주세요");
+    }
+  }
+  function getByPrefix(prefix){
+    var out = [];
+    for (var i = 0; i < localStorage.length; i++){
+      var k = localStorage.key(i);
+      if (k && k.indexOf(prefix) === 0){
+        try { var o = JSON.parse(localStorage.getItem(k)); if (o && o.id) out.push(o); } catch(e){}
+      }
+    }
+    out.sort(function(a,b){ return (b.ts||0) - (a.ts||0); });
+    return out;
+  }
+
+  // Tabs
+  document.getElementById("mainTabs").addEventListener("click", function(e){
+    var b = e.target.closest(".tab");
+    if (!b) return;
+    document.querySelectorAll("#mainTabs .tab").forEach(function(x){ x.classList.toggle("active", x === b); });
+    document.querySelectorAll(".panel").forEach(function(p){ p.classList.toggle("active", p.id === "panel-" + b.dataset.tab); });
+  });
+
+  // TAB 1: 문진표
+  document.getElementById("vsStart").value = todayStr();
+  function renderSyms(){
+    var box = document.getElementById("symChips");
+    box.innerHTML = "";
+    SYMS.forEach(function(s){
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "chip" + (symOn[s] ? " on" : "");
+      b.textContent = s;
+      b.addEventListener("click", function(){
+        symOn[s] = !symOn[s];
+        b.classList.toggle("on", !!symOn[s]);
+        updateSummary();
+      });
+      box.appendChild(b);
+    });
+  }
+  function buildSummary(){
+    var picked = SYMS.filter(function(s){ return !!symOn[s]; });
+    var st = document.getElementById("vsStart").value || "미입력";
+    var tp = document.getElementById("vsTemp").value.trim();
+    var pain = document.getElementById("vsPain").value;
+    var meds = document.getElementById("vsMeds").value.trim();
+    var memo = document.getElementById("vsMemo").value.trim();
+    var lines = [
+      "[진료 전 증상 요약]",
+      "• 증상: " + (picked.length ? picked.join(", ") : "선택 안 함"),
+      "• 시작일: " + st + " / 불편 강도: " + pain + "/10",
+      "• 체온: " + (tp ? tp + "℃" : "미측정")
+    ];
+    if (meds) lines.push("• 복용약·알레르기: " + meds);
+    if (memo) lines.push("• 메모: " + memo);
+    return lines.join("\n");
+  }
+  function updateSummary(){
+    document.getElementById("vsPainVal").textContent = document.getElementById("vsPain").value + " / 10";
+    document.getElementById("vsSummary").textContent = buildSummary();
+  }
+  ["vsStart","vsTemp","vsPain","vsMeds","vsMemo"].forEach(function(id){
+    document.getElementById(id).addEventListener("input", updateSummary);
+  });
+  document.getElementById("vsCopyBtn").addEventListener("click", function(){ copyText(buildSummary()); });
+  document.getElementById("vsSaveBtn").addEventListener("click", function(){
+    var id = String(Date.now()).slice(-9) + Math.floor(Math.random()*90+10);
+    localStorage.setItem("ha:visit:" + id, JSON.stringify({
+      id: id, date: todayStr(), text: buildSummary(), ts: Date.now()
+    }));
+    renderVisits();
+    toast("진료 메모 저장했어요!");
+  });
+  function renderVisits(){
+    var arr = getByPrefix("ha:visit:");
+    var box = document.getElementById("vsList");
+    box.innerHTML = "";
+    if (!arr.length){ box.innerHTML = '<div class="disclaimer">저장된 진료 메모가 없어요.</div>'; return; }
+    arr.forEach(function(it){
+      var row = document.createElement("div");
+      row.className = "log-row";
+      row.innerHTML = '<div class="log-head"><strong>' + it.date + '</strong><button type="button" class="btn del">삭제</button></div><div class="log-sub" style="white-space:pre-wrap"></div>';
+      row.querySelector(".log-sub").textContent = it.text;
+      row.querySelector(".del").addEventListener("click", function(){
+        localStorage.removeItem("ha:visit:" + it.id);
+        renderVisits();
+      });
+      box.appendChild(row);
+    });
+  }
+
+  // TAB 2: 복약 체크
+  var td = todayStr();
+  document.getElementById("mdToday").textContent = td;
+  var logKey = "ha:medlog:" + td;
+  function loadMedLog(){
+    try { return JSON.parse(localStorage.getItem(logKey)) || {}; } catch(e){ return {}; }
+  }
+  function renderSlots(){
+    var st = loadMedLog();
+    document.querySelectorAll("#mdSlots .slot-btn").forEach(function(b){
+      var on = !!st[b.dataset.slot];
+      b.classList.toggle("on", on);
+      b.querySelector("small").textContent = on ? "복용 완료" : "미체크";
+    });
+    if (typeof st._note === "string") document.getElementById("mdNote").value = st._note;
+  }
+  document.getElementById("mdSlots").addEventListener("click", function(e){
+    var b = e.target.closest(".slot-btn");
+    if (!b) return;
+    var st = loadMedLog();
+    st[b.dataset.slot] = !st[b.dataset.slot];
+    localStorage.setItem(logKey, JSON.stringify(st));
+    renderSlots();
+  });
+  document.getElementById("mdNote").addEventListener("input", function(){
+    var st = loadMedLog();
+    st._note = this.value;
+    localStorage.setItem(logKey, JSON.stringify(st));
+  });
+  function calcDday(endStr){
+    if (!endStr) return "";
+    var now = new Date(todayStr() + "T00:00:00");
+    var end = new Date(endStr + "T00:00:00");
+    var diff = Math.round((end - now) / 86400000);
+    if (diff > 0) return "D-" + diff;
+    if (diff === 0) return "오늘 종료";
+    return "종료됨";
+  }
+  function renderMeds(){
+    var arr = getByPrefix("ha:med:");
+    var box = document.getElementById("mdList");
+    box.innerHTML = "";
+    if (!arr.length){ box.innerHTML = '<div class="disclaimer">등록된 처방·영양제가 없어요.</div>'; return; }
+    arr.forEach(function(it){
+      var dd = calcDday(it.end);
+      var row = document.createElement("div");
+      row.className = "log-row";
+      row.innerHTML = '<div class="log-head"><strong></strong><div style="display:flex;gap:6px;align-items:center">' + (dd ? '<span class="badge' + (dd === '종료됨' ? ' warn' : '') + '">' + dd + '</span>' : '') + '<button type="button" class="btn del">삭제</button></div></div><div class="log-sub"></div>';
+      row.querySelector("strong").textContent = it.name;
+      row.querySelector(".log-sub").textContent = (it.rule || "용법 미입력") + (it.end ? " · 종료 " + it.end : "");
+      row.querySelector(".del").addEventListener("click", function(){
+        localStorage.removeItem("ha:med:" + it.id);
+        renderMeds();
+      });
+      box.appendChild(row);
+    });
+  }
+  document.getElementById("mdAddBtn").addEventListener("click", function(){
+    var name = document.getElementById("mdName").value.trim();
+    if (!name){ toast("약·영양제 이름을 입력해 주세요"); return; }
+    var id = String(Date.now()).slice(-9) + Math.floor(Math.random()*90+10);
+    localStorage.setItem("ha:med:" + id, JSON.stringify({
+      id: id, name: name, end: document.getElementById("mdEnd").value,
+      rule: document.getElementById("mdRule").value.trim(), ts: Date.now()
+    }));
+    document.getElementById("mdName").value = "";
+    document.getElementById("mdRule").value = "";
+    renderMeds();
+    toast("복약 목록에 추가했어요!");
+  });
+
+  // TAB 3: 실손 계산
+  function calcIns(){
+    var gen = document.getElementById("inGen").value;
+    var tp = document.getElementById("inType").value;
+    var cov = parseFloat(document.getElementById("inCov").value) || 0;
+    var uncov = parseFloat(document.getElementById("inUncov").value) || 0;
+    var total = cov + uncov;
+    var selfPay = 0;
+
+    if (tp === "in"){
+      if (gen === "1") selfPay = 0;
+      else if (gen === "2") selfPay = cov * 0.1 + uncov * 0.1;
+      else if (gen === "3") selfPay = cov * 0.1 + uncov * 0.2;
+      else selfPay = cov * 0.2 + uncov * 0.3;
+    } else {
+      var base = tp === "big" ? 20000 : 10000;
+      if (gen === "1") selfPay = Math.min(total, 5000);
+      else if (gen === "2") selfPay = Math.min(total, Math.max(base, cov * 0.1 + uncov * 0.2));
+      else if (gen === "3") selfPay = Math.min(total, Math.max(base, cov * 0.1 + uncov * 0.2));
+      else selfPay = Math.min(total, Math.max(base, cov * 0.2) + Math.max(tp === "big" ? 30000 : 30000, uncov * 0.3));
+      if (gen === "4" && uncov === 0) selfPay = Math.min(total, Math.max(base, cov * 0.2));
+    }
+    var refund = Math.max(0, total - selfPay);
+    document.getElementById("inReceipt").innerHTML =
+      '<div class="rc-row"><span>총 진료비 (급여+비급여)</span><strong>' + fmtWon(total) + '</strong></div>' +
+      '<div class="rc-row"><span>예상 자기부담금</span><strong>' + fmtWon(selfPay) + '</strong></div>' +
+      '<div class="rc-row rc-total"><span>예상 환급액</span><strong>' + fmtWon(refund) + '</strong></div>';
+  }
+  ["inGen","inType","inCov","inUncov"].forEach(function(id){
+    document.getElementById(id).addEventListener("input", calcIns);
+    document.getElementById(id).addEventListener("change", calcIns);
+  });
+  function renderDocs(){
+    var saved = {};
+    try { saved = JSON.parse(localStorage.getItem("ha:docs")) || {}; } catch(e){}
+    var box = document.getElementById("inDocs");
+    box.innerHTML = "";
+    DOCS.forEach(function(d){
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "chk-row" + (saved[d] ? " on" : "");
+      b.textContent = d;
+      b.addEventListener("click", function(){
+        saved[d] = !saved[d];
+        localStorage.setItem("ha:docs", JSON.stringify(saved));
+        b.classList.toggle("on", !!saved[d]);
+      });
+      box.appendChild(b);
+    });
+  }
+
+  // TAB 4: BMI & 수치 기록
+  function calcBmi(){
+    var h = (parseFloat(document.getElementById("bmH").value) || 0) / 100;
+    var w = parseFloat(document.getElementById("bmW").value) || 0;
+    var bmi = h > 0 ? w / (h * h) : 0;
+    var lbl = bmi < 18.5 ? "저체중 범위" : (bmi < 23 ? "정상 범위" : (bmi < 25 ? "비만 전 단계" : "비만 범위"));
+    document.getElementById("bmRes").innerHTML =
+      '<div class="rc-row rc-total" style="border-top:none;padding-top:0;margin-top:0"><span>BMI 지수 (' + lbl + ')</span><strong>' + bmi.toFixed(1) + '</strong></div>';
+  }
+  ["bmH","bmW"].forEach(function(id){ document.getElementById(id).addEventListener("input", calcBmi); });
+
+  function renderVits(){
+    var arr = getByPrefix("ha:vit:");
+    var box = document.getElementById("vtList");
+    box.innerHTML = "";
+    if (!arr.length){ box.innerHTML = '<div class="disclaimer">기록이 없어요. 첫 수치를 추가해 보세요!</div>'; return; }
+    arr.forEach(function(it){
+      var row = document.createElement("div");
+      row.className = "log-row";
+      row.innerHTML = '<div class="log-head"><strong></strong><button type="button" class="btn del">삭제</button></div><div class="log-sub"></div>';
+      row.querySelector("strong").textContent = it.kind + " · " + it.val;
+      row.querySelector(".log-sub").textContent = it.date + (it.memo ? " · " + it.memo : "");
+      row.querySelector(".del").addEventListener("click", function(){
+        localStorage.removeItem("ha:vit:" + it.id);
+        renderVits();
+      });
+      box.appendChild(row);
+    });
+  }
+  document.getElementById("vtAddBtn").addEventListener("click", function(){
+    var val = document.getElementById("vtVal").value.trim();
+    if (!val){ toast("측정값을 입력해 주세요"); return; }
+    var id = String(Date.now()).slice(-9) + Math.floor(Math.random()*90+10);
+    localStorage.setItem("ha:vit:" + id, JSON.stringify({
+      id: id, kind: document.getElementById("vtKind").value, val: val,
+      memo: document.getElementById("vtMemo").value.trim(), date: todayStr(), ts: Date.now()
+    }));
+    document.getElementById("vtVal").value = "";
+    document.getElementById("vtMemo").value = "";
+    renderVits();
+    toast("수치 기록 추가했어요!");
+  });
+  document.getElementById("vtCopyBtn").addEventListener("click", function(){
+    var arr = getByPrefix("ha:vit:").slice(0, 10);
+    if (!arr.length){ toast("복사할 기록이 없어요"); return; }
+    var lines = ["[최근 건강 수치 기록]"].concat(arr.map(function(x){ return "• " + x.date + " " + x.kind + ": " + x.val + (x.memo ? " (" + x.memo + ")" : ""); }));
+    copyText(lines.join("\n"));
+  });
+
+  // Help modal
+  var hBtn=document.getElementById("pkHelpBtn"),hBg=document.getElementById("pkHelpBg"),hX=document.getElementById("pkHelpX"),hOk=document.getElementById("pkHelpOk");
+  function hClose(){ hBg.classList.remove("open"); }
+  hBtn.addEventListener("click", function(){ hBg.classList.add("open"); });
+  hX.addEventListener("click", hClose);
+  hOk.addEventListener("click", hClose);
+  hBg.addEventListener("click", function(e){ if (e.target === hBg) hClose(); });
+
+  // TAB 0: 주변 병원·약국 찾기
+  var NB_DEPTS = (window.initialData && window.initialData.depts) || ["전체", "내과", "이비인후과", "정형외과", "소아과", "피부과", "치과", "안과", "응급실", "약국"];
+  var nbDept = "전체";
+  var nbCoords = null;
+  var nbAreaEl = document.getElementById("nbArea");
+  var nbStatusEl = document.getElementById("nbStatus");
+  var nbListEl = document.getElementById("nbList");
+  var nbMapWrap = document.getElementById("nbMapWrap");
+  var nbMapFrame = document.getElementById("nbMapFrame");
+  var nbMapTitle = document.getElementById("nbMapTitle");
+  var nbMapLink = document.getElementById("nbMapLink");
+
+  try {
+    var lastArea = sessionStorage.getItem("ha:nbArea");
+    if (lastArea) nbAreaEl.value = lastArea;
+  } catch(e){}
+
+  function renderNbDepts(){
+    var box = document.getElementById("nbDeptChips");
+    box.innerHTML = "";
+    NB_DEPTS.forEach(function(d){
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "chip" + (nbDept === d ? " on" : "");
+      b.textContent = d;
+      b.addEventListener("click", function(){
+        nbDept = d;
+        box.querySelectorAll(".chip").forEach(function(c){ c.classList.toggle("on", c === b); });
+        if (nbAreaEl.value.trim() || nbCoords) runNearbySearch();
+      });
+      box.appendChild(b);
+    });
+  }
+
+  function fmtDist(m){
+    if (m === null || m === undefined) return "";
+    if (m < 1000) return Math.round(m) + "m";
+    return (m / 1000).toFixed(1) + "km";
+  }
+
+  function escHtml(s){
+    return String(s || "").replace(/[&<>"]/g, function(c){
+      return ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"})[c];
+    });
+  }
+
+  function renderNbPlaces(data){
+    nbListEl.innerHTML = "";
+    var places = data.places || [];
+    nbStatusEl.textContent = data.area + " · " + data.dept + " 검색 결과 " + places.length + "곳" + (data.cached ? " (최근 조회)" : "") + ". " + (data.note || "공휴일·야간 진료 여부는 방문 전 전화로 확인하세요.");
+    if (!places.length){
+      nbListEl.innerHTML = '<div class="disclaimer">해당 조건으로 검색된 병원·약국이 없어요. 다른 진료과나 역 이름으로 다시 찾아보세요.</div>';
+      return;
+    }
+    places.forEach(function(p){
+      var card = document.createElement("div");
+      card.className = "nb-item";
+      var badges = [];
+      if (p.distance_m !== null && p.distance_m !== undefined) badges.push('<span class="badge">' + escHtml(fmtDist(p.distance_m)) + '</span>');
+      if (p.open_now === true) badges.push('<span class="badge open">영업 중</span>');
+      else if (p.open_now === false) badges.push('<span class="badge closed">영업 종료</span>');
+      if (p.rating) badges.push('<span class="badge warn">★ ' + escHtml(p.rating) + (p.rating_count ? " (" + p.rating_count + ")" : "") + '</span>');
+
+      var metaLines = [];
+      if (p.address) metaLines.push(p.address);
+      if (p.today_hours) metaLines.push("오늘: " + p.today_hours);
+      if (p.category) metaLines.push(p.category);
+
+      var telHref = p.phone ? ("tel:" + String(p.phone).replace(/[^0-9+*#]/g, "")) : "";
+      card.innerHTML =
+        '<div class="nb-head"><div class="nb-name">' + escHtml(p.name) + '</div></div>' +
+        '<div class="nb-badges">' + badges.join("") + '</div>' +
+        '<div class="nb-meta">' + metaLines.map(escHtml).join("<br>") + '</div>' +
+        '<div class="nb-actions">' +
+          (telHref ? '<a class="nb-act" href="' + escHtml(telHref) + '">📞 ' + escHtml(p.phone) + '</a>' : '') +
+          '<button type="button" class="nb-act primary nb-map-btn">🗺️ 지도 보기</button>' +
+          (p.maps_url ? '<a class="nb-act" href="' + escHtml(p.maps_url) + '">↗ 길찾기</a>' : '') +
+        '</div>';
+
+      card.querySelector(".nb-map-btn").addEventListener("click", function(){
+        var lat = Number(p.lat).toFixed(6);
+        var lng = Number(p.lng).toFixed(6);
+        nbMapTitle.textContent = p.name;
+        nbMapFrame.setAttribute("src", "embed/googlemap/" + lat + "," + lng + ",15");
+        if (p.maps_url) nbMapLink.setAttribute("href", p.maps_url);
+        nbMapWrap.classList.add("show");
+        nbMapWrap.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      });
+      nbListEl.appendChild(card);
+    });
+  }
+
+  function runNearbySearch(useGps){
+    var area = nbAreaEl.value.trim();
+    var params = [];
+    params.push("dept=" + encodeURIComponent(nbDept));
+    if (useGps && nbCoords){
+      params.push("lat=" + encodeURIComponent(String(nbCoords.lat)));
+      params.push("lng=" + encodeURIComponent(String(nbCoords.lng)));
+    } else if (area){
+      params.push("area=" + encodeURIComponent(area));
+      if (nbCoords && sessionStorage.getItem("ha:nbArea") === area){
+        params.push("lat=" + encodeURIComponent(String(nbCoords.lat)));
+        params.push("lng=" + encodeURIComponent(String(nbCoords.lng)));
+      }
+      try { sessionStorage.setItem("ha:nbArea", area); } catch(e){}
+    } else {
+      toast("동네·역 이름을 입력하거나 현재 위치 버튼을 눌러 주세요");
+      return;
+    }
+
+    nbStatusEl.textContent = "주변 " + nbDept + " 정보를 찾고 있어요…";
+    nbMapWrap.classList.remove("show");
+    fetch("api/nearby?" + params.join("&"))
+      .then(function(r){ return r.json().then(function(j){ return { ok: r.ok, data: j }; }); })
+      .then(function(res){
+        if (!res.ok || !res.data || !res.data.ok){
+          nbStatusEl.textContent = (res.data && res.data.error) || "검색 결과를 불러오지 못했어요. 다시 시도해 주세요.";
+          return;
+        }
+        if (useGps && res.data.area){
+          nbAreaEl.value = res.data.area;
+          try { sessionStorage.setItem("ha:nbArea", res.data.area); } catch(e){}
+        }
+        renderNbPlaces(res.data);
+      })
+      .catch(function(){
+        nbStatusEl.textContent = "네트워크 또는 서버 연결에 문제가 생겼어요. 잠시 후 다시 눌러 주세요.";
+      });
+  }
+
+  document.getElementById("nbSearchBtn").addEventListener("click", function(){
+    nbCoords = null;
+    runNearbySearch(false);
+  });
+  nbAreaEl.addEventListener("keydown", function(e){
+    if (e.key === "Enter"){ e.preventDefault(); nbCoords = null; runNearbySearch(false); }
+  });
+  document.getElementById("nbGpsBtn").addEventListener("click", function(){
+    if (!navigator.geolocation){
+      nbStatusEl.textContent = "이 화면에서는 위치 기능을 지원하지 않아요. 위 검색창에 동네·역 이름을 입력해 주세요.";
+      return;
+    }
+    nbStatusEl.textContent = "현재 위치를 확인하고 있어요…";
+    navigator.geolocation.getCurrentPosition(
+      function(pos){
+        nbCoords = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+        runNearbySearch(true);
+      },
+      function(){
+        nbStatusEl.textContent = "위치를 가져오지 못했어요. 위치 권한을 허용하거나 위 검색창에 동네·역 이름을 입력해 주세요.";
+      },
+      { enableHighAccuracy: false, timeout: 8000, maximumAge: 60000 }
+    );
+  });
+  document.getElementById("nbMapClose").addEventListener("click", function(){
+    nbMapWrap.classList.remove("show");
+  });
+
+  // Init
+  renderNbDepts(); renderSyms(); updateSummary(); renderVisits(); renderSlots(); renderMeds(); calcIns(); renderDocs(); calcBmi(); renderVits();
+})();
+</script>
+<!-- pk-fb-start -->
+<button type="button" class="pk-fb-btn" id="pkFbBtn" aria-label="불편사항 신고">! 신고</button>
+<div class="pk-fb-bg" id="pkFbBg" role="dialog" aria-modal="true" aria-label="불편사항·의견 게시판">
+  <div class="pk-fb-card">
+    <div class="pk-fb-head">
+      <h3>병원 올인원 · 불편·의견</h3>
+      <button type="button" class="pk-fb-x" id="pkFbX" aria-label="닫기">×</button>
+    </div>
+    <div class="pk-fb-note">이 앱의 글은 <b>내 기기 게시판</b>에만 저장돼요. 제작자에게 직접 보내려면 스토어 앱의 <b>평점·댓글</b>에도 남겨 주세요!</div>
+    <div class="pk-fb-cats" id="pkFbCats">
+      <button type="button" class="pk-fb-cat on" data-c="오류">오류</button>
+      <button type="button" class="pk-fb-cat" data-c="불편">불편</button>
+      <button type="button" class="pk-fb-cat" data-c="아이디어">아이디어</button>
+    </div>
+    <textarea class="pk-fb-ta" id="pkFbTa" placeholder="불편했던 점, 오류 화면, 바라는 기능을 적어 주세요."></textarea>
+    <button type="button" class="pk-fb-sub" id="pkFbSub">게시판에 등록</button>
+    <div class="pk-fb-list" id="pkFbList"></div>
+  </div>
+</div>
+<script>
+(function(){
+  var P="pkfb:16fb4f:";
+  var btn=document.getElementById("pkFbBtn"),bg=document.getElementById("pkFbBg"),x=document.getElementById("pkFbX"),ta=document.getElementById("pkFbTa"),sub=document.getElementById("pkFbSub"),lst=document.getElementById("pkFbList"),cats=document.getElementById("pkFbCats");
+  var cat="오류";
+  function esc(s){return String(s||"").replace(/[&<>"]/g,function(c){return({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"})[c];});}
+  function render(){
+    var arr=[];
+    for(var i=0;i<localStorage.length;i++){
+      var k=localStorage.key(i);
+      if(k&&k.indexOf(P)===0){try{var o=JSON.parse(localStorage.getItem(k));if(o&&o.id)arr.push(o);}catch(e){}}
+    }
+    arr.sort(function(a,b){return (b.ts||0)-(a.ts||0);});
+    if(!arr.length){lst.innerHTML="<div class=pk-fb-note style=text-align:center;margin:0>아직 등록된 글이 없어요.</div>";return;}
+    lst.innerHTML="";
+    arr.forEach(function(it){
+      var d=document.createElement("div");d.className="pk-fb-item";
+      d.innerHTML="<div class=pk-fb-ih><span>["+esc(it.cat)+"] "+esc(it.date)+"</span><button type=button class=pk-fb-del>삭제</button></div><div style=white-space:pre-wrap>"+esc(it.text)+"</div>";
+      d.querySelector(".pk-fb-del").addEventListener("click",function(){localStorage.removeItem(P+it.id);render();});
+      lst.appendChild(d);
+    });
+  }
+  cats.addEventListener("click",function(e){
+    var b=e.target.closest(".pk-fb-cat");if(!b)return;
+    cat=b.dataset.c;
+    cats.querySelectorAll(".pk-fb-cat").forEach(function(c){c.classList.toggle("on",c===b);});
+  });
+  sub.addEventListener("click",function(){
+    var t=ta.value.trim();if(!t){ta.focus();return;}
+    var now=new Date(),ds=now.getFullYear()+"-"+String(now.getMonth()+1).padStart(2,"0")+"-"+String(now.getDate()).padStart(2,"0");
+    var id=String(Date.now()).slice(-9)+Math.floor(Math.random()*90+10);
+    localStorage.setItem(P+id,JSON.stringify({id:id,cat:cat,text:t,date:ds,ts:Date.now()}));
+    ta.value="";render();
+  });
+  btn.addEventListener("click",function(){render();bg.classList.add("open");});
+  x.addEventListener("click",function(){bg.classList.remove("open");});
+  bg.addEventListener("click",function(e){if(e.target===bg)bg.classList.remove("open");});
+})();
+</script>
+<!-- pk-fb-end -->
+
+</body>
+</html>

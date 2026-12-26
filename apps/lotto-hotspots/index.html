@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F6F7F9">
+<title>로또 명당 순위 — 1등 최다 배출 판매점 TOP 50 | 오늘의 1인앱</title>
+<meta name="description" content="동행복권 공개 기록을 모아 전국 1등 최다 배출 판매점 50곳을 순위로 세우고, 지역별 필터와 지도로 위치를 확인해요.">
+<meta property="og:site_name" content="오늘의 1인앱">
+<meta property="og:title" content="로또 명당 순위 — 1등 최다 배출 판매점 TOP 50">
+<meta property="og:description" content="동행복권 공개 기록을 모아 전국 1등 최다 배출 판매점 50곳을 순위로 세우고, 지역별 필터와 지도로 위치를 확인해요.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://hyphersence.github.io/today-solo-app/apps/lotto-hotspots/">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://hyphersence.github.io/today-solo-app/apps/lotto-hotspots/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="로또 명당 순위 — 1등 최다 배출 판매점 TOP 50">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="로또 명당 순위 — 1등 최다 배출 판매점 TOP 50">
+<meta name="twitter:description" content="동행복권 공개 기록을 모아 전국 1등 최다 배출 판매점 50곳을 순위로 세우고, 지역별 필터와 지도로 위치를 확인해요.">
+<meta name="twitter:image" content="https://hyphersence.github.io/today-solo-app/apps/lotto-hotspots/og-image.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon.png?v=1">
+<link rel="apple-touch-icon" sizes="180x180" href="icon.png?v=1">
+<style id="tsa-back-css">
+html,body{overflow-x:clip}
+.tsa-back{width:100%;align-self:stretch;flex:0 0 auto;position:relative;z-index:900;display:flex;align-items:center;gap:6px;height:26px;padding:0 8px;background:#0f172a;color:#dbe4f5;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;font-size:11.5px;font-weight:700;letter-spacing:-.01em;line-height:1;box-sizing:border-box}
+.tsa-back a{display:inline-flex;align-items:center;gap:4px;height:26px;padding:0 4px;color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
+.tsa-back a:active{opacity:.7}
+.tsa-back .tsa-back-cat{margin-left:auto;font-weight:600;opacity:.62;white-space:nowrap}
+</style>
+<style>
+:root{
+  --ground:#F6F7F9; --card:#FFFFFF; --fill:#F3F4F6;
+  --text:#111214; --quiet:#6B7078; --faint:#9AA0A8;
+  --key:#000000; --on-key:#FFFFFF;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --ground:#101114; --card:#1B1D22; --fill:rgb(255 255 255 / .07);
+    --text:#F4F5F7; --quiet:#B6BAC4; --faint:#7E8490;
+    --key:#F4F5F7; --on-key:#111214;
+  }
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{
+  margin:0; background:var(--ground); color:var(--text);
+  font-family:Pretendard,system-ui,sans-serif; font-variant-numeric:tabular-nums;
+  word-break:keep-all; overflow-wrap:break-word;
+}
+.wrap{max-width:520px; margin:0 auto; padding:18px 16px calc(28px + env(safe-area-inset-bottom))}
+
+.top h1{margin:0; font-size:26px; line-height:1.1; letter-spacing:-.02em; text-wrap:balance}
+.top .sub{margin:6px 0 0; font-size:13px; color:var(--quiet)}
+
+.mapcard{margin-top:14px; background:var(--card); border-radius:20px; overflow:hidden}
+#mapframe{display:block; width:100%; height:240px; border:0; background:var(--fill)}
+.minfo{display:flex; align-items:flex-start; gap:10px; padding:12px 14px 14px}
+.mtext{flex:1; min-width:0}
+.mtag{margin:0 0 2px; font-size:12px; color:var(--quiet)}
+.mname{margin:0; font-size:18px; font-weight:700; line-height:1.25}
+.maddr{margin:3px 0 0; font-size:13px; color:var(--quiet); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.mstat{margin:3px 0 0; font-size:12.5px; color:var(--quiet)}
+.mlink{flex:none; display:inline-flex; align-items:center; min-height:44px; padding:0 14px; border-radius:999px; background:var(--fill); color:var(--text); font-size:13px; font-weight:700; text-decoration:none; white-space:nowrap; transition:transform 120ms ease-out}
+.mlink:active{transform:scale(.97)}
+
+.chips{display:flex; gap:8px; overflow-x:auto; margin:14px -16px 0; padding:0 16px 4px; scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none; min-height:44px; padding:0 14px; border:0; border-radius:999px; background:var(--card); color:var(--text); font:inherit; font-weight:600; font-size:14px; white-space:nowrap; cursor:pointer; transition:transform 120ms ease-out}
+.chip span{color:var(--quiet); font-weight:500; font-size:12.5px; margin-left:4px}
+.chip.on{background:var(--key); color:var(--on-key)}
+.chip.on span{color:var(--on-key); opacity:.7}
+.chip:active{transform:scale(.97)}
+
+.list{list-style:none; margin:10px 0 0; padding:0; display:flex; flex-direction:column; gap:2px}
+.row{display:flex; align-items:center; gap:10px; width:100%; min-height:60px; padding:8px 10px; border:0; border-radius:14px; background:transparent; color:inherit; font:inherit; text-align:left; cursor:pointer; transition:transform 120ms ease-out}
+.row:active{transform:scale(.985)}
+.row.sel{background:var(--card)}
+.rk{flex:none; width:26px; text-align:center; font-size:15px; font-weight:700; color:var(--quiet)}
+.row.sel .rk{color:var(--text)}
+.col{flex:1; min-width:0; display:flex; flex-direction:column; gap:2px}
+.nm{font-size:15px; font-weight:700; line-height:1.25; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.sub{font-size:12.5px; color:var(--quiet); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.tag{display:inline-block; margin-left:5px; padding:1px 6px; border-radius:6px; background:var(--fill); color:var(--quiet); font-size:11px; font-weight:600; vertical-align:1px}
+.row.closed .nm, .row.closed .first{opacity:.5}
+.first{flex:none; text-align:right; line-height:1.1}
+.first b{display:block; font-size:20px; font-weight:800; letter-spacing:-.01em}
+.first small{display:block; font-size:11.5px; color:var(--quiet); font-weight:500}
+
+.foot{margin-top:20px; font-size:12px; color:var(--quiet); line-height:1.65}
+.foot p{margin:0 0 6px}
+</style>
+</head>
+<body>
+<div class="tsa-back" role="navigation" aria-label="오늘의 1인앱으로 돌아가기"><a href="../../">← 오늘의 1인앱</a><span class="tsa-back-cat">생활툴 · 오늘의 1인앱</span></div>
+<main class="wrap">
+  <header class="top">
+    <h1>로또 명당</h1>
+    <p class="sub">전국 1등 최다 배출 판매점 TOP 50</p>
+  </header>
+
+  <section class="mapcard" aria-label="선택한 가게 위치">
+    <iframe id="mapframe" title="선택한 가게 위치 지도"></iframe>
+    <div class="minfo">
+      <div class="mtext">
+        <p class="mtag"><span id="miRank">1위</span> · <span id="miRegion">서울</span></p>
+        <p class="mname" id="miName">스파</p>
+        <p class="maddr" id="miAddr">서울 노원구 동일로 1493</p>
+        <p class="mstat" id="miStat"></p>
+      </div>
+      <a class="mlink" id="miLink" href="#" target="_blank" rel="noopener">지도에서 열기</a>
+    </div>
+  </section>
+
+  <div class="chips" id="chips" role="group" aria-label="지역 고르기"></div>
+  <ol class="list" id="list"></ol>
+
+  <footer class="foot">
+    <p>동행복권 공개 기록(제262~1255회, 2026-12-19 추첨까지)을 로또스토리가 정리한 순위를 기준으로 했어요. 인터넷 판매분은 가게가 아니라서 뺐고, 폐점한 곳은 표시해 두었어요.</p>
+    <p>1등 확률은 어느 가게에서 사도 같아요(1/8,145,060). 1등을 많이 낸 가게는 그만큼 표를 많이 판 곳이에요.</p>
+  </footer>
+</main>
+
+<script src="data.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  var SHOPS = window.SHOPS || [];
+  var chipsEl = document.getElementById('chips');
+  var listEl = document.getElementById('list');
+  var frame = document.getElementById('mapframe');
+  var mapcard = document.querySelector('.mapcard');
+  var miRank = document.getElementById('miRank');
+  var miRegion = document.getElementById('miRegion');
+  var miName = document.getElementById('miName');
+  var miAddr = document.getElementById('miAddr');
+  var miStat = document.getElementById('miStat');
+  var miLink = document.getElementById('miLink');
+
+  function lsGet(k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } }
+  function lsSet(k, v) { try { window.localStorage.setItem(k, v); } catch (e) {} }
+  function esc(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  var sel = parseInt(lsGet('sel'), 10);
+  if (!(sel >= 1 && sel <= SHOPS.length)) sel = 1;
+  var filter = '전체';
+
+  function setMap(rankNo) {
+    if (!SHOPS.length) return;
+    var s = SHOPS[rankNo - 1];
+    if (!s) return;
+    miRank.textContent = rankNo + '위';
+    miRegion.textContent = s[2];
+    miName.textContent = s[0];
+    miAddr.textContent = s[1];
+    miStat.textContent = '1등 ' + s[3] + '회 · 2등 ' + s[4] + '회 · 최근 1등 제' + s[5] + '회' + (s[6] ? ' · 폐점' : '');
+    var src = 'https://www.google.com/maps?q=' + Number(s[7]).toFixed(6) + ',' + Number(s[8]).toFixed(6) + '&z=16&output=embed&hl=ko';
+    if (frame.getAttribute('src') !== src) frame.setAttribute('src', src);
+    miLink.href = 'https://www.google.com/maps/search/?api=1&query=' + s[7] + ',' + s[8];
+    var rows = listEl.querySelectorAll('.row');
+    for (var i = 0; i < rows.length; i++) {
+      rows[i].classList.toggle('sel', parseInt(rows[i].getAttribute('data-rank'), 10) === rankNo);
+    }
+  }
+
+  function renderList() {
+    listEl.innerHTML = '';
+    SHOPS.forEach(function (s, i) {
+      if (filter !== '전체' && s[2] !== filter) return;
+      var li = document.createElement('li');
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'row' + (s[6] ? ' closed' : '') + ((i + 1) === sel ? ' sel' : '');
+      b.setAttribute('data-rank', String(i + 1));
+      b.innerHTML = '<span class="rk">' + (i + 1) + '</span>'
+        + '<span class="col"><span class="nm">' + esc(s[0]) + (s[6] ? '<span class="tag">폐점</span>' : '') + '</span>'
+        + '<span class="sub">' + esc(s[1]) + '</span></span>'
+        + '<span class="first"><b>' + s[3] + '</b><small>회 1등</small></span>';
+      b.addEventListener('click', function () {
+        sel = i + 1;
+        lsSet('sel', String(sel));
+        setMap(sel);
+        try { mapcard.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) { mapcard.scrollIntoView(); }
+      });
+      li.appendChild(b);
+      listEl.appendChild(li);
+    });
+  }
+
+  function renderChips() {
+    var counts = {};
+    SHOPS.forEach(function (s) { counts[s[2]] = (counts[s[2]] || 0) + 1; });
+    var regs = Object.keys(counts).sort(function (a, b) { return counts[b] - counts[a] || a.localeCompare(b); });
+    chipsEl.innerHTML = '';
+    var items = [['전체', SHOPS.length]].concat(regs.map(function (r) { return [r, counts[r]]; }));
+    items.forEach(function (p) {
+      var c = document.createElement('button');
+      c.type = 'button';
+      c.className = 'chip' + (p[0] === filter ? ' on' : '');
+      c.innerHTML = esc(p[0]) + '<span>' + p[1] + '</span>';
+      c.addEventListener('click', function () {
+        filter = p[0];
+        renderChips();
+        renderList();
+        setMap(sel);
+      });
+      chipsEl.appendChild(c);
+    });
+  }
+
+  renderChips();
+  renderList();
+  setMap(sel);
+})();
+</script>
+</body>
+</html>

@@ -11,7 +11,9 @@
 | 파일 | 역할 |
 |---|---|
 | `index.html` | 사이트 전체 (디자인·필터·검색·제보 모달이 이 파일 하나에 들어 있음) |
-| `apps.json` | 앱 목록. **새 앱은 여기에만 추가하면 됩니다.** |
+| `apps.json` | 앱 목록. **새 앱은 여기에만 추가하면 됩니다.** (`icon` 필드에 카드 아이콘 이미지 주소) |
+| `apps/<slug>/` | 피클 미니앱의 정적 웹 버전 17개 (각 폴더에 `index.html`·`icon.png`·`og-image.png` + 필요한 에셋) |
+| `icons/` | 기존 별도 라이브 앱 4개(발음 변환기 3종·makelottery)의 허브 카드용 아이콘 |
 | `README.md` | 이 문서 |
 | `robots.txt` · `sitemap.xml` | 검색엔진용 |
 
@@ -51,6 +53,13 @@
 | `id` | 선택 (공유 링크용) | 구분용 영문 소문자·숫자·하이픈. 카드의 **공유 링크**(`?ref=<id>`) 주소에 쓰임. 비어 있으면 주소에서 자동 생성 |
 | `added` | 선택 | 추가한 날짜 `YYYY-MM-DD` (7일 이내면 `NEW`, 지나면 `시드` 표시) |
 | `score` | 선택 | 응원·유입 랭킹 점수(정수, 기본 `0`). 0이면 순위 없이 `NEW`/`시드` 상태, 1 이상이면 점수 내림차순 자동 정렬 + 상위 3개에 `1위`·`2위`·`3위` 배지 |
+
+## 내 앱 웹 버전 (`apps/<slug>/`)
+
+- 주소 형식: `https://hyphersence.github.io/today-solo-app/apps/<slug>/`
+- 2026-12-26 1차 공개(17개): `word-write-note`, `speaking-practice`, `mycar-allinone`, `home-calc-note`, `hospital-allinone`, `today-menu`, `today-wear`, `weekend-plan`, `gf-translator`, `bf-translator`, `ideal-type`, `lotto-picker`, `lotto-hotspots`, `vanishing-point-cam`, `retro-tank`, `pickle-up`, `pickle-run`
+- 원본은 `mini-apps/<slug>/` 이고, 웹 복사본만 손봅니다(상단 복귀 바·OG 메타·`prompt:` 링크 대체·지도 API가 필요한 탭 정리 등).
+- 앱별 `icon.png`(192×192)와 `og-image.png`(1200×630)가 각 폴더에 함께 있습니다.
 
 ### 앱 내리기
 제작자가 "내려 주세요"라고 하면 해당 블록을 지우고 커밋합니다. (또는 Pickle에게 말하면 됩니다.)

@@ -1,0 +1,608 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fbf2e1">
+<title>오늘 뭐 먹지 — 룰렛으로 오늘 메뉴 정하기 | 오늘의 1인앱</title>
+<meta name="description" content="12가지 메뉴가 올라간 룰렛을 돌려 오늘 먹을 메뉴를 정하고, 다른 메뉴 12개로 새로 돌린 뒤 구글 지도에서 동네 파는 집을 찾아요.">
+<meta property="og:site_name" content="오늘의 1인앱">
+<meta property="og:title" content="오늘 뭐 먹지 — 룰렛으로 오늘 메뉴 정하기">
+<meta property="og:description" content="12가지 메뉴가 올라간 룰렛을 돌려 오늘 먹을 메뉴를 정하고, 다른 메뉴 12개로 새로 돌린 뒤 구글 지도에서 동네 파는 집을 찾아요.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://hyphersence.github.io/today-solo-app/apps/today-menu/">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://hyphersence.github.io/today-solo-app/apps/today-menu/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="오늘 뭐 먹지 — 룰렛으로 오늘 메뉴 정하기">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="오늘 뭐 먹지 — 룰렛으로 오늘 메뉴 정하기">
+<meta name="twitter:description" content="12가지 메뉴가 올라간 룰렛을 돌려 오늘 먹을 메뉴를 정하고, 다른 메뉴 12개로 새로 돌린 뒤 구글 지도에서 동네 파는 집을 찾아요.">
+<meta name="twitter:image" content="https://hyphersence.github.io/today-solo-app/apps/today-menu/og-image.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon.png?v=1">
+<link rel="apple-touch-icon" sizes="180x180" href="icon.png?v=1">
+<style id="tsa-back-css">
+html,body{overflow-x:clip}
+.tsa-back{width:100%;align-self:stretch;flex:0 0 auto;position:relative;z-index:900;display:flex;align-items:center;gap:6px;height:26px;padding:0 8px;background:#0f172a;color:#dbe4f5;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;font-size:11.5px;font-weight:700;letter-spacing:-.01em;line-height:1;box-sizing:border-box}
+.tsa-back a{display:inline-flex;align-items:center;gap:4px;height:26px;padding:0 4px;color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
+.tsa-back a:active{opacity:.7}
+.tsa-back .tsa-back-cat{margin-left:auto;font-weight:600;opacity:.62;white-space:nowrap}
+</style>
+<style>
+/* 오늘 뭐 먹지 — 룰렛으로 메뉴를 정하고, 동네에서 파는 집을 찾는다.
+   Look: 축제의 메뉴 룰렛 — 크림빛 종이 바탕 위에 원색 조각 12개가 돌아가는 회전판,
+   꼭대기 포인터, 가운데 노란 허브. 바탕은 따뜻한 크림(#fbf2e1), 어둡게는 초콜릿색(#1b1410). */
+:root{
+  --bg:#fbf2e1;
+  --bg2:#fff9ee;
+  --card:#fffbf2;
+  --ink:#2c1e12;
+  --muted:#7c6a56;
+  --line:rgba(70,45,20,.16);
+  --accent:#c4382c;
+  --accent-ink:#ffffff;
+  --gold:#f2b32c;
+  --gold-ink:#3a2500;
+  --shadow:rgba(110,60,15,.22);
+  --chip:rgba(70,45,20,.07);
+  --glass-a:#ffffff;
+  --glass-b:#f8f2e3;
+  --w1:#c93f33; --w1i:#ffffff;
+  --w2:#f2b32c; --w2i:#3a2500;
+  --w3:#2f7d54; --w3i:#ffffff;
+  --w4:#2c6c94; --w4i:#ffffff;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#1b1410;
+    --bg2:#241a14;
+    --card:#251c15;
+    --ink:#f7eedf;
+    --muted:#b7a48e;
+    --line:rgba(255,238,215,.16);
+    --accent:#ff7562;
+    --accent-ink:#2a0e09;
+    --shadow:rgba(0,0,0,.55);
+    --chip:rgba(255,238,215,.08);
+    --glass-a:#261c15;
+    --glass-b:#1f1712;
+  }
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  min-height:100vh;
+  font-family:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo',sans-serif;
+  color:var(--ink);
+  background:
+    radial-gradient(120% 40% at 50% 0%, var(--bg2) 0%, rgba(255,255,255,0) 70%),
+    var(--bg);
+  padding-bottom:calc(30px + env(safe-area-inset-bottom));
+}
+.wrap{max-width:440px;margin:0 auto;padding:16px 16px 0}
+svg.glyph{width:18px;height:18px;flex:none}
+
+/* header */
+.top{text-align:center;padding:2px 0 0}
+.title{margin:0;font-family:'Jua','Pretendard',sans-serif;font-weight:400;font-size:27px;line-height:1.15;letter-spacing:-.01em}
+.title .q{color:var(--accent)}
+.sub{margin:7px 0 0;font-size:13px;color:var(--muted);line-height:1.5}
+
+/* wheel */
+.wheel-stage{margin-top:14px;display:flex;flex-direction:column;align-items:center}
+.wheel{
+  --d:min(86vw, 348px);
+  position:relative; width:var(--d); height:var(--d);
+  touch-action:manipulation; cursor:pointer;
+  -webkit-user-select:none; user-select:none;
+}
+.wheel-rim{
+  position:absolute; inset:-3px; border-radius:50%;
+  background:repeating-conic-gradient(var(--gold) 0 6deg, #ffe196 6deg 12deg);
+  box-shadow:0 18px 30px -16px var(--shadow);
+}
+.disc{
+  position:absolute; inset:7px; border-radius:50%; overflow:hidden; will-change:transform;
+  box-shadow:inset 0 0 0 2px rgba(0,0,0,.10), inset 0 0 26px rgba(0,0,0,.18);
+  background:#d8a12a;
+}
+.disc::after{
+  content:""; position:absolute; inset:0; border-radius:50%; pointer-events:none;
+  background:radial-gradient(circle at 34% 26%, rgba(255,255,255,.32), rgba(255,255,255,0) 46%);
+}
+.labels{position:absolute; inset:0; pointer-events:none}
+.wl{position:absolute; inset:0; transform:rotate(var(--a))}
+.wl span{
+  position:absolute; left:50%; top:50%;
+  transform:translate(-50%,-50%) translateY(calc(var(--d) * -0.335)) rotate(calc(-1 * var(--a)));
+  font-family:'Jua','Pretendard',sans-serif;
+  font-size:clamp(11.5px, 3.35vw, 14px);
+  line-height:1; color:var(--c); white-space:nowrap; letter-spacing:-.02em;
+}
+.hub{
+  position:absolute; left:50%; top:50%; transform:translate(-50%,-50%);
+  width:calc(var(--d) * .245); height:calc(var(--d) * .245); min-width:70px; min-height:70px;
+  border-radius:50%; border:4px solid var(--bg2);
+  background:radial-gradient(circle at 35% 30%, #ffe08a, var(--gold) 60%, #dfa21a);
+  color:var(--gold-ink); font:inherit; font-family:'Jua','Pretendard',sans-serif;
+  font-size:clamp(15px,4.3vw,18px); cursor:pointer; display:grid; place-items:center;
+  box-shadow:0 6px 14px -4px var(--shadow), inset 0 -3px 6px rgba(0,0,0,.15);
+  z-index:3; padding:0;
+}
+.hub:active{transform:translate(-50%,-50%) scale(.95)}
+.pointer{
+  position:absolute; left:50%; top:-12px; transform:translateX(-50%);
+  width:26px; height:32px; z-index:4; transform-origin:50% 0;
+  background:var(--ink); clip-path:polygon(0 0,100% 0,50% 100%);
+  filter:drop-shadow(0 3px 3px rgba(0,0,0,.3));
+}
+.wheel.spinning .pointer{animation:wig .12s linear infinite alternate}
+@keyframes wig{from{transform:translateX(-50%) rotate(-7deg)}to{transform:translateX(-50%) rotate(7deg)}}
+
+.shuffle{
+  margin-top:18px; display:inline-flex; align-items:center; gap:6px;
+  min-height:44px; padding:0 16px; border-radius:999px;
+  border:1px solid var(--line); background:var(--card); color:var(--ink);
+  font:inherit; font-size:14px; font-weight:600; cursor:pointer;
+}
+.shuffle:active{transform:scale(.97)}
+.shuffle:disabled{opacity:.5}
+
+/* result */
+.meal{text-align:center;margin:20px 0 0}
+.meal-kicker{margin:0;font-size:13px;font-weight:600;color:var(--muted);letter-spacing:.02em}
+.dish{
+  margin:4px 0 0; font-family:'Jua','Pretendard',sans-serif; font-weight:400;
+  font-size:clamp(36px,10.5vw,46px); line-height:1.15; color:var(--ink); word-break:keep-all;
+}
+.dish.empty{color:var(--muted)}
+.dish.landed{animation:landed .45s cubic-bezier(.2,1.5,.4,1) both}
+@keyframes landed{0%{transform:scale(.7);opacity:.3}100%{transform:none;opacity:1}}
+.meal-hint{margin:6px 0 0;font-size:13.5px;color:var(--muted);line-height:1.5}
+
+/* finder */
+.finder{margin-top:22px}
+.f-label{display:block;font-size:14.5px;font-weight:700;margin-bottom:8px}
+.f-row{display:flex;gap:8px}
+#areaInput{
+  flex:1; min-width:0; min-height:48px; border:1px solid var(--line); border-radius:14px;
+  background:var(--card); color:var(--ink); font:inherit; font-size:16px; padding:0 14px;
+  -webkit-appearance:none; appearance:none;
+}
+#areaInput::placeholder{color:var(--muted);opacity:.8}
+.geo{
+  flex:none; width:48px; height:48px; border-radius:14px; border:1px solid var(--line);
+  background:var(--card); color:var(--ink); display:grid; place-items:center; cursor:pointer; padding:0;
+}
+.geo:active{transform:scale(.96)}
+.geo:disabled{opacity:.55}
+.find-btn{
+  margin-top:10px; width:100%; min-height:52px; border:0; border-radius:14px;
+  background:var(--accent); color:var(--accent-ink); font:inherit; font-size:17px; font-weight:700; cursor:pointer;
+}
+.find-btn:active{transform:scale(.985)}
+.find-btn:disabled{opacity:.7}
+.f-msg{margin:10px 2px 0;min-height:1.3em;font-size:13px;line-height:1.5;color:var(--muted)}
+
+.results{margin-top:12px}
+.map-box{margin:0}
+.map-cap{margin:0 0 6px;font-size:13px;font-weight:600;color:var(--ink)}
+#mapFrame{
+  display:block; width:100%; height:220px; border:0; border-radius:16px;
+  background:var(--chip);
+}
+.places{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+.place{position:relative;border:1px solid var(--line);background:var(--card);border-radius:16px;overflow:hidden}
+.place.sel{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
+.place-main{
+  display:block; width:100%; text-align:left; border:0; background:transparent; color:inherit;
+  font:inherit; padding:12px 14px 8px; cursor:pointer;
+}
+.place-main:active{background:var(--chip)}
+.place-name{display:block;font-weight:700;font-size:16px;line-height:1.35;word-break:keep-all;overflow-wrap:anywhere}
+.place-meta{display:block;margin-top:3px;font-size:13px;color:var(--muted)}
+.place-addr{display:block;margin-top:2px;font-size:13px;color:var(--muted);line-height:1.45;overflow-wrap:anywhere}
+.place-link{
+  display:inline-flex; align-items:center; min-height:44px; padding:0 14px 10px;
+  font-size:13px; font-weight:600; color:var(--accent); text-decoration:underline; text-underline-offset:2px;
+}
+.src-note{margin:10px 2px 0;font-size:11.5px;color:var(--muted)}
+
+/* footer */
+.foot{margin-top:30px;padding-top:14px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);line-height:1.7}
+.foot p{margin:0}
+
+@media (prefers-reduced-motion: reduce){
+  .wheel.spinning .pointer{animation:none}
+  .dish.landed{animation:none}
+}
+</style>
+</head>
+<body>
+<div class="tsa-back" role="navigation" aria-label="오늘의 1인앱으로 돌아가기"><a href="../../">← 오늘의 1인앱</a><span class="tsa-back-cat">생활툴 · 오늘의 1인앱</span></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><symbol id="glyph-repeat" viewBox="0 0 24 24"><path d="M17 2l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 11V9a4 4 0 0 1 4-4h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M7 22l-4-4 4-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 13v2a4 4 0 0 1-4 4H3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="glyph-map-pin" viewBox="0 0 24 24"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.6" fill="currentColor"/></symbol></defs></svg>
+<main class="wrap">
+  <header class="top">
+    <h1 class="title">오늘 뭐 먹지<span class="q">?</span></h1>
+    <p class="sub">룰렛을 돌리면 오늘의 메뉴가 정해져요</p>
+  </header>
+
+  <section class="wheel-stage" aria-label="메뉴 룰렛">
+    <div class="wheel" id="wheel">
+      <div class="wheel-rim" aria-hidden="true"></div>
+      <div class="disc" id="disc">
+        <div class="labels" id="labels"></div>
+      </div>
+      <button type="button" class="hub" id="hub" aria-label="룰렛 돌리기">
+        <span id="hubText">돌리기</span>
+      </button>
+      <div class="pointer" aria-hidden="true"></div>
+    </div>
+    <button type="button" class="shuffle" id="shuffleBtn">
+      <svg class="glyph" aria-hidden="true"><use href="#glyph-repeat"></use></svg>
+      <span>다른 메뉴 12개</span>
+    </button>
+  </section>
+
+  <section class="meal" id="meal" aria-live="polite">
+    <p class="meal-kicker">오늘의 메뉴</p>
+    <h2 class="dish empty" id="dish">?</h2>
+    <p class="meal-hint" id="mealHint">룰렛을 돌리면 오늘의 메뉴가 정해져요</p>
+  </section>
+
+  <section class="finder" id="finder" hidden>
+    <label class="f-label" for="areaInput">어디 근처에서 찾을까요?</label>
+    <div class="f-row">
+      <input id="areaInput" type="text" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="동네·역 이름 (예: 성수동, 강남역)" maxlength="30">
+      <button type="button" class="geo" id="geoBtn" aria-label="현재 위치로 찾기" title="현재 위치로 찾기">
+        <svg class="glyph" aria-hidden="true"><use href="#glyph-map-pin"></use></svg>
+      </button>
+    </div>
+    <button type="button" class="find-btn" id="findBtn">파는 집 찾기</button>
+    <p class="f-msg" id="fMsg" role="status"></p>
+    <div class="results" id="results" hidden>
+      <div class="map-box">
+        <p class="map-cap" id="mapCap"></p>
+        <iframe id="mapFrame" title="가게 위치 지도" loading="lazy"></iframe>
+      </div>
+      <ol class="places" id="places"></ol>
+      <p class="src-note" id="srcNote"></p>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <p>메뉴는 룰렛으로 무작위로 정해지고, 파는 집은 구글 지도 검색으로 이어져요. 실제 영업 여부와 영업시간은 방문 전에 확인해 주세요.</p>
+  </footer>
+</main>
+
+<script>
+(function () {
+  'use strict';
+
+  var POOL = ['김치찌개','된장찌개','순두부','부대찌개','제육볶음','비빔밥','국밥','칼국수','돈까스','짜장면','짬뽕','우동','초밥','떡볶이','마라탕','쌀국수','샐러드','치킨','피자','삼겹살'];
+  var DEFAULT_WHEEL = ['김치찌개','제육볶음','비빔밥','돈까스','짜장면','짬뽕','국밥','칼국수','초밥','떡볶이','마라탕','샐러드'];
+  var WEDGES = 12, SEG = 360 / WEDGES;
+  var SPIN_MS = 4200;
+
+  var ERR_TEXT = {
+    none: '근처에서 이 메뉴 파는 집을 찾지 못했어요. 동네 이름을 조금 넓게 적어 보세요.',
+    lookup_failed: '지금은 가게를 찾지 못했어요. 잠시 뒤 다시 해 주세요.',
+    geocode_failed: '현재 위치로는 동네를 찾지 못했어요. 동네 이름을 직접 적어 주세요.',
+    default: '가게를 찾지 못했어요. 잠시 뒤 다시 해 주세요.'
+  };
+
+  function lsGet(k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } }
+  function lsSet(k, v) { try { window.localStorage.setItem(k, v); } catch (e) {} }
+  function rnd(n) {
+    if (window.crypto && window.crypto.getRandomValues) {
+      var a = new Uint32Array(1);
+      window.crypto.getRandomValues(a);
+      return a[0] % n;
+    }
+    return Math.floor(Math.random() * n);
+  }
+
+  var wheelEl = document.getElementById('wheel');
+  var discEl = document.getElementById('disc');
+  var labelsEl = document.getElementById('labels');
+  var hubEl = document.getElementById('hub');
+  var hubTextEl = document.getElementById('hubText');
+  var shuffleBtn = document.getElementById('shuffleBtn');
+  var dishEl = document.getElementById('dish');
+  var mealHintEl = document.getElementById('mealHint');
+  var finderEl = document.getElementById('finder');
+  var areaInput = document.getElementById('areaInput');
+  var geoBtn = document.getElementById('geoBtn');
+  var findBtn = document.getElementById('findBtn');
+  var fMsg = document.getElementById('fMsg');
+  var resultsEl = document.getElementById('results');
+  var mapFrame = document.getElementById('mapFrame');
+  var mapCap = document.getElementById('mapCap');
+  var placesEl = document.getElementById('places');
+  var srcNote = document.getElementById('srcNote');
+
+  var wheelNames = [];
+  var rotation = 0;
+  var spinning = false;
+  var dish = null;
+  var area = lsGet('area') || '';
+  var findBusy = false;
+  var lastList = [];
+
+  /* ---- wheel data ---- */
+  function validWheel(a) {
+    if (!Array.isArray(a) || a.length !== WEDGES) return false;
+    var seen = {};
+    for (var i = 0; i < a.length; i++) {
+      if (typeof a[i] !== 'string' || POOL.indexOf(a[i]) < 0) return false;
+      if (seen[a[i]]) return false;
+      seen[a[i]] = true;
+    }
+    return true;
+  }
+  function loadWheel() {
+    try {
+      var a = JSON.parse(lsGet('wheel') || 'null');
+      if (validWheel(a)) return a;
+    } catch (e) {}
+    return DEFAULT_WHEEL.slice();
+  }
+
+  function paintWheel() {
+    var stops = [];
+    for (var i = 0; i < WEDGES; i++) {
+      stops.push('var(--w' + (i % 4 + 1) + ') ' + (i * SEG) + 'deg ' + ((i + 1) * SEG) + 'deg');
+    }
+    discEl.style.background = 'conic-gradient(from ' + (-SEG / 2) + 'deg, ' + stops.join(', ') + ')';
+  }
+
+  function buildLabels() {
+    labelsEl.innerHTML = '';
+    wheelNames.forEach(function (name, i) {
+      var wl = document.createElement('div');
+      wl.className = 'wl';
+      wl.style.setProperty('--a', (i * SEG) + 'deg');
+      wl.style.setProperty('--c', 'var(--w' + (i % 4 + 1) + 'i)');
+      var s = document.createElement('span');
+      s.textContent = name;
+      wl.appendChild(s);
+      labelsEl.appendChild(wl);
+    });
+  }
+
+  /* ---- sound ---- */
+  var ac = null, acTried = false;
+  function ding() {
+    try {
+      if (!acTried) {
+        acTried = true;
+        if (typeof window.AudioContext === 'function') ac = new window.AudioContext();
+      }
+      if (!ac) return;
+      if (ac.state === 'suspended') ac.resume();
+      [660, 880].forEach(function (f, i) {
+        var o = ac.createOscillator(), g = ac.createGain();
+        o.type = 'sine'; o.frequency.value = f;
+        var t = ac.currentTime + i * 0.11;
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.exponentialRampToValueAtTime(0.07, t + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + 0.3);
+        o.connect(g); g.connect(ac.destination);
+        o.start(t); o.stop(t + 0.32);
+      });
+    } catch (e) {}
+  }
+
+  /* ---- spinning ---- */
+  function resetResults() {
+    lastList = [];
+    placesEl.innerHTML = '';
+    resultsEl.hidden = true;
+    mapCap.textContent = '';
+    srcNote.textContent = '';
+    mapFrame.removeAttribute('src');
+    fMsg.textContent = '';
+  }
+
+  function setDish(name, fresh) {
+    dish = name;
+    if (fresh) lsSet('lastDish', name);
+    dishEl.textContent = name;
+    dishEl.classList.remove('empty');
+    if (fresh) {
+      dishEl.classList.remove('landed');
+      void dishEl.offsetWidth;
+      dishEl.classList.add('landed');
+    }
+    mealHintEl.textContent = '오늘은 이걸로! 마음에 안 들면 다시 돌려요.';
+    finderEl.hidden = false;
+    if (!areaInput.value && area) areaInput.value = area;
+    resetResults();
+  }
+
+  function spin() {
+    if (spinning) return;
+    spinning = true;
+    hubEl.disabled = true;
+    hubTextEl.textContent = '도는 중';
+    shuffleBtn.disabled = true;
+    wheelEl.classList.add('spinning');
+    resetResults();
+
+    var idx = rnd(WEDGES);
+    var targetMod = (360 - idx * SEG) % 360;
+    var turns = 5 + rnd(2);
+    var reduce = false;
+    try { reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+    var base = Math.ceil((rotation - targetMod) / 360) * 360 + targetMod;
+    var final = base + turns * 360;
+
+    if (reduce) {
+      discEl.style.transition = 'none';
+      discEl.style.transform = 'rotate(' + base + 'deg)';
+      rotation = base;
+    } else {
+      discEl.style.transition = 'transform ' + SPIN_MS + 'ms cubic-bezier(.12,.66,.06,1)';
+      discEl.style.transform = 'rotate(' + final + 'deg)';
+      rotation = final;
+    }
+
+    window.setTimeout(function () {
+      spinning = false;
+      hubEl.disabled = false;
+      hubTextEl.textContent = '돌리기';
+      shuffleBtn.disabled = false;
+      wheelEl.classList.remove('spinning');
+      setDish(wheelNames[idx], true);
+      ding();
+    }, reduce ? 40 : SPIN_MS + 90);
+  }
+
+  function shuffleWheel() {
+    if (spinning) return;
+    var pool = POOL.slice();
+    for (var i = pool.length - 1; i > 0; i--) {
+      var j = rnd(i + 1);
+      var t = pool[i]; pool[i] = pool[j]; pool[j] = t;
+    }
+    var next = pool.slice(0, WEDGES);
+    if (next.join(',') === wheelNames.join(',')) {
+      var t2 = next[0]; next[0] = next[1]; next[1] = t2;
+    }
+    wheelNames = next;
+    lsSet('wheel', JSON.stringify(wheelNames));
+    buildLabels();
+  }
+
+  /* ---- find places ---- */
+  function showMsg(text) { fMsg.textContent = text || ''; }
+
+  function findNearby(coords) {
+    if (findBusy || !dish) return;
+    var a = (areaInput.value || '').trim();
+    if (!coords && !a) { showMsg('동네나 역 이름을 적어 주세요. (예: 성수동, 강남역)'); areaInput.focus(); return; }
+    if (a && a !== area) { area = a; lsSet('area', area); }
+    var q = a ? (a + ' ' + dish) : dish;
+    var gm = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q);
+    showMsg(coords && !a ? ('현재 위치 주변의 ‘' + dish + '’을(를) 구글 지도에서 찾아요. 새 창이 열려요.') : ('구글 지도에서 ‘' + q + '’ 검색을 열어요. 새 창이 열려요.'));
+    resultsEl.hidden = true;
+    var w = null;
+    try { w = window.open(gm, '_blank'); } catch (e) {}
+    if (w) { try { w.opener = null; } catch (e) {} } else { location.href = gm; }
+  }
+
+  function cleanCategory(c) {
+    if (!c) return '';
+    var parts = c.split('>').map(function (s) { return s.trim(); }).filter(Boolean);
+    parts = parts.filter(function (s) { return s !== '음식점' && s !== '음식점·카페' && s !== '카페'; });
+    return parts.slice(0, 2).join(' · ');
+  }
+
+  function selectPlace(i, noScroll) {
+    var p = lastList[i];
+    if (!p) return;
+    var items = placesEl.querySelectorAll('.place');
+    for (var k = 0; k < items.length; k++) {
+      var b = items[k].querySelector('.place-main');
+      var on = (k === i);
+      items[k].classList.toggle('sel', on);
+      if (b) b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+    mapCap.textContent = p.name;
+    mapFrame.src = 'embed/googlemap/' + Number(p.lat).toFixed(6) + ',' + Number(p.lng).toFixed(6) + ',16';
+    if (!noScroll) {
+      try { mapFrame.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {}
+    }
+  }
+
+  function renderPlaces(data) {
+    lastList = (data.places || []).slice(0, 6);
+    placesEl.innerHTML = '';
+    var sources = [];
+    lastList.forEach(function (p, i) {
+      if (p.source && sources.indexOf(p.source) < 0) sources.push(p.source);
+      var li = document.createElement('li');
+      li.className = 'place' + (i === 0 ? ' sel' : '');
+      var btn = document.createElement('button');
+      btn.type = 'button'; btn.className = 'place-main';
+      btn.setAttribute('aria-pressed', i === 0 ? 'true' : 'false');
+
+      var nm = document.createElement('span'); nm.className = 'place-name'; nm.textContent = p.name;
+      btn.appendChild(nm);
+
+      var bits = [];
+      if (p.rating != null) bits.push('★ ' + Number(p.rating).toFixed(1) + (p.reviews ? ' (' + p.reviews + ')' : ''));
+      var cat = cleanCategory(p.category);
+      if (cat) bits.push(cat);
+      if (bits.length) {
+        var meta = document.createElement('span'); meta.className = 'place-meta'; meta.textContent = bits.join(' · ');
+        btn.appendChild(meta);
+      }
+      if (p.address) {
+        var ad = document.createElement('span'); ad.className = 'place-addr'; ad.textContent = p.address;
+        btn.appendChild(ad);
+      }
+      btn.addEventListener('click', function () { selectPlace(i, false); });
+      li.appendChild(btn);
+      if (p.url && p.url.indexOf('http') === 0) {
+        var a = document.createElement('a');
+        a.className = 'place-link'; a.href = p.url; a.target = '_blank'; a.rel = 'noopener noreferrer';
+        a.textContent = '지도에서 보기';
+        li.appendChild(a);
+      }
+      placesEl.appendChild(li);
+    });
+    srcNote.textContent = sources.length ? ('출처: ' + sources.join(' · ')) : '';
+    resultsEl.hidden = false;
+    selectPlace(0, true);
+  }
+
+  function geoFind() {
+    if (findBusy) return;
+    if (!navigator.geolocation) {
+      showMsg('이 기기에서는 위치를 바로 쓸 수 없어요. 동네 이름을 적어 주세요.');
+      return;
+    }
+    showMsg('현재 위치를 확인하는 중…');
+    geoBtn.disabled = true;
+    navigator.geolocation.getCurrentPosition(function (pos) {
+      geoBtn.disabled = false;
+      findNearby({ lat: pos.coords.latitude, lng: pos.coords.longitude });
+    }, function () {
+      geoBtn.disabled = false;
+      showMsg('위치를 바로 쓸 수 없어요. 동네나 역 이름을 적어 주세요.');
+    }, { timeout: 8000, maximumAge: 60000 });
+  }
+
+  /* ---- events ---- */
+  wheelEl.addEventListener('click', function () { spin(); });
+  shuffleBtn.addEventListener('click', shuffleWheel);
+  findBtn.addEventListener('click', function () { findNearby(null); });
+  geoBtn.addEventListener('click', geoFind);
+  areaInput.addEventListener('change', function () {
+    var v = (areaInput.value || '').trim();
+    if (v && v !== area) { area = v; lsSet('area', v); }
+  });
+  areaInput.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') { e.preventDefault(); findNearby(null); }
+  });
+
+  /* ---- boot ---- */
+  wheelNames = loadWheel();
+  buildLabels();
+  paintWheel();
+  areaInput.value = area;
+
+  var stored = lsGet('lastDish');
+  if (stored && POOL.indexOf(stored) >= 0) {
+    setDish(stored, false);
+  } else {
+    dishEl.textContent = '?';
+    dishEl.classList.add('empty');
+  }
+})();
+</script>
+</body>
+</html>

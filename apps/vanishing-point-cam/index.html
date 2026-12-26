@@ -1,0 +1,1478 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>소실점 뷰파인더 — 사진으로 배우는 1·2·3점 투시 | 오늘의 1인앱</title>
+<meta name="description" content="사진을 고르거나 샘플 그림으로 1·2·3점 소실점과 수평선, 삼분할을 그려 보며 구도와 원근을 눈으로 배우는 도구.">
+<meta property="og:site_name" content="오늘의 1인앱">
+<meta property="og:title" content="소실점 뷰파인더 — 사진으로 배우는 1·2·3점 투시">
+<meta property="og:description" content="사진을 고르거나 샘플 그림으로 1·2·3점 소실점과 수평선, 삼분할을 그려 보며 구도와 원근을 눈으로 배우는 도구.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://hyphersence.github.io/today-solo-app/apps/vanishing-point-cam/">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://hyphersence.github.io/today-solo-app/apps/vanishing-point-cam/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="소실점 뷰파인더 — 사진으로 배우는 1·2·3점 투시">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="소실점 뷰파인더 — 사진으로 배우는 1·2·3점 투시">
+<meta name="twitter:description" content="사진을 고르거나 샘플 그림으로 1·2·3점 소실점과 수평선, 삼분할을 그려 보며 구도와 원근을 눈으로 배우는 도구.">
+<meta name="twitter:image" content="https://hyphersence.github.io/today-solo-app/apps/vanishing-point-cam/og-image.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon.png?v=1">
+<link rel="apple-touch-icon" sizes="180x180" href="icon.png?v=1">
+<style id="tsa-back-css">
+html,body{overflow-x:clip}
+.tsa-back{width:100%;align-self:stretch;flex:0 0 auto;position:relative;z-index:900;display:flex;align-items:center;gap:6px;height:26px;padding:0 8px;background:#0f172a;color:#dbe4f5;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;font-size:11.5px;font-weight:700;letter-spacing:-.01em;line-height:1;box-sizing:border-box}
+.tsa-back a{display:inline-flex;align-items:center;gap:4px;height:26px;padding:0 4px;color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
+.tsa-back a:active{opacity:.7}
+.tsa-back .tsa-back-cat{margin-left:auto;font-weight:600;opacity:.62;white-space:nowrap}
+</style>
+<style>
+/*
+  Three possible physical inspirations:
+  1. Matte black optical rangefinder viewfinder with etched glass reticle lines and red/cyan/amber focus indicators.
+  2. Architect's translucent vellum over cyanotype blueprint paper.
+  3. Wooden director's viewfinder slate with matte framing masks.
+
+  Chosen: Matte black optical rangefinder viewfinder (#0b0d10 ground).
+  Fits a camera-angle & vanishing-point tool directly — edge-to-edge live canvas sits inside hairline viewfinder frame ticks,
+  controls rest in a single compact bottom deck like camera dials, and coordinates appear in crisp JetBrains Mono.
+*/
+:root {
+  --bg: #0b0d10;
+  --panel: #14171c;
+  --panel-2: #1c2027;
+  --line: rgba(255,255,255,0.12);
+  --text: #f3f5f8;
+  --muted: #9aa3b2;
+  --vp1: #38bdf8;
+  --vp2: #f59e0b;
+  --vp3: #34d399;
+  --horizon: #ff4d5a;
+  --accent: #38bdf8;
+  --ok: #34d399;
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Pretendard, -apple-system, BlinkMacSystemFont, sans-serif;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: calc(100dvh - 26px);
+  max-width: 100%;
+  background: var(--bg);
+}
+
+/* Top HUD bar */
+.hud {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: max(10px, env(safe-area-inset-top)) 14px 8px;
+  background: linear-gradient(180deg, rgba(11,13,16,0.98) 0%, rgba(11,13,16,0.86) 100%);
+  border-bottom: 1px solid var(--line);
+  z-index: 10;
+  flex-shrink: 0;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.brand-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--horizon);
+  box-shadow: 0 0 8px rgba(255,77,90,0.7);
+  flex-shrink: 0;
+}
+.brand-title {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+.metrics {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: "JetBrains Mono", Pretendard, monospace;
+  font-size: 11px;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.metrics::-webkit-scrollbar { display: none; }
+.metric b { color: var(--text); font-weight: 600; }
+.metric.m-vp1 b { color: var(--vp1); }
+.metric.m-vp2 b { color: var(--vp2); }
+.metric.m-vp3 b { color: var(--vp3); }
+.metric.m-roll b { color: var(--horizon); }
+
+/* Viewfinder stage */
+.stage-wrap {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #07080a;
+  overflow: hidden;
+  touch-action: none;
+}
+
+canvas#view {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  touch-action: none;
+}
+
+/* Corner optical ticks */
+.tick {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border-color: rgba(255,255,255,0.36);
+  border-style: solid;
+  pointer-events: none;
+}
+.tick.tl { top: 10px; left: 10px; border-width: 1.5px 0 0 1.5px; }
+.tick.tr { top: 10px; right: 10px; border-width: 1.5px 1.5px 0 0; }
+.tick.bl { bottom: 10px; left: 10px; border-width: 0 0 1.5px 1.5px; }
+.tick.br { bottom: 10px; right: 10px; border-width: 0 1.5px 1.5px 0; }
+
+/* Subtle status pill */
+.status-pill {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(11,13,16,0.78);
+  border: 1px solid rgba(255,255,255,0.16);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text);
+  pointer-events: none;
+  white-space: nowrap;
+  backdrop-filter: blur(6px);
+  opacity: 0.94;
+}
+
+/* Off-screen VP chips */
+.vp-badges {
+  position: absolute;
+  bottom: 10px;
+  left: 12px;
+  right: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  pointer-events: none;
+}
+.vp-chip {
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: rgba(11,13,16,0.82);
+  border: 1px solid var(--line);
+  font-family: "JetBrains Mono", Pretendard, monospace;
+  font-size: 10.5px;
+  color: var(--text);
+}
+.vp-chip.c1 { border-color: rgba(56,189,248,0.55); color: var(--vp1); }
+.vp-chip.c2 { border-color: rgba(245,158,11,0.55); color: var(--vp2); }
+.vp-chip.c3 { border-color: rgba(52,211,153,0.55); color: var(--vp3); }
+
+/* Bottom control deck */
+.deck {
+  flex-shrink: 0;
+  background: var(--panel);
+  border-top: 1px solid var(--line);
+  padding: 10px 12px max(12px, env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.row-scroll {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.row-scroll::-webkit-scrollbar { display: none; }
+
+button, label.btn {
+  appearance: none;
+  border: 1px solid var(--line);
+  background: var(--panel-2);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: transform 0.08s ease, background 0.12s ease, border-color 0.12s ease;
+}
+button:active, label.btn:active { transform: scale(0.96); }
+
+button.primary, label.btn.primary {
+  background: #f3f5f8;
+  color: #0b0d10;
+  border-color: #f3f5f8;
+  flex: 1.25;
+}
+button.save-btn {
+  background: rgba(56,189,248,0.14);
+  border-color: rgba(56,189,248,0.5);
+  color: var(--vp1);
+  flex: 0.9;
+}
+button.chip {
+  min-height: 36px;
+  padding: 0 10px;
+  font-size: 11.5px;
+  border-radius: 8px;
+  color: var(--muted);
+}
+button.chip.on {
+  background: rgba(255,255,255,0.12);
+  border-color: rgba(255,255,255,0.34);
+  color: var(--text);
+}
+button.chip.on-c1 {
+  background: rgba(56,189,248,0.16);
+  border-color: rgba(56,189,248,0.6);
+  color: var(--vp1);
+}
+button.chip.on-c2 {
+  background: rgba(245,158,11,0.16);
+  border-color: rgba(245,158,11,0.6);
+  color: var(--vp2);
+}
+button.chip.on-c3 {
+  background: rgba(52,211,153,0.16);
+  border-color: rgba(52,211,153,0.6);
+  color: var(--vp3);
+}
+button.chip.on-red {
+  background: rgba(255,77,90,0.16);
+  border-color: rgba(255,77,90,0.6);
+  color: var(--horizon);
+}
+
+input[type="file"] { display: none; }
+
+/* Wide layout */
+@media (min-width: 780px) {
+  .app { flex-direction: row; }
+  .main-col { flex: 1; display: flex; flex-direction: column; min-width: 0; height: 100%; }
+  .deck {
+    width: 268px;
+    border-top: 0;
+    border-left: 1px solid var(--line);
+    padding: 18px 14px;
+    justify-content: flex-start;
+    gap: 12px;
+  }
+  .row-scroll { flex-wrap: wrap; overflow: visible; }
+  .row { flex-wrap: wrap; }
+  button.primary, label.btn.primary, button.save-btn { flex: 1 1 100%; }
+}
+@media (max-width: 779px) {
+  .main-col { display: contents; }
+}
+
+.deck-label {
+  display: none;
+  font-size: 11px;
+  color: var(--muted);
+  font-weight: 600;
+  margin-bottom: -4px;
+}
+@media (min-width: 780px) { .deck-label { display: block; } }
+
+.download-link {
+  display: none;
+}
+
+.toast {
+  position: absolute;
+  bottom: 48px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(20,23,28,0.92);
+  border: 1px solid rgba(255,255,255,0.2);
+  color: var(--text);
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  white-space: nowrap;
+  z-index: 20;
+}
+.toast.show { opacity: 1; }
+</style>
+</head>
+<body>
+<div class="tsa-back" role="navigation" aria-label="오늘의 1인앱으로 돌아가기"><a href="../../">← 오늘의 1인앱</a><span class="tsa-back-cat">생활툴 · 오늘의 1인앱</span></div>
+<div class="app">
+  <div class="main-col">
+    <header class="hud">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <span class="brand-title">소실점 뷰파인더</span>
+      </div>
+      <div class="metrics" id="metrics">
+        <span class="metric m-vp1">VP1 <b id="mVp1">—</b></span>
+        <span class="metric m-vp2" id="mVp2Wrap" style="display:none">VP2 <b id="mVp2">—</b></span>
+        <span class="metric m-vp3" id="mVp3Wrap" style="display:none">VP3 <b id="mVp3">—</b></span>
+        <span class="metric m-roll">수평 <b id="mRoll">0.0°</b></span>
+      </div>
+    </header>
+
+    <main class="stage-wrap" id="stageWrap">
+      <canvas id="view"></canvas>
+      <div class="tick tl"></div>
+      <div class="tick tr"></div>
+      <div class="tick bl"></div>
+      <div class="tick br"></div>
+      <div class="status-pill" id="statusPill">1점 투시 · 샘플 복도</div>
+      <div class="vp-badges" id="vpBadges"></div>
+      <div class="toast" id="toast"></div>
+    </main>
+  </div>
+
+  <aside class="deck">
+    <div class="row">
+      <label class="btn primary" for="fileInput">사진 선택 / 촬영</label>
+      <input id="fileInput" type="file" accept="image/*">
+      <button class="save-btn" id="btnSave" type="button">저장</button>
+    </div>
+
+    <div class="deck-label">투시 · 모드</div>
+    <div class="row-scroll">
+      <button class="chip on-c1" id="btnMode1" type="button">1점</button>
+      <button class="chip" id="btnMode2" type="button">2점</button>
+      <button class="chip" id="btnMode3" type="button">3점</button>
+      <button class="chip on" id="btnAuto" type="button">자동 검출</button>
+      <button class="chip" id="btnManual" type="button">수동 보정</button>
+    </div>
+
+    <div class="deck-label">표시 레이어</div>
+    <div class="row-scroll">
+      <button class="chip on-c1" id="togRays" type="button">소실선</button>
+      <button class="chip on-red" id="togHorizon" type="button">수평선</button>
+      <button class="chip on" id="togGrid" type="button">삼분할</button>
+      <button class="chip" id="togEdges" type="button">검출선</button>
+    </div>
+
+    <div class="deck-label">샘플 앵글</div>
+    <div class="row-scroll">
+      <button class="chip on" id="smp1" type="button">복도(1점)</button>
+      <button class="chip" id="smp2" type="button">코너 건물(2점)</button>
+      <button class="chip" id="smp3" type="button">로우앵글(3점)</button>
+      <button class="chip" id="smp4" type="button">가로수길(1점)</button>
+    </div>
+  </aside>
+</div>
+<a class="download-link" id="dlLink" download="vanishing-point.png"></a>
+
+<script>
+(function() {
+  const canvas = document.getElementById('view');
+  const ctx = canvas.getContext('2d');
+  const stageWrap = document.getElementById('stageWrap');
+  const fileInput = document.getElementById('fileInput');
+  const statusPill = document.getElementById('statusPill');
+  const vpBadges = document.getElementById('vpBadges');
+  const toastEl = document.getElementById('toast');
+  const dlLink = document.getElementById('dlLink');
+
+  const mVp1 = document.getElementById('mVp1');
+  const mVp2 = document.getElementById('mVp2');
+  const mVp2Wrap = document.getElementById('mVp2Wrap');
+  const mVp3 = document.getElementById('mVp3');
+  const mVp3Wrap = document.getElementById('mVp3Wrap');
+  const mRoll = document.getElementById('mRoll');
+
+  // State
+  const state = {
+    sourceCanvas: document.createElement('canvas'),
+    sourceName: '샘플 복도',
+    imgW: 900,
+    imgH: 1200,
+    mode: 1,         // 1, 2, or 3 point perspective
+    control: 'auto', // 'auto' | 'manual'
+    showRays: true,
+    showHorizon: true,
+    showGrid: true,
+    showEdges: false,
+    // Detected / active vanishing points in normalized image coords [0..1] (may be <0 or >1)
+    vp1: { x: 0.5, y: 0.44, conf: 0 },
+    vp2: null,
+    vp3: null,
+    detectedSegs1: [],
+    detectedSegs2: [],
+    detectedSegs3: [],
+    allSegs: [],
+    // Manual drag handle ('vp1' | 'vp2' | 'vp3' | null)
+    dragging: null,
+    sampleId: 1
+  };
+
+  function toast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastEl._t);
+    toastEl._t = setTimeout(() => toastEl.classList.remove('show'), 1800);
+  }
+
+  // Generate crisp synthetic architectural perspective samples so the app opens ready-to-use
+  function makeSample(id) {
+    state.sampleId = id;
+    const W = 900, H = 1200;
+    const sc = state.sourceCanvas;
+    sc.width = W; sc.height = H;
+    state.imgW = W; state.imgH = H;
+    const g = sc.getContext('2d');
+
+    if (id === 1) {
+      // 1-point perspective corridor
+      state.sourceName = '샘플 복도';
+      state.mode = 1;
+      const vx = W * 0.51, vy = H * 0.45;
+      const grad = g.createLinearGradient(0, 0, 0, H);
+      grad.addColorStop(0, '#182230');
+      grad.addColorStop(0.45, '#253142');
+      grad.addColorStop(1, '#12161c');
+      g.fillStyle = grad;
+      g.fillRect(0, 0, W, H);
+
+      // Floor plane
+      g.fillStyle = '#202630';
+      g.beginPath(); g.moveTo(0, H); g.lineTo(W, H); g.lineTo(vx + 72, vy + 86); g.lineTo(vx - 72, vy + 86); g.closePath(); g.fill();
+      // Ceiling plane
+      g.fillStyle = '#1b2433';
+      g.beginPath(); g.moveTo(0, 0); g.lineTo(W, 0); g.lineTo(vx + 72, vy - 86); g.lineTo(vx - 72, vy - 86); g.closePath(); g.fill();
+      // Left wall
+      g.fillStyle = '#2f3a4a';
+      g.beginPath(); g.moveTo(0, 0); g.lineTo(vx - 72, vy - 86); g.lineTo(vx - 72, vy + 86); g.lineTo(0, H); g.closePath(); g.fill();
+      // Right wall
+      g.fillStyle = '#26303f';
+      g.beginPath(); g.moveTo(W, 0); g.lineTo(vx + 72, vy - 86); g.lineTo(vx + 72, vy + 86); g.lineTo(W, H); g.closePath(); g.fill();
+      // Back wall glow
+      const bg = g.createRadialGradient(vx, vy, 12, vx, vy, 140);
+      bg.addColorStop(0, '#e0f2fe');
+      bg.addColorStop(0.55, '#64748b');
+      bg.addColorStop(1, '#1e293b');
+      g.fillStyle = bg;
+      g.fillRect(vx - 72, vy - 86, 144, 172);
+
+      // Strong architectural lines converging to (vx, vy)
+      g.strokeStyle = 'rgba(226,232,240,0.68)';
+      g.lineWidth = 4;
+      for (const [sx, sy] of [
+        [0, 0], [W, 0], [0, H], [W, H],
+        [0, H * 0.22], [W, H * 0.22], [0, H * 0.72], [W, H * 0.72],
+        [W * 0.2, 0], [W * 0.8, 0], [W * 0.24, H], [W * 0.76, H]
+      ]) {
+        g.beginPath(); g.moveTo(sx, sy); g.lineTo(vx, vy); g.stroke();
+      }
+      // Floor cross lines & lights
+      g.strokeStyle = 'rgba(148,163,184,0.42)';
+      g.lineWidth = 3;
+      for (const t of [0.16, 0.34, 0.52, 0.70, 0.84]) {
+        const lx = (vx - 72) * t;
+        const rx = W - (W - (vx + 72)) * t;
+        const fy = H - (H - (vy + 86)) * t;
+        const cy = (vy - 86) * t;
+        g.beginPath(); g.moveTo(lx, fy); g.lineTo(rx, fy); g.stroke();
+        // Ceiling light bar
+        g.fillStyle = 'rgba(241,245,249,0.75)';
+        const lw = (rx - lx) * 0.35;
+        g.fillRect((lx + rx) / 2 - lw / 2, cy, lw, Math.max(4, 18 * (1 - t)));
+      }
+      // Door frames on left & right walls
+      g.strokeStyle = 'rgba(203,213,225,0.52)';
+      g.lineWidth = 3;
+      for (const [a, b] of [[0.14, 0.30], [0.46, 0.60]]) {
+        const y1t = (vy - 86) * a + H * 0.14 * (1 - a);
+        const y1b = H - (H - (vy + 86)) * a;
+        const x1 = (vx - 72) * a;
+        const x2 = (vx - 72) * b;
+        const y2t = (vy - 86) * b + H * 0.14 * (1 - b);
+        const y2b = H - (H - (vy + 86)) * b;
+        g.fillStyle = '#19222d';
+        g.beginPath(); g.moveTo(x1, y1t); g.lineTo(x2, y2t); g.lineTo(x2, y2b); g.lineTo(x1, y1b); g.closePath(); g.fill(); g.stroke();
+        const rx1 = W - x1, rx2 = W - x2;
+        g.beginPath(); g.moveTo(rx1, y1t); g.lineTo(rx2, y2t); g.lineTo(rx2, y2b); g.lineTo(rx1, y1b); g.closePath(); g.fill(); g.stroke();
+      }
+    } else if (id === 2) {
+      // 2-point perspective corner building
+      state.sourceName = '샘플 코너 건물';
+      state.mode = 2;
+      const vp1 = { x: -W * 0.25, y: H * 0.56 };
+      const vp2 = { x: W * 1.25, y: H * 0.56 };
+
+      const sky = g.createLinearGradient(0, 0, 0, H);
+      sky.addColorStop(0, '#0f172a');
+      sky.addColorStop(0.56, '#334155');
+      sky.addColorStop(1, '#111827');
+      g.fillStyle = sky;
+      g.fillRect(0, 0, W, H);
+
+      const cx = W * 0.48, topY = H * 0.18, botY = H * 0.88;
+      // Helper: point on ray from corner edge toward vp
+      function rayAtX(x0, y0, vp, x) {
+        const t = (x - x0) / (vp.x - x0);
+        return y0 + (vp.y - y0) * t;
+      }
+      // Left facade
+      g.fillStyle = '#2c3a4f';
+      g.beginPath();
+      g.moveTo(cx, topY);
+      g.lineTo(0, rayAtX(cx, topY, vp1, 0));
+      g.lineTo(0, rayAtX(cx, botY, vp1, 0));
+      g.lineTo(cx, botY);
+      g.closePath(); g.fill();
+      // Right facade
+      g.fillStyle = '#1e293b';
+      g.beginPath();
+      g.moveTo(cx, topY);
+      g.lineTo(W, rayAtX(cx, topY, vp2, W));
+      g.lineTo(W, rayAtX(cx, botY, vp2, W));
+      g.lineTo(cx, botY);
+      g.closePath(); g.fill();
+
+      // Strong horizontal-in-perspective window lines
+      g.strokeStyle = 'rgba(226,232,240,0.68)';
+      g.lineWidth = 4;
+      for (let i = 0; i <= 7; i++) {
+        const y0 = topY + (botY - topY) * (i / 7);
+        g.beginPath(); g.moveTo(cx, y0); g.lineTo(0, rayAtX(cx, y0, vp1, 0)); g.stroke();
+        g.beginPath(); g.moveTo(cx, y0); g.lineTo(W, rayAtX(cx, y0, vp2, W)); g.stroke();
+      }
+      // Center vertical corner & columns
+      g.strokeStyle = 'rgba(248,250,252,0.75)';
+      g.lineWidth = 5;
+      g.beginPath(); g.moveTo(cx, topY); g.lineTo(cx, botY); g.stroke();
+      g.lineWidth = 2.5;
+      g.strokeStyle = 'rgba(203,213,225,0.45)';
+      for (const fx of [0.15, 0.30, 0.66, 0.84]) {
+        const x = W * fx;
+        const vp = x < cx ? vp1 : vp2;
+        g.beginPath(); g.moveTo(x, rayAtX(cx, topY, vp, x)); g.lineTo(x, rayAtX(cx, botY, vp, x)); g.stroke();
+      }
+      // Street
+      g.fillStyle = '#0f141b';
+      g.beginPath();
+      g.moveTo(0, rayAtX(cx, botY, vp1, 0));
+      g.lineTo(cx, botY);
+      g.lineTo(W, rayAtX(cx, botY, vp2, W));
+      g.lineTo(W, H); g.lineTo(0, H); g.closePath(); g.fill();
+    } else if (id === 3) {
+      // 3-point perspective low-angle skyscraper
+      state.sourceName = '샘플 로우앵글';
+      state.mode = 3;
+      const vp1 = { x: -W * 0.42, y: H * 0.94 };
+      const vp2 = { x: W * 1.42, y: H * 0.94 };
+      const vp3 = { x: W * 0.50, y: -H * 0.52 };
+
+      const sky = g.createLinearGradient(0, 0, 0, H);
+      sky.addColorStop(0, '#071022');
+      sky.addColorStop(0.55, '#1e3a5f');
+      sky.addColorStop(1, '#334155');
+      g.fillStyle = sky;
+      g.fillRect(0, 0, W, H);
+
+      function intersect2(ax, ay, bx, by, cx, cy, dx, dy) {
+        const den = (ax - bx) * (cy - dy) - (ay - by) * (cx - dx);
+        if (Math.abs(den) < 1e-6) return { x: ax, y: ay };
+        const t = ((ax - cx) * (cy - dy) - (ay - cy) * (cx - dx)) / den;
+        return { x: ax + t * (bx - ax), y: ay + t * (by - ay) };
+      }
+
+      const cx = W * 0.50, botY = H * 0.90, topY = H * 0.14;
+      const leftBase = { x: W * 0.08, y: H * 0.92 };
+      const rightBase = { x: W * 0.92, y: H * 0.92 };
+      const topCenter = { x: cx, y: topY };
+      const topLeft = intersect2(leftBase.x, leftBase.y, vp3.x, vp3.y, topCenter.x, topCenter.y, vp1.x, vp1.y);
+      const topRight = intersect2(rightBase.x, rightBase.y, vp3.x, vp3.y, topCenter.x, topCenter.y, vp2.x, vp2.y);
+
+      // Left facade
+      g.fillStyle = '#293548';
+      g.beginPath();
+      g.moveTo(cx, botY); g.lineTo(leftBase.x, leftBase.y); g.lineTo(topLeft.x, topLeft.y); g.lineTo(topCenter.x, topCenter.y);
+      g.closePath(); g.fill();
+      // Right facade
+      g.fillStyle = '#1b2433';
+      g.beginPath();
+      g.moveTo(cx, botY); g.lineTo(rightBase.x, rightBase.y); g.lineTo(topRight.x, topRight.y); g.lineTo(topCenter.x, topCenter.y);
+      g.closePath(); g.fill();
+
+      // Floor lines toward VP1 and VP2
+      g.strokeStyle = 'rgba(226,232,240,0.68)';
+      g.lineWidth = 3.5;
+      for (let i = 0; i <= 8; i++) {
+        const y0 = topY + (botY - topY) * (i / 8);
+        const pl = intersect2(leftBase.x, leftBase.y, vp3.x, vp3.y, cx, y0, vp1.x, vp1.y);
+        const pr = intersect2(rightBase.x, rightBase.y, vp3.x, vp3.y, cx, y0, vp2.x, vp2.y);
+        g.beginPath(); g.moveTo(cx, y0); g.lineTo(pl.x, pl.y); g.stroke();
+        g.beginPath(); g.moveTo(cx, y0); g.lineTo(pr.x, pr.y); g.stroke();
+      }
+      // Vertical ribs converging upward to VP3
+      g.strokeStyle = 'rgba(248,250,252,0.78)';
+      g.lineWidth = 4;
+      g.beginPath(); g.moveTo(cx, botY); g.lineTo(topCenter.x, topCenter.y); g.stroke();
+      g.lineWidth = 2.8;
+      g.strokeStyle = 'rgba(203,213,225,0.58)';
+      for (const f of [0.25, 0.5, 0.75, 1.0]) {
+        const bxL = cx + (leftBase.x - cx) * f;
+        const byL = botY + (leftBase.y - botY) * f;
+        const tl = intersect2(bxL, byL, vp3.x, vp3.y, topCenter.x, topCenter.y, vp1.x, vp1.y);
+        g.beginPath(); g.moveTo(bxL, byL); g.lineTo(tl.x, tl.y); g.stroke();
+
+        const bxR = cx + (rightBase.x - cx) * f;
+        const byR = botY + (rightBase.y - botY) * f;
+        const tr = intersect2(bxR, byR, vp3.x, vp3.y, topCenter.x, topCenter.y, vp2.x, vp2.y);
+        g.beginPath(); g.moveTo(bxR, byR); g.lineTo(tr.x, tr.y); g.stroke();
+      }
+    } else {
+      // 1-point perspective tree-lined road
+      state.sourceName = '샘플 가로수길';
+      state.mode = 1;
+      const vx = W * 0.44, vy = H * 0.49;
+      const sky = g.createLinearGradient(0, 0, 0, H);
+      sky.addColorStop(0, '#172554');
+      sky.addColorStop(0.49, '#3b526b');
+      sky.addColorStop(0.50, '#1c2420');
+      sky.addColorStop(1, '#101417');
+      g.fillStyle = sky;
+      g.fillRect(0, 0, W, H);
+
+      // Asphalt road
+      g.fillStyle = '#1f242c';
+      g.beginPath(); g.moveTo(W * 0.02, H); g.lineTo(W * 0.98, H); g.lineTo(vx + 16, vy); g.lineTo(vx - 16, vy); g.closePath(); g.fill();
+      // Road lane stripes
+      g.strokeStyle = 'rgba(241,245,249,0.72)';
+      g.lineWidth = 6;
+      g.beginPath(); g.moveTo(W * 0.02, H); g.lineTo(vx - 16, vy); g.stroke();
+      g.beginPath(); g.moveTo(W * 0.98, H); g.lineTo(vx + 16, vy); g.stroke();
+      g.strokeStyle = 'rgba(250,204,21,0.75)';
+      g.lineWidth = 5;
+      g.beginPath(); g.moveTo(W * 0.50, H); g.lineTo(vx, vy); g.stroke();
+      // Sidewalks & tree trunk perspective lines
+      g.strokeStyle = 'rgba(148,163,184,0.55)';
+      g.lineWidth = 4;
+      for (const [sx, sy] of [[0, H * 0.86], [W, H * 0.86], [0, H * 0.16], [W, H * 0.18]]) {
+        g.beginPath(); g.moveTo(sx, sy); g.lineTo(vx, vy); g.stroke();
+      }
+      // Lamp posts along perspective
+      for (const t of [0.12, 0.28, 0.48, 0.68, 0.82]) {
+        const lx = W * 0.06 + (vx - W * 0.06) * t;
+        const rx = W * 0.94 + (vx - W * 0.94) * t;
+        const by = H * 0.92 + (vy - H * 0.92) * t;
+        const h = 420 * (1 - t);
+        g.strokeStyle = 'rgba(226,232,240,0.6)';
+        g.lineWidth = Math.max(2, 6 * (1 - t));
+        g.beginPath(); g.moveTo(lx, by); g.lineTo(lx, by - h); g.stroke();
+        g.beginPath(); g.moveTo(rx, by); g.lineTo(rx, by - h); g.stroke();
+      }
+    }
+    syncModeButtons();
+    updateSampleButtons();
+    detectVanishingPoints();
+    render();
+  }
+
+  // ---- Pure JS Vanishing Point Detection (Sobel -> angle-binned segments -> RANSAC intersections) ----
+  function detectVanishingPoints() {
+    const W = state.imgW, H = state.imgH;
+    // Working resolution for fast mobile response
+    const maxDim = 280;
+    const scale = Math.min(1, maxDim / Math.max(W, H));
+    const sw = Math.max(60, Math.round(W * scale));
+    const sh = Math.max(60, Math.round(H * scale));
+
+    const off = document.createElement('canvas');
+    off.width = sw; off.height = sh;
+    const og = off.getContext('2d', { willReadFrequently: true });
+    og.drawImage(state.sourceCanvas, 0, 0, sw, sh);
+    const data = og.getImageData(0, 0, sw, sh).data;
+
+    // Grayscale
+    const gray = new Float32Array(sw * sh);
+    for (let i = 0, p = 0; i < gray.length; i++, p += 4) {
+      gray[i] = data[p] * 0.299 + data[p + 1] * 0.587 + data[p + 2] * 0.114;
+    }
+
+    // Sobel gradients
+    const mag = new Float32Array(sw * sh);
+    const ang = new Float32Array(sw * sh);
+    const mags = [];
+    for (let y = 1; y < sh - 1; y++) {
+      for (let x = 1; x < sw - 1; x++) {
+        const i = y * sw + x;
+        const gx =
+          -gray[i - sw - 1] + gray[i - sw + 1]
+          -2 * gray[i - 1] + 2 * gray[i + 1]
+          -gray[i + sw - 1] + gray[i + sw + 1];
+        const gy =
+          -gray[i - sw - 1] - 2 * gray[i - sw] - gray[i - sw + 1]
+          +gray[i + sw - 1] + 2 * gray[i + sw] + gray[i + sw + 1];
+        const m = Math.hypot(gx, gy);
+        mag[i] = m;
+        // Edge tangent direction in [0, pi)
+        let a = Math.atan2(gy, gx) + Math.PI / 2;
+        if (a < 0) a += Math.PI;
+        if (a >= Math.PI) a -= Math.PI;
+        ang[i] = a;
+        if (m > 22 && ((x + y) & 1) === 0) mags.push(m);
+      }
+    }
+
+    // Adaptive edge threshold (top ~8% strong edges)
+    mags.sort((a, b) => b - a);
+    const thresh = mags.length > 50 ? Math.max(32, mags[Math.floor(mags.length * 0.14)]) : 40;
+
+    // Collect strong edgelets and bin them by (angle, normal distance) like compact Hough lines
+    const A_BINS = 72; // 2.5 deg per bin
+    const diag = Math.hypot(sw, sh);
+    const R_BINS = 110;
+    const bins = new Map();
+    const binsV = new Map(); // near-vertical segments for 3-point VP3
+
+    for (let y = 2; y < sh - 2; y++) {
+      for (let x = 2; x < sw - 2; x++) {
+        const i = y * sw + x;
+        const m = mag[i];
+        if (m < thresh) continue;
+        const a = ang[i];
+        const deg = a * 180 / Math.PI;
+        const isVert = (deg >= 62 && deg <= 118);
+        const isPureVert = (deg > 80 && deg < 100);
+
+        const ab = Math.floor(a / Math.PI * A_BINS) % A_BINS;
+        const nx = -Math.sin(a), ny = Math.cos(a);
+        const rho = (x - sw / 2) * nx + (y - sh / 2) * ny;
+        const rb = Math.round((rho + diag / 2) / diag * R_BINS);
+        const key = ab * 1000 + rb;
+
+        function pushBin(map) {
+          let b = map.get(key);
+          if (!b) {
+            b = { count: 0, weight: 0, sumX: 0, sumY: 0, sumCos: 0, sumSin: 0, minT: Infinity, maxT: -Infinity, a0: a, minX: 0, minY: 0, maxX: 0, maxY: 0 };
+            map.set(key, b);
+          }
+          b.count++;
+          b.weight += m;
+          b.sumX += x * m;
+          b.sumY += y * m;
+          b.sumCos += Math.cos(2 * a) * m;
+          b.sumSin += Math.sin(2 * a) * m;
+          const tx = Math.cos(b.a0), ty = Math.sin(b.a0);
+          const t = x * tx + y * ty;
+          if (t < b.minT) { b.minT = t; b.minX = x; b.minY = y; }
+          if (t > b.maxT) { b.maxT = t; b.maxX = x; b.maxY = y; }
+        }
+
+        if (isVert && state.mode === 3) {
+          pushBin(binsV);
+        }
+        // Exclude nearly pure vertical lines (80..100 deg) for horizon VPs (VP1/VP2)
+        if (!isPureVert && !(state.mode === 1 && (deg < 9 || deg > 171))) {
+          pushBin(bins);
+        }
+      }
+    }
+
+    function buildSegs(map) {
+      const out = [];
+      for (const b of map.values()) {
+        if (b.count < 8) continue;
+        const len = Math.hypot(b.maxX - b.minX, b.maxY - b.minY);
+        if (len < 12) continue;
+        const meanA = 0.5 * Math.atan2(b.sumSin, b.sumCos);
+        out.push({
+          x1: b.minX / sw, y1: b.minY / sh,
+          x2: b.maxX / sw, y2: b.maxY / sh,
+          cx: (b.sumX / b.weight) / sw, cy: (b.sumY / b.weight) / sh,
+          dx: Math.cos(meanA), dy: Math.sin(meanA),
+          len: len / diag,
+          weight: Math.min(b.weight / 1000, 30) * (0.4 + len / diag)
+        });
+      }
+      out.sort((a, b) => b.weight - a.weight);
+      return out.slice(0, 70);
+    }
+
+    const topSegs = buildSegs(bins);
+    const vertSegs = state.mode === 3 ? buildSegs(binsV) : [];
+    state.allSegs = state.mode === 3 ? topSegs.concat(vertSegs.slice(0, 30)) : topSegs;
+
+    if (topSegs.length < 3) {
+      state.vp1 = { x: 0.5, y: 0.48, conf: 0 };
+      state.vp2 = state.mode >= 2 ? { x: 1.25, y: 0.5, conf: 0 } : null;
+      state.vp3 = state.mode === 3 ? { x: 0.5, y: -0.5, conf: 0 } : null;
+      state.detectedSegs1 = [];
+      state.detectedSegs2 = [];
+      state.detectedSegs3 = [];
+      updateReadout();
+      return;
+    }
+
+    // Aspect-corrected coordinates (so angles are isotropic)
+    const ar = sw / sh;
+    function intersectSegs(s1, s2) {
+      const p1x = s1.cx * ar, p1y = s1.cy;
+      const d1x = s1.dx, d1y = s1.dy;
+      const p2x = s2.cx * ar, p2y = s2.cy;
+      const d2x = s2.dx, d2y = s2.dy;
+      const det = d1x * d2y - d1y * d2x;
+      if (Math.abs(det) < 0.08) return null;
+      const t = ((p2x - p1x) * d2y - (p2y - p1y) * d2x) / det;
+      const ix = p1x + t * d1x;
+      const iy = p1y + t * d1y;
+      if (!isFinite(ix) || !isFinite(iy)) return null;
+      const vx = ix / ar, vy = iy;
+      if (Math.abs(vx - 0.5) > 3.2 || Math.abs(vy - 0.5) > 2.2) return null;
+      return { x: vx, y: vy };
+    }
+
+    function angularError(seg, vp) {
+      const tx = (vp.x - seg.cx) * ar;
+      const ty = (vp.y - seg.cy);
+      const dist = Math.hypot(tx, ty);
+      if (dist < 1e-4) return 0;
+      const dot = Math.abs((tx * seg.dx + ty * seg.dy) / dist);
+      return Math.acos(Math.min(1, dot));
+    }
+
+    function findBestVP(pool, excludeVP) {
+      const MAX_ERR = 0.068; // ~3.9 deg
+      let best = null;
+      let bestScore = -1;
+      const N = Math.min(pool.length, 46);
+      // Pairwise intersection scoring (deterministic & super fast for N<=46)
+      for (let i = 0; i < N; i++) {
+        for (let j = i + 1; j < N; j++) {
+          const cand = intersectSegs(pool[i], pool[j]);
+          if (!cand) continue;
+          if (excludeVP) {
+            const sep = Math.hypot(cand.x - excludeVP.x, cand.y - excludeVP.y);
+            if (sep < 0.45) continue;
+          }
+          let score = 0;
+          for (let k = 0; k < pool.length; k++) {
+            const err = angularError(pool[k], cand);
+            if (err < MAX_ERR) {
+              const s = 1 - err / MAX_ERR;
+              score += pool[k].weight * s * s;
+            }
+          }
+          if (score > bestScore) {
+            bestScore = score;
+            best = cand;
+          }
+        }
+      }
+      if (!best) return { vp: null, inliers: [] };
+
+      // Refine VP by weighted least-squares on inliers
+      const inliers = pool.filter(s => angularError(s, best) < MAX_ERR * 1.15);
+      if (inliers.length >= 2) {
+        let a11 = 0, a12 = 0, a22 = 0, b1 = 0, b2 = 0;
+        for (const s of inliers) {
+          // Normal to segment in aspect-corrected space
+          const nx = -s.dy, ny = s.dx;
+          const px = s.cx * ar, py = s.cy;
+          const c = nx * px + ny * py;
+          const w = s.weight;
+          a11 += w * nx * nx;
+          a12 += w * nx * ny;
+          a22 += w * ny * ny;
+          b1 += w * nx * c;
+          b2 += w * ny * c;
+        }
+        const det = a11 * a22 - a12 * a12;
+        if (Math.abs(det) > 1e-6) {
+          const rx = (b1 * a22 - b2 * a12) / det / ar;
+          const ry = (a11 * b2 - a12 * b1) / det;
+          if (isFinite(rx) && isFinite(ry) && Math.abs(rx - 0.5) < 3.4 && Math.abs(ry - 0.5) < 2.4) {
+            best = { x: rx, y: ry };
+          }
+        }
+      }
+      return { vp: best, inliers, score: bestScore };
+    }
+
+    const r1 = findBestVP(topSegs, null);
+    if (r1.vp) {
+      const conf = Math.min(99, Math.round((r1.inliers.length / Math.max(4, topSegs.length * 0.45)) * 100));
+      state.vp1 = { x: r1.vp.x, y: r1.vp.y, conf };
+      state.detectedSegs1 = r1.inliers;
+    } else {
+      state.vp1 = { x: 0.5, y: 0.48, conf: 0 };
+      state.detectedSegs1 = [];
+    }
+
+    if (state.mode >= 2) {
+      const inlierSet = new Set(state.detectedSegs1);
+      const rest = topSegs.filter(s => !inlierSet.has(s));
+      const r2 = findBestVP(rest, state.vp1);
+      if (r2.vp && r2.inliers.length >= 2) {
+        const conf2 = Math.min(99, Math.round((r2.inliers.length / Math.max(3, rest.length * 0.45)) * 100));
+        state.vp2 = { x: r2.vp.x, y: r2.vp.y, conf: conf2 };
+        state.detectedSegs2 = r2.inliers;
+      } else {
+        const oppX = state.vp1.x < 0.5 ? 1.25 : -0.25;
+        state.vp2 = { x: oppX, y: state.vp1.y, conf: 0 };
+        state.detectedSegs2 = [];
+      }
+    } else {
+      state.vp2 = null;
+      state.detectedSegs2 = [];
+    }
+
+    if (state.mode === 3) {
+      // Find vertical vanishing point (VP3) from steep/near-vertical lines
+      const r3 = findBestVP(vertSegs, null);
+      if (r3.vp && r3.inliers.length >= 2 && (r3.vp.y < 0.25 || r3.vp.y > 0.75)) {
+        const conf3 = Math.min(99, Math.round((r3.inliers.length / Math.max(3, vertSegs.length * 0.45)) * 100));
+        state.vp3 = { x: r3.vp.x, y: r3.vp.y, conf: conf3 };
+        state.detectedSegs3 = r3.inliers;
+      } else {
+        // Fallback zenith estimate above center
+        state.vp3 = { x: 0.5, y: -0.5, conf: 0 };
+        state.detectedSegs3 = [];
+      }
+    } else {
+      state.vp3 = null;
+      state.detectedSegs3 = [];
+    }
+    updateReadout();
+  }
+
+  // Compute draw rect for contain-fit inside main canvas
+  function getDrawRect(cw, ch) {
+    const imgAR = state.imgW / state.imgH;
+    const cAR = cw / ch;
+    let dw, dh, dx, dy;
+    if (imgAR > cAR) {
+      dw = cw; dh = cw / imgAR;
+      dx = 0; dy = (ch - dh) / 2;
+    } else {
+      dh = ch; dw = ch * imgAR;
+      dx = (cw - dw) / 2; dy = 0;
+    }
+    return { dx, dy, dw, dh };
+  }
+
+  function normToScreen(p, r) {
+    return { x: r.dx + p.x * r.dw, y: r.dy + p.y * r.dh };
+  }
+  function screenToNorm(x, y, r) {
+    return { x: (x - r.dx) / r.dw, y: (y - r.dy) / r.dh };
+  }
+
+  function drawOverlay(targetCtx, r, dpr) {
+    const s = dpr || 1;
+    const vp1s = normToScreen(state.vp1, r);
+    const vp2s = state.vp2 ? normToScreen(state.vp2, r) : null;
+    const vp3s = state.vp3 ? normToScreen(state.vp3, r) : null;
+
+    // 1. Thirds grid
+    if (state.showGrid) {
+      targetCtx.save();
+      targetCtx.strokeStyle = 'rgba(255,255,255,0.22)';
+      targetCtx.lineWidth = 1 * s;
+      targetCtx.setLineDash([4 * s, 5 * s]);
+      for (const f of [1 / 3, 2 / 3]) {
+        targetCtx.beginPath();
+        targetCtx.moveTo(r.dx + r.dw * f, r.dy);
+        targetCtx.lineTo(r.dx + r.dw * f, r.dy + r.dh);
+        targetCtx.stroke();
+        targetCtx.beginPath();
+        targetCtx.moveTo(r.dx, r.dy + r.dh * f);
+        targetCtx.lineTo(r.dx + r.dw, r.dy + r.dh * f);
+        targetCtx.stroke();
+      }
+      targetCtx.restore();
+    }
+
+    // 2. Detected edge segments
+    if (state.showEdges && state.allSegs.length) {
+      targetCtx.save();
+      targetCtx.lineWidth = 1.6 * s;
+      for (const seg of state.allSegs) {
+        const a = normToScreen({ x: seg.x1, y: seg.y1 }, r);
+        const b = normToScreen({ x: seg.x2, y: seg.y2 }, r);
+        targetCtx.strokeStyle = 'rgba(255,255,255,0.35)';
+        targetCtx.beginPath(); targetCtx.moveTo(a.x, a.y); targetCtx.lineTo(b.x, b.y); targetCtx.stroke();
+      }
+      targetCtx.lineWidth = 2.4 * s;
+      targetCtx.strokeStyle = 'rgba(56,189,248,0.85)';
+      for (const seg of state.detectedSegs1) {
+        const a = normToScreen({ x: seg.x1, y: seg.y1 }, r);
+        const b = normToScreen({ x: seg.x2, y: seg.y2 }, r);
+        targetCtx.beginPath(); targetCtx.moveTo(a.x, a.y); targetCtx.lineTo(b.x, b.y); targetCtx.stroke();
+      }
+      if (state.mode >= 2) {
+        targetCtx.strokeStyle = 'rgba(245,158,11,0.85)';
+        for (const seg of state.detectedSegs2) {
+          const a = normToScreen({ x: seg.x1, y: seg.y1 }, r);
+          const b = normToScreen({ x: seg.x2, y: seg.y2 }, r);
+          targetCtx.beginPath(); targetCtx.moveTo(a.x, a.y); targetCtx.lineTo(b.x, b.y); targetCtx.stroke();
+        }
+      }
+      if (state.mode === 3) {
+        targetCtx.strokeStyle = 'rgba(52,211,153,0.88)';
+        for (const seg of state.detectedSegs3) {
+          const a = normToScreen({ x: seg.x1, y: seg.y1 }, r);
+          const b = normToScreen({ x: seg.x2, y: seg.y2 }, r);
+          targetCtx.beginPath(); targetCtx.moveTo(a.x, a.y); targetCtx.lineTo(b.x, b.y); targetCtx.stroke();
+        }
+      }
+      targetCtx.restore();
+    }
+
+    // 3. Perspective rays
+    if (state.showRays) {
+      drawRaysFromVP(targetCtx, vp1s, r, '#38bdf8', s);
+      if (vp2s) drawRaysFromVP(targetCtx, vp2s, r, '#f59e0b', s);
+      if (vp3s) drawRaysFromVP(targetCtx, vp3s, r, '#34d399', s);
+    }
+
+    // 4. Horizon line
+    if (state.showHorizon) {
+      targetCtx.save();
+      targetCtx.beginPath();
+      targetCtx.rect(r.dx, r.dy, r.dw, r.dh);
+      targetCtx.clip();
+      targetCtx.strokeStyle = 'rgba(255,77,90,0.92)';
+      targetCtx.lineWidth = 1.8 * s;
+      targetCtx.setLineDash([8 * s, 5 * s]);
+      targetCtx.beginPath();
+      if (vp2s && Math.hypot(vp2s.x - vp1s.x, vp2s.y - vp1s.y) > 4) {
+        const dx = vp2s.x - vp1s.x, dy = vp2s.y - vp1s.y;
+        const slope = dy / (Math.abs(dx) < 1e-4 ? 1e-4 : dx);
+        const yL = vp1s.y + (r.dx - vp1s.x) * slope;
+        const yR = vp1s.y + (r.dx + r.dw - vp1s.x) * slope;
+        targetCtx.moveTo(r.dx, yL);
+        targetCtx.lineTo(r.dx + r.dw, yR);
+      } else {
+        targetCtx.moveTo(r.dx, vp1s.y);
+        targetCtx.lineTo(r.dx + r.dw, vp1s.y);
+      }
+      targetCtx.stroke();
+      targetCtx.restore();
+    }
+
+    // 5. VP crosshairs (or edge direction arrow if outside image)
+    drawVPMarker(targetCtx, vp1s, r, '#38bdf8', 'VP1', s);
+    if (vp2s) drawVPMarker(targetCtx, vp2s, r, '#f59e0b', 'VP2', s);
+    if (vp3s) drawVPMarker(targetCtx, vp3s, r, '#34d399', 'VP3', s);
+  }
+
+  function drawRaysFromVP(targetCtx, vps, r, color, s) {
+    targetCtx.save();
+    targetCtx.beginPath();
+    targetCtx.rect(r.dx, r.dy, r.dw, r.dh);
+    targetCtx.clip();
+
+    targetCtx.strokeStyle = color;
+    targetCtx.globalAlpha = 0.62;
+    targetCtx.lineWidth = 1.25 * s;
+
+    // Fan rays toward border points around the image
+    const anchors = [];
+    const steps = 4;
+    for (let i = 0; i <= steps; i++) {
+      const f = i / steps;
+      anchors.push({ x: r.dx + r.dw * f, y: r.dy });
+      anchors.push({ x: r.dx + r.dw * f, y: r.dy + r.dh });
+      if (i > 0 && i < steps) {
+        anchors.push({ x: r.dx, y: r.dy + r.dh * f });
+        anchors.push({ x: r.dx + r.dw, y: r.dy + r.dh * f });
+      }
+    }
+    for (const a of anchors) {
+      targetCtx.beginPath();
+      targetCtx.moveTo(vps.x, vps.y);
+      targetCtx.lineTo(a.x, a.y);
+      targetCtx.stroke();
+    }
+    targetCtx.restore();
+  }
+
+  function drawVPMarker(targetCtx, vps, r, color, label, s) {
+    const inside = vps.x >= r.dx && vps.x <= r.dx + r.dw && vps.y >= r.dy && vps.y <= r.dy + r.dh;
+    targetCtx.save();
+    if (inside) {
+      // Halo
+      targetCtx.fillStyle = color;
+      targetCtx.globalAlpha = 0.22;
+      targetCtx.beginPath();
+      targetCtx.arc(vps.x, vps.y, 18 * s, 0, Math.PI * 2);
+      targetCtx.fill();
+
+      // Ring
+      targetCtx.globalAlpha = 1;
+      targetCtx.strokeStyle = '#0b0d10';
+      targetCtx.lineWidth = 4 * s;
+      targetCtx.beginPath();
+      targetCtx.arc(vps.x, vps.y, 10 * s, 0, Math.PI * 2);
+      targetCtx.stroke();
+
+      targetCtx.strokeStyle = color;
+      targetCtx.lineWidth = 2.2 * s;
+      targetCtx.beginPath();
+      targetCtx.arc(vps.x, vps.y, 10 * s, 0, Math.PI * 2);
+      targetCtx.stroke();
+
+      // Crosshair
+      const arm = 16 * s;
+      targetCtx.beginPath();
+      targetCtx.moveTo(vps.x - arm, vps.y); targetCtx.lineTo(vps.x - 5 * s, vps.y);
+      targetCtx.moveTo(vps.x + 5 * s, vps.y); targetCtx.lineTo(vps.x + arm, vps.y);
+      targetCtx.moveTo(vps.x, vps.y - arm); targetCtx.lineTo(vps.x, vps.y - 5 * s);
+      targetCtx.moveTo(vps.x, vps.y + 5 * s); targetCtx.lineTo(vps.x, vps.y + arm);
+      targetCtx.stroke();
+
+      // Center dot
+      targetCtx.fillStyle = color;
+      targetCtx.beginPath();
+      targetCtx.arc(vps.x, vps.y, 2.5 * s, 0, Math.PI * 2);
+      targetCtx.fill();
+
+      // Tag
+      targetCtx.font = `700 ${11 * s}px "JetBrains Mono", Pretendard, monospace`;
+      targetCtx.fillStyle = '#0b0d10';
+      targetCtx.fillRect(vps.x + 12 * s, vps.y - 20 * s, 32 * s, 16 * s);
+      targetCtx.fillStyle = color;
+      targetCtx.fillText(label, vps.x + 17 * s, vps.y - 8 * s);
+    } else {
+      // Clamp arrow to border pointing toward external VP
+      const cx = r.dx + r.dw / 2, cy = r.dy + r.dh / 2;
+      const dx = vps.x - cx, dy = vps.y - cy;
+      const pad = 22 * s;
+      const tx = dx !== 0 ? ((dx > 0 ? r.dx + r.dw - pad : r.dx + pad) - cx) / dx : Infinity;
+      const ty = dy !== 0 ? ((dy > 0 ? r.dy + r.dh - pad : r.dy + pad) - cy) / dy : Infinity;
+      const t = Math.min(Math.abs(tx), Math.abs(ty));
+      const ex = cx + dx * t, ey = cy + dy * t;
+      const a = Math.atan2(dy, dx);
+
+      targetCtx.fillStyle = color;
+      targetCtx.strokeStyle = '#0b0d10';
+      targetCtx.lineWidth = 2.5 * s;
+      targetCtx.beginPath();
+      targetCtx.moveTo(ex + Math.cos(a) * 11 * s, ey + Math.sin(a) * 11 * s);
+      targetCtx.lineTo(ex + Math.cos(a + 2.45) * 9 * s, ey + Math.sin(a + 2.45) * 9 * s);
+      targetCtx.lineTo(ex + Math.cos(a - 2.45) * 9 * s, ey + Math.sin(a - 2.45) * 9 * s);
+      targetCtx.closePath();
+      targetCtx.stroke();
+      targetCtx.fill();
+
+      const lx = ex - Math.cos(a) * 28 * s;
+      const ly = ey - Math.sin(a) * 22 * s;
+      targetCtx.font = `700 ${11 * s}px "JetBrains Mono", Pretendard, monospace`;
+      targetCtx.textAlign = 'center';
+      targetCtx.textBaseline = 'middle';
+      targetCtx.fillStyle = color;
+      targetCtx.fillText(label, lx, ly);
+      targetCtx.textAlign = 'start';
+      targetCtx.textBaseline = 'alphabetic';
+    }
+    targetCtx.restore();
+  }
+
+  function render() {
+    const rect = stageWrap.getBoundingClientRect();
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const cw = Math.max(10, Math.round(rect.width * dpr));
+    const ch = Math.max(10, Math.round(rect.height * dpr));
+    if (canvas.width !== cw || canvas.height !== ch) {
+      canvas.width = cw;
+      canvas.height = ch;
+    }
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.fillStyle = '#07080a';
+    ctx.fillRect(0, 0, cw, ch);
+
+    const r = getDrawRect(cw, ch);
+    ctx.drawImage(state.sourceCanvas, r.dx, r.dy, r.dw, r.dh);
+    drawOverlay(ctx, r, dpr);
+  }
+
+  function formatCoord(vp) {
+    const px = Math.round(vp.x * 100);
+    const py = Math.round(vp.y * 100);
+    return `${px}%, ${py}%`;
+  }
+
+  function updateReadout() {
+    mVp1.textContent = formatCoord(state.vp1);
+    if (state.mode >= 2 && state.vp2) {
+      mVp2Wrap.style.display = '';
+      mVp2.textContent = formatCoord(state.vp2);
+      const roll = Math.atan2(state.vp2.y - state.vp1.y, state.vp2.x - state.vp1.x) * 180 / Math.PI;
+      mRoll.textContent = `${roll >= 0 ? '+' : ''}${roll.toFixed(1)}°`;
+    } else {
+      mVp2Wrap.style.display = 'none';
+      mRoll.textContent = '0.0°';
+    }
+    if (state.mode === 3 && state.vp3) {
+      mVp3Wrap.style.display = '';
+      mVp3.textContent = formatCoord(state.vp3);
+    } else {
+      mVp3Wrap.style.display = 'none';
+    }
+    const modeTxt = state.mode === 1 ? '1점 투시' : (state.mode === 2 ? '2점 투시' : '3점 투시');
+    const ctrlTxt = state.control === 'manual' ? '수동 드래그' : state.sourceName;
+    statusPill.textContent = `${modeTxt} · ${ctrlTxt}`;
+
+    const chips = [];
+    if (state.vp1.x < 0 || state.vp1.x > 1 || state.vp1.y < 0 || state.vp1.y > 1) {
+      chips.push(`<span class="vp-chip c1">VP1 화면 밖 (${formatCoord(state.vp1)})</span>`);
+    }
+    if (state.vp2 && (state.vp2.x < 0 || state.vp2.x > 1 || state.vp2.y < 0 || state.vp2.y > 1)) {
+      chips.push(`<span class="vp-chip c2">VP2 화면 밖 (${formatCoord(state.vp2)})</span>`);
+    }
+    if (state.vp3 && (state.vp3.x < 0 || state.vp3.x > 1 || state.vp3.y < 0 || state.vp3.y > 1)) {
+      chips.push(`<span class="vp-chip c3">VP3 화면 밖 (${formatCoord(state.vp3)})</span>`);
+    }
+    vpBadges.innerHTML = chips.join('');
+  }
+
+  // Pointer dragging for manual adjustment
+  function getPointerPos(e) {
+    const rect = canvas.getBoundingClientRect();
+    const dpr = canvas.width / rect.width;
+    return { x: (e.clientX - rect.left) * dpr, y: (e.clientY - rect.top) * dpr };
+  }
+
+  canvas.addEventListener('pointerdown', (e) => {
+    const pos = getPointerPos(e);
+    const r = getDrawRect(canvas.width, canvas.height);
+    const vp1s = normToScreen(state.vp1, r);
+    const candidates = [{ name: 'vp1', d: Math.hypot(pos.x - vp1s.x, pos.y - vp1s.y) }];
+    if (state.vp2) {
+      const vp2s = normToScreen(state.vp2, r);
+      candidates.push({ name: 'vp2', d: Math.hypot(pos.x - vp2s.x, pos.y - vp2s.y) });
+    }
+    if (state.vp3) {
+      const vp3s = normToScreen(state.vp3, r);
+      candidates.push({ name: 'vp3', d: Math.hypot(pos.x - vp3s.x, pos.y - vp3s.y) });
+    }
+    candidates.sort((a, b) => a.d - b.d);
+    const nearest = candidates[0];
+
+    if (state.control === 'manual' || nearest.d < 90) {
+      state.dragging = nearest.name;
+      if (state.control !== 'manual') {
+        state.control = 'manual';
+        syncControlButtons();
+      }
+      canvas.setPointerCapture(e.pointerId);
+      const np = screenToNorm(pos.x, pos.y, r);
+      if (state.dragging === 'vp1') { state.vp1.x = np.x; state.vp1.y = np.y; }
+      else if (state.dragging === 'vp2' && state.vp2) { state.vp2.x = np.x; state.vp2.y = np.y; }
+      else if (state.dragging === 'vp3' && state.vp3) { state.vp3.x = np.x; state.vp3.y = np.y; }
+      updateReadout();
+      render();
+    }
+  });
+
+  canvas.addEventListener('pointermove', (e) => {
+    if (!state.dragging) return;
+    const pos = getPointerPos(e);
+    const r = getDrawRect(canvas.width, canvas.height);
+    const np = screenToNorm(pos.x, pos.y, r);
+    if (state.dragging === 'vp1') { state.vp1.x = np.x; state.vp1.y = np.y; }
+    else if (state.dragging === 'vp2' && state.vp2) { state.vp2.x = np.x; state.vp2.y = np.y; }
+    else if (state.dragging === 'vp3' && state.vp3) { state.vp3.x = np.x; state.vp3.y = np.y; }
+    updateReadout();
+    render();
+  });
+
+  canvas.addEventListener('pointerup', () => { state.dragging = null; });
+  canvas.addEventListener('pointercancel', () => { state.dragging = null; });
+
+  // File load
+  fileInput.addEventListener('change', (e) => {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => {
+      const MAX = 1400;
+      const sc = Math.min(1, MAX / Math.max(img.naturalWidth, img.naturalHeight));
+      const w = Math.max(1, Math.round(img.naturalWidth * sc));
+      const h = Math.max(1, Math.round(img.naturalHeight * sc));
+      state.sourceCanvas.width = w;
+      state.sourceCanvas.height = h;
+      state.sourceCanvas.getContext('2d').drawImage(img, 0, 0, w, h);
+      state.imgW = w;
+      state.imgH = h;
+      state.sourceName = '내 사진';
+      state.control = 'auto';
+      state.sampleId = 0;
+      syncControlButtons();
+      updateSampleButtons();
+      detectVanishingPoints();
+      render();
+      URL.revokeObjectURL(url);
+      toast('소실점을 자동 검출했어요');
+    };
+    img.onerror = () => {
+      URL.revokeObjectURL(url);
+      toast('사진을 불러오지 못했어요');
+    };
+    img.src = url;
+    fileInput.value = '';
+  });
+
+  // Save composite PNG
+  document.getElementById('btnSave').addEventListener('click', () => {
+    const out = document.createElement('canvas');
+    out.width = state.imgW;
+    out.height = state.imgH;
+    const og = out.getContext('2d');
+    og.drawImage(state.sourceCanvas, 0, 0);
+    const s = Math.max(1, Math.min(out.width, out.height) / 480);
+    drawOverlay(og, { dx: 0, dy: 0, dw: out.width, dh: out.height }, s);
+    out.toBlob((blob) => {
+      if (!blob) { toast('저장에 실패했어요'); return; }
+      const u = URL.createObjectURL(blob);
+      dlLink.href = u;
+      dlLink.download = `vanishing-point-${Date.now()}.png`;
+      dlLink.click();
+      setTimeout(() => URL.revokeObjectURL(u), 2000);
+      toast('가이드 이미지를 저장했어요');
+    }, 'image/png');
+  });
+
+  // UI buttons
+  function syncModeButtons() {
+    document.getElementById('btnMode1').className = 'chip' + (state.mode === 1 ? ' on-c1' : '');
+    document.getElementById('btnMode2').className = 'chip' + (state.mode === 2 ? ' on-c2' : '');
+    document.getElementById('btnMode3').className = 'chip' + (state.mode === 3 ? ' on-c3' : '');
+  }
+  function syncControlButtons() {
+    document.getElementById('btnAuto').className = 'chip' + (state.control === 'auto' ? ' on' : '');
+    document.getElementById('btnManual').className = 'chip' + (state.control === 'manual' ? ' on' : '');
+  }
+  function updateSampleButtons() {
+    document.getElementById('smp1').className = 'chip' + (state.sampleId === 1 ? ' on' : '');
+    document.getElementById('smp2').className = 'chip' + (state.sampleId === 2 ? ' on' : '');
+    document.getElementById('smp3').className = 'chip' + (state.sampleId === 3 ? ' on' : '');
+    document.getElementById('smp4').className = 'chip' + (state.sampleId === 4 ? ' on' : '');
+  }
+
+  document.getElementById('btnMode1').addEventListener('click', () => {
+    state.mode = 1; state.control = 'auto';
+    syncModeButtons(); syncControlButtons();
+    detectVanishingPoints(); render();
+  });
+  document.getElementById('btnMode2').addEventListener('click', () => {
+    state.mode = 2; state.control = 'auto';
+    syncModeButtons(); syncControlButtons();
+    detectVanishingPoints(); render();
+  });
+  document.getElementById('btnMode3').addEventListener('click', () => {
+    state.mode = 3; state.control = 'auto';
+    syncModeButtons(); syncControlButtons();
+    detectVanishingPoints(); render();
+  });
+  document.getElementById('btnAuto').addEventListener('click', () => {
+    state.control = 'auto';
+    syncControlButtons();
+    detectVanishingPoints(); render();
+    toast('소실점을 다시 계산했어요');
+  });
+  document.getElementById('btnManual').addEventListener('click', () => {
+    state.control = 'manual';
+    syncControlButtons();
+    updateReadout();
+    toast('화면을 끌어 소실점을 옮겨 보세요');
+  });
+
+  document.getElementById('togRays').addEventListener('click', (e) => {
+    state.showRays = !state.showRays;
+    e.currentTarget.className = 'chip' + (state.showRays ? ' on-c1' : '');
+    render();
+  });
+  document.getElementById('togHorizon').addEventListener('click', (e) => {
+    state.showHorizon = !state.showHorizon;
+    e.currentTarget.className = 'chip' + (state.showHorizon ? ' on-red' : '');
+    render();
+  });
+  document.getElementById('togGrid').addEventListener('click', (e) => {
+    state.showGrid = !state.showGrid;
+    e.currentTarget.className = 'chip' + (state.showGrid ? ' on' : '');
+    render();
+  });
+  document.getElementById('togEdges').addEventListener('click', (e) => {
+    state.showEdges = !state.showEdges;
+    e.currentTarget.className = 'chip' + (state.showEdges ? ' on' : '');
+    render();
+  });
+
+  document.getElementById('smp1').addEventListener('click', () => makeSample(1));
+  document.getElementById('smp2').addEventListener('click', () => makeSample(2));
+  document.getElementById('smp3').addEventListener('click', () => makeSample(3));
+  document.getElementById('smp4').addEventListener('click', () => makeSample(4));
+
+  window.addEventListener('resize', render);
+
+  // Boot directly into sample 1 with auto-detected VP
+  makeSample(1);
+})();
+</script>
+</body>
+</html>

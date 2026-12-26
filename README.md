@@ -14,6 +14,7 @@
 | `apps.json` | 앱 목록. **새 앱은 여기에만 추가하면 됩니다.** (`icon` 필드에 카드 아이콘 이미지 주소) |
 | `apps/<slug>/` | 피클 미니앱의 정적 웹 버전 17개 (각 폴더에 `index.html`·`icon.png`·`og-image.png` + 필요한 에셋) |
 | `icons/` | 기존 별도 라이브 앱 4개(발음 변환기 3종·makelottery)의 허브 카드용 아이콘 |
+| `scripts/validate_apps.py` | 배포 전 `apps.json` 보안 검수 스크립트 (아래 참고) |
 | `README.md` | 이 문서 |
 | `robots.txt` · `sitemap.xml` | 검색엔진용 |
 
@@ -45,7 +46,7 @@
 |---|---|---|
 | `name` | ✅ | 앱 이름 |
 | `tagline` | ✅ | 한 줄 설명 |
-| `url` | ✅ | `https://` 또는 `http://`로 시작하는 외부 링크 |
+| `url` | ✅ | `https://` 외부 링크만 (또는 `apps/...` 내부 상대경로). `http://`·단축 URL은 검수에서 차단 |
 | `category` | ✅ | `게임` · `생활툴` · `AI/자동화` · `학습` 중 하나 (정확히 이 글자) |
 | `badges` | 선택 | 배열. `무료` · `웹 체험` (배지 필터에 쓰임) |
 | `author` | 선택 | 카드에 `만든 사람 @닉네임`으로 표시 |
@@ -75,6 +76,24 @@ var FORM_URL = 'https://docs.google.com/forms/d/e/.../viewform';
 
 - 공식 스레드 채널: @todays1app (https://www.threads.com/@todays1app)
 
+## 보안 점검 (배포 전 필수)
+
+새 앱을 올리거나 `apps.json`을 고친 뒤에는 아래 명령으로 보안 검수를 통과시킵니다.
+
+```bash
+python3 scripts/validate_apps.py
+```
+
+검사 항목: 필수 필드·ID 형식·중복 ID · URL 스킴(`https:`·내부 상대경로만, `http:`·`javascript:`·`data:`·단축 URL 차단) · XSS/스크립트 삽입 패턴(`<script`, `on*=` 등) · 금지어(`광고 없음`·`fromkei8282`·`다단계`) · 아이콘 경로·파일 존재. 통과하면 `PASS`가 출력됩니다.
+
+허브(`index.html`)에 적용된 보호:
+
+- `Content-Security-Policy` 메타: 스크립트·스타일·이미지·연결 대상을 제한(`object-src 'none'`, `base-uri 'self'`, `form-action https://docs.google.com`).
+- `referrer` 메타(`strict-origin-when-cross-origin`)와 하위 앱 17개 전체의 동일 referrer 메타.
+- `innerHTML`에 들어가는 `apps.json` 값은 전부 `esc()`로 이스케이프하고, 링크는 `safeUrl()`로 `https:`/내부 경로만 허용합니다. `target="_blank"`에는 모두 `rel="noopener noreferrer"`.
+- `?ref=<id>`는 영문 소문자·숫자·하이픈 1~48자 + `apps.json`에 실제 있는 `id`만 허용(화이트리스트), 집계는 세션당 1회, `sessionStorage` 저장값은 100자 이하.
+- 푸터·등록 모달에 “외부 링크 앱은 각 제작자가 운영해요. 이상한 앱·위험한 링크 신고 → @todays1app” 안내 1줄.
+
 ## 응원·유입 랭킹 (공유 링크 `?ref=<id>`)
 
 - 각 앱 카드의 **공유 링크 복사** 버튼은 `https://hyphersence.github.io/today-solo-app/?ref=<id>`를 클립보드에 복사합니다.
@@ -88,7 +107,7 @@ var FORM_URL = 'https://docs.google.com/forms/d/e/.../viewform';
 
 | 기준 | 목표 | 확인 방법 |
 |---|---|---|
-| 제작자 제보 | **10건 이상** | 구글 폼 응답 수 (폼 만든 뒤) / 스레드로 받은 제보 |
+| 제작자 제보 | **10건 이상** | 구글 폼 응답 수 (폼 만든 뒤) / 스레드로 받은 제보 · 이상한 앱 신고(@todays1app) |
 | 일 방문자 | **100명 이상** (하루라도) | GoatCounter → Pages → `/today-solo-app/` |
 
 - GoatCounter: https://hyphersence.goatcounter.com/ (로그인 `nos2317@gmail.com`)

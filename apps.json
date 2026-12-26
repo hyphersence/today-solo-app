@@ -5,7 +5,10 @@
     "tagline": "영어 문장이나 유튜브 자막을 한글 발음으로 바꿔 주는 무료 변환기",
     "url": "https://hyphersence.github.io/en-pronounce-ko/",
     "category": "학습",
-    "badges": ["무료", "웹 체험"],
+    "badges": [
+      "무료",
+      "웹 체험"
+    ],
     "added": "2026-12-26",
     "score": 0
   },
@@ -15,7 +18,10 @@
     "tagline": "일본어 문장이나 유튜브 자막을 한글 발음으로 바꿔 주는 무료 변환기",
     "url": "https://hyphersence.github.io/ja-pronounce-ko/",
     "category": "학습",
-    "badges": ["무료", "웹 체험"],
+    "badges": [
+      "무료",
+      "웹 체험"
+    ],
     "added": "2026-12-26",
     "score": 0
   },
@@ -25,7 +31,23 @@
     "tagline": "중국어 문장이나 유튜브 자막을 한글 발음으로 바꿔 주는 무료 변환기",
     "url": "https://hyphersence.github.io/zh-pronounce-ko/",
     "category": "학습",
-    "badges": ["무료", "웹 체험"],
+    "badges": [
+      "무료",
+      "웹 체험"
+    ],
+    "added": "2026-12-26",
+    "score": 0
+  },
+  {
+    "id": "makelottery",
+    "name": "로또 자동 생성기 + 출현 빈도 차트",
+    "url": "https://hyphersence.github.io/makelottery/",
+    "summary": "번호 자동 생성과 당첨 번호 출현 빈도 차트를 한 화면에서 바로 보는 무료 웹 도구",
+    "category": "생활툴",
+    "badges": [
+      "무료",
+      "웹 체험"
+    ],
     "added": "2026-12-26",
     "score": 0
   }

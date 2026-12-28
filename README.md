@@ -13,7 +13,7 @@
 | `index.html` | 사이트 전체 (디자인·필터·검색·제보 모달이 이 파일 하나에 들어 있음) |
 | `apps.json` | 앱 목록. **새 앱은 여기에만 추가하면 됩니다.** (`icon` 필드에 카드 아이콘 이미지 주소) |
 | `apps/<slug>/` | 피클 미니앱의 정적 웹 버전 17개 (각 폴더에 `index.html`·`icon.png`·`og-image.png` + 필요한 에셋) |
-| `icons/` | 기존 별도 라이브 앱 4개(발음 변환기 3종·makelottery)의 허브 카드용 아이콘 |
+| `icons/` | 별도 라이브 앱 5개(발음 변환기 3종·makelottery·키워드탑10)의 허브 카드용 아이콘 |
 | `scripts/validate_apps.py` | 배포 전 `apps.json` 보안 검수 스크립트 (아래 참고) |
 | `README.md` | 이 문서 |
 | `robots.txt` · `sitemap.xml` | 검색엔진용 |

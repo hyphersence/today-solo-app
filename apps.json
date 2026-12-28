@@ -1,5 +1,19 @@
 [
   {
+    "id": "keyword-top10",
+    "name": "키워드탑10",
+    "tagline": "구글 트렌드·X·뉴스에 동시에 뜬 핫키워드 전체 TOP 10과 다가오는 축제·행사 일정",
+    "url": "https://hyphersence.github.io/hotnow/",
+    "icon": "icons/keyword-top10.png",
+    "category": "생활툴",
+    "badges": [
+      "무료",
+      "웹 체험"
+    ],
+    "added": "2026-12-28",
+    "score": 0
+  },
+  {
     "id": "en-pronounce-ko",
     "name": "영어 발음 한글 변환기",
     "tagline": "영어 문장이나 유튜브 자막을 한글 발음으로 바꿔 주는 무료 변환기",

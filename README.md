@@ -12,6 +12,8 @@
 |---|---|
 | `index.html` | 사이트 전체 (디자인·필터·검색·제보 모달이 이 파일 하나에 들어 있음) |
 | `apps.json` | 앱 목록. **새 앱은 여기에만 추가하면 됩니다.** (`icon` 필드에 카드 아이콘 이미지 주소) |
+| `requests.json` | 맨 위 「🙋 이거 만들어줘」 보드의 요청·만든 앱 목록 (아래 참고) |
+| `scripts/build_board.py` | `requests.json` → 보드 다시 그리기 (`python3 scripts/build_board.py`) |
 | `apps/<slug>/` | 피클 미니앱의 정적 웹 버전 17개 (각 폴더에 `index.html`·`icon.png`·`og-image.png` + 필요한 에셋) |
 | `icons/` | 별도 라이브 앱 5개(발음 변환기 3종·makelottery·키워드탑10)의 허브 카드용 아이콘 |
 | `scripts/validate_apps.py` | 배포 전 `apps.json` 보안 검수 스크립트 (아래 참고) |
@@ -54,6 +56,46 @@
 | `id` | 선택 (공유 링크용) | 구분용 영문 소문자·숫자·하이픈. 카드의 **공유 링크**(`?ref=<id>`) 주소에 쓰임. 비어 있으면 주소에서 자동 생성 |
 | `added` | 선택 | 추가한 날짜 `YYYY-MM-DD` (7일 이내면 `NEW`, 지나면 `시드` 표시) |
 | `score` | 선택 | 응원·유입 랭킹 점수(정수, 기본 `0`). 0이면 순위 없이 `NEW`/`시드` 상태, 1 이상이면 점수 내림차순 자동 정렬 + 상위 3개에 `1위`·`2위`·`3위` 배지 |
+
+## 🙋 이거 만들어줘 — 맨 위 요청 보드 (`requests.json`)
+
+페이지 맨 위(히어로 바로 아래)의 **🙋 이거 만들어줘** 보드는 `requests.json`을 읽어 **인기순**으로 그립니다. 요청은 구글 폼 **「이거 만들어줘 — 1인앱 요청」**으로 받고, 확인한 응답을 `requests.json`에 한 건씩 옮겨 적습니다.
+
+- 요청 올리기 폼(3문항: 어떤 앱이 필요한가요?·자세히 설명해 주세요·닉네임·핸들): https://docs.google.com/forms/d/e/1FAIpQLSc0qbxKqRe8eH5xSEqzJWC9NI0vjPKAhoFxHJjAVP1Hb4HvHA/viewform
+- 만든 앱 올리기 버튼은 기존 30초 무료 등록 폼(`FORM_URL`)으로 연결됩니다.
+
+```json
+[
+  {
+    "id": "dongne-parking",
+    "title": "우리 동네 주차 단속 시간 알려주는 앱",
+    "desc": "동네 이름만 넣으면 오늘 단속하는 시간과 구역을 알려 주면 좋겠어요.",
+    "nick": "@heolim4",
+    "votes": 12,
+    "builds": [
+      {"name": "주차 단속 알리미", "url": "https://example.com/parking-a"},
+      {"name": "동네 주차 지도", "url": "https://example.com/parking-b"}
+    ]
+  }
+]
+```
+
+| 필드 | 값 |
+|---|---|
+| `title` | 요청 한 줄 제목 (필수 — 비어 있으면 건너뜀) |
+| `desc` | 자세한 설명 (선택) |
+| `nick` | 요청한 사람 닉네임·핸들 (선택, 카드 아래 `🙋` 표시) |
+| `votes` | 반응·득표 수(0 이상 정수, 기본 0). **인기순(득표 내림차순 → 만든 앱 수 내림차순)** 정렬 기준 |
+| `builds` | 그 요청으로 만든 앱 목록. `{"name": "앱 이름", "url": "https://…"}`. `https://` 주소만 링크로 붙고 `http://`·`javascript:` 등은 빠집니다(빌드 시 경고). 없으면 “아직 만든 앱이 없어요 — 첫 번째로 만들어 볼까요?” 표시 |
+| `id` | 구분용 (선택) |
+
+**운영 방법 (요청 → 보드)**
+
+1. 「요청 올리기」 폼 응답이 오면 구글 폼 응답 목록에서 확인하고, `requests.json`에 `title`·`desc`·`nick`·`votes`(0)·`builds: []`로 한 건 추가합니다. (개인정보가 담기지 않게 닉네임만 씁니다.)
+2. 「만든 앱 올리기」 폼에 “○○ 요청을 만들었어요” 제보가 오면 해당 요청의 `builds`에 `{"name", "url"}`을 추가합니다.
+3. 반응·득표가 쌓이면 `votes`를 올립니다 — 카드 순서는 자동으로 다시 정렬됩니다.
+4. `python3 scripts/build_board.py` 실행(또는 GitHub에서 `requests.json`만 수정 커밋). 이 스크립트가 **세 곳**의 보드 영역을 같은 내용으로 다시 씁니다 — 이 저장소의 `index.html`(라이브), `mini-apps/today-solo-app/index.html`(허림 님 개인 미니앱 원본), `mini-apps/bf-translator/index.html`(스토어 「오늘의 1인앱」 사본 · 스크립트 없이 정적 HTML). 라이브 페이지는 열 때 `requests.json`을 한 번 더 읽으므로 JSON 수정만으로도 반영됩니다. `--check`는 파일을 쓰지 않고 검사만 합니다.
+5. 보드 데이터는 전부 HTML 이스케이프되며, `builds[].url`은 `https://`만 링크가 됩니다.
 
 ## 내 앱 웹 버전 (`apps/<slug>/`)
 
